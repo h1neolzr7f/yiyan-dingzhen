@@ -1,0 +1,426 @@
+{
+  "summary": {
+    "LR_Bicubic": {
+      "mean_char_acc": 0.5466,
+      "mean_word_recall": 0.3464,
+      "mean_lpips": 0.3908,
+      "mean_psnr": 19.4,
+      "mean_halo": 11.29,
+      "max_bw_err": 0.015686
+    },
+    "RealESRGAN_x4": {
+      "mean_char_acc": 0.2367,
+      "mean_word_recall": 0.0829,
+      "mean_lpips": 0.169,
+      "mean_psnr": 19.03,
+      "mean_halo": 4.94,
+      "max_bw_err": 0.321569
+    },
+    "VOSR2_Raw": {
+      "mean_char_acc": 0.9292,
+      "mean_word_recall": 0.7856,
+      "mean_lpips": 0.0444,
+      "mean_psnr": 24.11,
+      "mean_halo": 5.56,
+      "max_bw_err": 0.027451
+    },
+    "VOSR2_GeoShieldPro": {
+      "mean_char_acc": 0.9273,
+      "mean_word_recall": 0.763,
+      "mean_lpips": 0.0562,
+      "mean_psnr": 24.01,
+      "mean_halo": 4.91,
+      "max_bw_err": 0.0
+    },
+    "VOSR2_GeoShield_SoftRef": {
+      "mean_char_acc": 0.9284,
+      "mean_word_recall": 0.763,
+      "mean_lpips": 0.0571,
+      "mean_psnr": 23.87,
+      "mean_halo": 4.96,
+      "max_bw_err": 0.0
+    },
+    "GT": {
+      "mean_char_acc": 0.9922,
+      "mean_word_recall": 0.9654,
+      "mean_lpips": 0.0,
+      "mean_psnr": 100.0,
+      "mean_halo": 0.0,
+      "max_bw_err": 0.019608
+    }
+  },
+  "per_case": {
+    "T1_CodeUI_18px": {
+      "LR_Bicubic": {
+        "char_acc": 0.5914,
+        "word_recall": 0.1786,
+        "lines_readable": "1/8",
+        "lpips": 0.3895,
+        "psnr_y": 19.61,
+        "halo_pct": 6.6,
+        "bw_chroma_err": 0.086275,
+        "pred_preview": "Geofuslon vl6.1 Super-Resolutkn | def yer_fuiatu,Y,clphaja | retarnchram_Locklnut) | P-31.425-0.541 | M1e-5.35Chroma-8.00 | StaounPASS AL &Bckats"
+      },
+      "RealESRGAN_x4": {
+        "char_acc": 0.2258,
+        "word_recall": 0.0357,
+        "lines_readable": "0/8",
+        "lpips": 0.2095,
+        "psnr_y": 18.81,
+        "halo_pct": 2.81,
+        "bw_chroma_err": 0.329412,
+        "pred_preview": "Cooruilonvlo.l Slyor-aoolutbn | r oo)arum(w, y, ooD)) | nla a .o 1 0rou a o.m"
+      },
+      "VOSR2_Raw": {
+        "char_acc": 0.9677,
+        "word_recall": 0.8929,
+        "lines_readable": "8/8",
+        "lpips": 0.0279,
+        "psnr_y": 26.32,
+        "halo_pct": 0.73,
+        "bw_chroma_err": 0.094118,
+        "pred_preview": "GeoFusion vl6.1 Super-Resolution | GeoFusion v16.1 | def mayer_fuse(u,V, alpha): | out = u + alpha * v | returnchroma_lock(out) | PSNR=31.42dB1SSIM=0.941"
+      },
+      "VOSR2_GeoShieldPro": {
+        "char_acc": 0.9677,
+        "word_recall": 0.8571,
+        "lines_readable": "8/8",
+        "lpips": 0.0543,
+        "psnr_y": 26.14,
+        "halo_pct": 0.89,
+        "bw_chroma_err": 0.098039,
+        "pred_preview": "GeoFusion vl6.1 Super-Resolution | def mayer_fuse(u, V, alpha): | out = u + alpha * v | return chroma_lock(out) | PSNR=31.42dB1SSIM=0.941 | Halo=5.70%/Chroma =0.000"
+      },
+      "VOSR2_GeoShield_SoftRef": {
+        "char_acc": 0.9677,
+        "word_recall": 0.8571,
+        "lines_readable": "8/8",
+        "lpips": 0.0565,
+        "psnr_y": 25.84,
+        "halo_pct": 1.01,
+        "bw_chroma_err": 0.098039,
+        "pred_preview": "GeoFusion vl6.1 Super-Resolution | def mayer_fuse(u,V, alpha): | out = u + alpha * v | return chroma_lock(out) | PSNR=31.42dB/SSIM=0.941 | Halo=5.70%/Chroma=0.000"
+      },
+      "GT": {
+        "char_acc": 0.9785,
+        "word_recall": 0.9286,
+        "lines_readable": "8/8",
+        "lpips": 0.0,
+        "psnr_y": 100.0,
+        "halo_pct": 0.0,
+        "bw_chroma_err": 0.078431,
+        "pred_preview": "GeoFusion vl6.1 Super-Resolution | def meyer_fuse(u, V, alpha): | out = u + alpha * v | return chroma_lock(out) | PSNR = 31.42 dB 1 SSIM = 0.941 | Halo = 5.70% 1 Chroma = 0.000"
+      }
+    },
+    "T2_DenseUI_14px": {
+      "LR_Bicubic": {
+        "char_acc": 0.1719,
+        "word_recall": 0.0,
+        "lines_readable": "0/7",
+        "lpips": 0.4065,
+        "psnr_y": 20.27,
+        "halo_pct": 5.59,
+        "bw_chroma_err": 0.015686,
+        "pred_preview": "e iseiip wl it Paftl Tet"
+      },
+      "RealESRGAN_x4": {
+        "char_acc": 0.0,
+        "word_recall": 0.0,
+        "lines_readable": "0/7",
+        "lpips": 0.2088,
+        "psnr_y": 18.69,
+        "halo_pct": 2.09,
+        "bw_chroma_err": 0.258824,
+        "pred_preview": ""
+      },
+      "VOSR2_Raw": {
+        "char_acc": 0.8958,
+        "word_recall": 0.6286,
+        "lines_readable": "5/7",
+        "lpips": 0.0541,
+        "psnr_y": 23.49,
+        "halo_pct": 5.21,
+        "bw_chroma_err": 0.023529,
+        "pred_preview": "Anti-GoodbartTypographyTest | Model: Denibnon8 Test Shield vi | Latency:145.6mnat2048x2048 | ZeroCzbbsHale&ZeroColorDrift | Lean4VerifiedTheorem#54Lock | oCK Accuracy Host Best Partian Test"
+      },
+      "VOSR2_GeoShieldPro": {
+        "char_acc": 0.8958,
+        "word_recall": 0.6286,
+        "lines_readable": "5/7",
+        "lpips": 0.0772,
+        "psnr_y": 23.38,
+        "halo_pct": 4.02,
+        "bw_chroma_err": 0.0,
+        "pred_preview": "Anti-GoodbartTypographyTest | Model: Denibnon8 Test Shield vi | Latency:145.6mnat2048x2048 | Zero Czbbs Hale & Zero Color Drift | Lean4VerifiedTheorem#54Lock | oCK Accuracy Host Best Partian Test"
+      },
+      "VOSR2_GeoShield_SoftRef": {
+        "char_acc": 0.8958,
+        "word_recall": 0.6286,
+        "lines_readable": "5/7",
+        "lpips": 0.079,
+        "psnr_y": 23.12,
+        "halo_pct": 4.11,
+        "bw_chroma_err": 0.0,
+        "pred_preview": "Anti-GoodbartTypographyTest | Model: Denibnon8 Test Shield vi | Latency:145.6mnat2048x2048 | Zero Czbbs Hale & Zero Color Drift | Lean4VerifiedTheorem#54Lock | oCK Accuracy Host Best Rartian Test"
+      },
+      "GT": {
+        "char_acc": 1.0,
+        "word_recall": 1.0,
+        "lines_readable": "7/7",
+        "lpips": 0.0,
+        "psnr_y": 100.0,
+        "halo_pct": 0.0,
+        "bw_chroma_err": 0.019608,
+        "pred_preview": "Anti-Goodhart Typography Test | Model: OmniGeoSR Text Shield v1 | Latency:145.6msat2048x2048 | Zero Gibbs Halo & Zero Color Drift | Lean4VerifiedTheorem#54Lock | ocR Accuracy Must Beat Martian Text"
+      }
+    },
+    "T3_CJK_Mixed_Doc": {
+      "LR_Bicubic": {
+        "char_acc": 0.7033,
+        "word_recall": 0.4,
+        "lines_readable": "1/6",
+        "lpips": 0.3892,
+        "psnr_y": 18.53,
+        "halo_pct": 5.04,
+        "bw_chroma_err": 0.027451,
+        "pred_preview": "自研图像超分与文宇保真测试 | 特心尊满：正安小液专零色润顿 | 对比限型：RAMESRGAN手VOSR | 拒地火握文，随求离实可请拥节 | 图标：0C8准动车95%以上 | 分牌率：4信无明高清重建2026"
+      },
+      "RealESRGAN_x4": {
+        "char_acc": 0.022,
+        "word_recall": 0.0,
+        "lines_readable": "0/6",
+        "lpips": 0.1566,
+        "psnr_y": 16.69,
+        "halo_pct": 2.72,
+        "bw_chroma_err": 0.266667,
+        "pred_preview": "Du :oou xr"
+      },
+      "VOSR2_Raw": {
+        "char_acc": 0.989,
+        "word_recall": 0.9,
+        "lines_readable": "6/6",
+        "lpips": 0.0316,
+        "psnr_y": 22.2,
+        "halo_pct": 2.09,
+        "bw_chroma_err": 0.043137,
+        "pred_preview": "自研图像超分与文字保真测试 | 核心算法：正交小波与零色偏锁 | 对比模型：RealESRGAN与VOSR | 拒绝火星文。追求真实可读细节 | 指标：OCR准确率95%以上 | 分辨率：4倍无损高清重建2026"
+      },
+      "VOSR2_GeoShieldPro": {
+        "char_acc": 0.978,
+        "word_recall": 0.8,
+        "lines_readable": "6/6",
+        "lpips": 0.0296,
+        "psnr_y": 21.99,
+        "halo_pct": 2.47,
+        "bw_chroma_err": 0.0,
+        "pred_preview": "自研图像超分与文学保真测试 | 核心算法：正交小波与零色偏锁 | 对比模型：RealESRGAN与VOSR | 拒绝火星文。追求真实可读细节 | 指标：OCR准确率95%以上 | 分辨率：4倍无损高清重建2026"
+      },
+      "VOSR2_GeoShield_SoftRef": {
+        "char_acc": 0.978,
+        "word_recall": 0.8,
+        "lines_readable": "6/6",
+        "lpips": 0.0296,
+        "psnr_y": 21.99,
+        "halo_pct": 2.47,
+        "bw_chroma_err": 0.0,
+        "pred_preview": "自研图像超分与文学保真测试 | 核心算法：正交小波与零色偏锁 | 对比模型：RealESRGAN与VOSR | 拒绝火星文。追求真实可读细节 | 指标：OCR准确率95%以上 | 分辨率：4倍无损高清重建2026"
+      },
+      "GT": {
+        "char_acc": 1.0,
+        "word_recall": 1.0,
+        "lines_readable": "6/6",
+        "lpips": 0.0,
+        "psnr_y": 100.0,
+        "halo_pct": 0.0,
+        "bw_chroma_err": 0.019608,
+        "pred_preview": "自研图像超分与文字保真测试 | 核心算法：正交小波与零色偏锁 | 对比模型：RealESRGAN与VOSR | 拒绝火星文，追求真实可读细节 | 指标：OCR准确率95%以上 | 分辨率：4倍无损高清重建2026"
+      }
+    },
+    "T4_Signboard_JPEG": {
+      "LR_Bicubic": {
+        "char_acc": 0.8133,
+        "word_recall": 0.5,
+        "lines_readable": "3/5",
+        "lpips": 0.435,
+        "psnr_y": 20.87,
+        "halo_pct": 22.34,
+        "bw_chroma_err": 0.678431,
+        "pred_preview": "CENTRALSTATION | PLATFORM4BEXPRESS | NEKTTRAINEOOIS | EXITNOTHGATE | TICEEEOPFECOEN"
+      },
+      "RealESRGAN_x4": {
+        "char_acc": 0.3333,
+        "word_recall": 0.0,
+        "lines_readable": "0/5",
+        "lpips": 0.0833,
+        "psnr_y": 22.05,
+        "halo_pct": 11.86,
+        "bw_chroma_err": 0.909804,
+        "pred_preview": "CEIUL STATON | PUFOUMAODPNESS"
+      },
+      "VOSR2_Raw": {
+        "char_acc": 0.9867,
+        "word_recall": 0.9286,
+        "lines_readable": "5/5",
+        "lpips": 0.0338,
+        "psnr_y": 29.21,
+        "halo_pct": 5.13,
+        "bw_chroma_err": 0.745098,
+        "pred_preview": "CENTRAL STATION | PLATFORM48 EXPRESS | NEXT TRAIN: 20:45 | EXITNORTHGATE | TICKETOFFICEOPEN"
+      },
+      "VOSR2_GeoShieldPro": {
+        "char_acc": 0.9867,
+        "word_recall": 0.9286,
+        "lines_readable": "5/5",
+        "lpips": 0.0372,
+        "psnr_y": 29.19,
+        "halo_pct": 5.55,
+        "bw_chroma_err": 0.752941,
+        "pred_preview": "CENTRAL STATION | PLATFORM 48 EXPRESS | NEXT TRAIN: 20:45 | EXITNORTHGATE | TICKETOFFICEOPEN"
+      },
+      "VOSR2_GeoShield_SoftRef": {
+        "char_acc": 0.9867,
+        "word_recall": 0.9286,
+        "lines_readable": "5/5",
+        "lpips": 0.0366,
+        "psnr_y": 29.13,
+        "halo_pct": 5.65,
+        "bw_chroma_err": 0.752941,
+        "pred_preview": "CENTRAL STATION | PLATFORM 48 EXPRESS | NEXT TRAIN: 20:45 | EXITNORTHGATE | TICKETOFFICEOPEN"
+      },
+      "GT": {
+        "char_acc": 1.0,
+        "word_recall": 1.0,
+        "lines_readable": "5/5",
+        "lpips": 0.0,
+        "psnr_y": 100.0,
+        "halo_pct": 0.0,
+        "bw_chroma_err": 0.603922,
+        "pred_preview": "CENTRAL STATION | PLATFORM 4B EXPRESS | EXPRESS | NEXT TRAIN: 20:45 | EXIT NORTH GATE | TICKETOFFICEOPEN"
+      }
+    },
+    "T5_Manga_Bubble_BW": {
+      "LR_Bicubic": {
+        "char_acc": 1.0,
+        "word_recall": 1.0,
+        "lines_readable": "4/4",
+        "lpips": 0.346,
+        "psnr_y": 15.5,
+        "halo_pct": 23.89,
+        "bw_chroma_err": 0.0,
+        "pred_preview": "NO MOREMARTIAN | TEXTIN4KMANGA! | CRISPLINES&DOTS | ZERO COLORTINT!"
+      },
+      "RealESRGAN_x4": {
+        "char_acc": 0.8393,
+        "word_recall": 0.4615,
+        "lines_readable": "2/4",
+        "lpips": 0.1191,
+        "psnr_y": 17.88,
+        "halo_pct": 8.44,
+        "bw_chroma_err": 0.321569,
+        "pred_preview": "NO MOAE MARYIAN | TEXT In aK MANGAI | CRUSP LIHES & DOTS | ZERO COLOR THT"
+      },
+      "VOSR2_Raw": {
+        "char_acc": 1.0,
+        "word_recall": 1.0,
+        "lines_readable": "4/4",
+        "lpips": 0.0626,
+        "psnr_y": 20.41,
+        "halo_pct": 16.07,
+        "bw_chroma_err": 0.027451,
+        "pred_preview": "NO MORE MARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!"
+      },
+      "VOSR2_GeoShieldPro": {
+        "char_acc": 1.0,
+        "word_recall": 1.0,
+        "lines_readable": "4/4",
+        "lpips": 0.0568,
+        "psnr_y": 20.49,
+        "halo_pct": 13.16,
+        "bw_chroma_err": 0.0,
+        "pred_preview": "NO MORE MARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!"
+      },
+      "VOSR2_GeoShield_SoftRef": {
+        "char_acc": 1.0,
+        "word_recall": 1.0,
+        "lines_readable": "4/4",
+        "lpips": 0.0569,
+        "psnr_y": 20.45,
+        "halo_pct": 13.16,
+        "bw_chroma_err": 0.0,
+        "pred_preview": "NO MORE MARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!"
+      },
+      "GT": {
+        "char_acc": 1.0,
+        "word_recall": 1.0,
+        "lines_readable": "4/4",
+        "lpips": 0.0,
+        "psnr_y": 100.0,
+        "halo_pct": 0.0,
+        "bw_chroma_err": 0.0,
+        "pred_preview": "NO MORE MARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!"
+      }
+    },
+    "T6_R7_TinyUI_Revenge": {
+      "LR_Bicubic": {
+        "char_acc": 0.0,
+        "word_recall": 0.0,
+        "lines_readable": "0/6",
+        "lpips": 0.3785,
+        "psnr_y": 21.62,
+        "halo_pct": 4.28,
+        "bw_chroma_err": 0.007843,
+        "pred_preview": ""
+      },
+      "RealESRGAN_x4": {
+        "char_acc": 0.0,
+        "word_recall": 0.0,
+        "lines_readable": "0/6",
+        "lpips": 0.2368,
+        "psnr_y": 20.04,
+        "halo_pct": 1.69,
+        "bw_chroma_err": 0.247059,
+        "pred_preview": ""
+      },
+      "VOSR2_Raw": {
+        "char_acc": 0.7358,
+        "word_recall": 0.3636,
+        "lines_readable": "1/6",
+        "lpips": 0.0563,
+        "psnr_y": 23.01,
+        "halo_pct": 4.14,
+        "bw_chroma_err": 0.019608,
+        "pred_preview": "GooSpec-v12Andi-GoodbartU8 | def speciral_plater(X, K, lam): | PSRIB*31.42 dB iSSDWB*0.9412 | Firw 1dps/lips/lips Typography | Edge Aostance & Sub-Pluel Crisp | Reyer vrs Ballipace Flow Clasn"
+      },
+      "VOSR2_GeoShieldPro": {
+        "char_acc": 0.7358,
+        "word_recall": 0.3636,
+        "lines_readable": "1/6",
+        "lpips": 0.0821,
+        "psnr_y": 22.86,
+        "halo_pct": 3.36,
+        "bw_chroma_err": 0.0,
+        "pred_preview": "GooSpec-v12 Andi-Goodbart U8 | def speciral_plater(X,K,lam): | PSRIB*31.42 dB ISSDWB*0.9412 | Firw 1dps/lips/lips Typography | Edge Anstance & Sub-Pluel Crisp | Reyer vrs Ballipace Flow Clasn"
+      },
+      "VOSR2_GeoShield_SoftRef": {
+        "char_acc": 0.7421,
+        "word_recall": 0.3636,
+        "lines_readable": "1/6",
+        "lpips": 0.0838,
+        "psnr_y": 22.7,
+        "halo_pct": 3.39,
+        "bw_chroma_err": 0.0,
+        "pred_preview": "GooSpec-v12 Andi-Goodbart U8 | def speciral_plater(X,K,lam): | PSRIB*31.42dB/SSD*0.9412 | Firw 1dps/lips/lips Typography | Edge Anstance & Sub-Pluel Crisp | Reyer vrs Ballipace Flow Clasn"
+      },
+      "GT": {
+        "char_acc": 0.9748,
+        "word_recall": 0.8636,
+        "lines_readable": "6/6",
+        "lpips": 0.0,
+        "psnr_y": 100.0,
+        "halo_pct": 0.0,
+        "bw_chroma_err": 0.015686,
+        "pred_preview": "GeoSpec-vl2 Anti-Goodhart Ul | def spectral wiener(X, H, lam): | PSNR=31.42 dB 1SSIM=0.9412 | Fine10px/12px/14pxTypography | Edge Acutance &Sub-Pixel Crisp | Meyer u+v Nullspace Flow clean"
+      }
+    }
+  }
+}

@@ -1,0 +1,208 @@
+"""Lightweight CPU unit & invariant tests for 义眼盯真 (`yiyan-dingzhen`).
+
+Runs cleanly under `python3 -B -O -W error -m pytest` in <3 seconds with ZERO heavyweight downloads.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+import pytest
+import torch
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
+
+from yiyan_dingzhen import (
+    TextDetection,
+    analyze_image_physics,
+    apply_geoshield_pro,
+    apply_ifcsr_slider,
+    compute_psnr_halo_chroma,
+    exact_lean54_bw_chroma_lock,
+    generate_benchmark_cases,
+    make_boundary_aware_hanning_1d,
+    make_boundary_aware_hanning_2d,
+    pil_to_tensor,
+    rgb_to_ycocg,
+    shield_image_pair,
+    soft_reference_ocr_sharpen,
+    tensor_to_pil,
+    upscale_tiled_hanning,
+    ycocg_to_rgb,
+)
+from yiyan_dingzhen.cli import main as cli_main
+from yiyan_dingzhen.ocr_bench import levenshtein_distance
+from comfyui_node.nodes import (
+    NODE_CLASS_MAPPINGS,
+    YiyanGeoShieldProNode,
+    YiyanPhysicsRouterNode,
+    YiyanSoftRefOCRNode,
+)
+
+
+def test_ycocg_roundtrip_exact():
+    rng = torch.Generator().manual_seed(42)
+    x = torch.rand((2, 3, 32, 32), generator=rng)
+    y, co, cg = rgb_to_ycocg(x)
+    rec = ycocg_to_rgb(y, co, cg)
+    assert torch.allclose(x, rec, atol=1e-6)
+
+
+def test_lean54_exact_zero_chroma_on_bw_manga():
+    # Monochrome LR + tinted (pink/yellow) SR output
+    g = torch.linspace(0.0, 1.0, 32 * 32).view(1, 1, 32, 32)
+    lr_bw = g.repeat(1, 3, 1, 1)
+    sr_tinted = torch.nn.functional.interpolate(lr_bw, scale_factor=4, mode="bilinear", align_corners=False)
+    sr_tinted[:, 0] = (sr_tinted[:, 0] + 0.12).clamp(0.0, 1.0)  # pink tint
+    sr_tinted[:, 2] = (sr_tinted[:, 2] - 0.08).clamp(0.0, 1.0)
+
+    locked = exact_lean54_bw_chroma_lock(lr_bw, sr_tinted)
+    bw_err = float((locked.max(dim=1).values - locked.min(dim=1).values).max().item())
+    assert bw_err == 0.0
+
+    # Also verify full apply_geoshield_pro preserves exact 0.0 chroma across all presets
+    for preset in ("auto", "text", "manga", "anime", "photo"):
+        out = apply_geoshield_pro(sr_tinted, lr_bw, preset=preset)  # type: ignore[arg-type]
+        err = float((out.max(dim=1).values - out.min(dim=1).values).max().item())
+        assert err == 0.0, f"preset={preset} leaked chroma {err}"
+
+
+def test_physics_router_distinguishes_bw_anime_and_noisy_photo():
+    # 1. Pure B&W manga
+    bw = torch.full((1, 3, 64, 64), 0.9)
+    bw[:, :, 16:48, 20:22] = 0.0
+    rep_bw = analyze_image_physics(bw)
+    assert rep_bw.is_bw is True
+    assert rep_bw.recommended_route == "manga_bw"
+    assert rep_bw.recommended_preset == "manga"
+
+    # 2. High-saturation flat cel anime
+    anime = torch.zeros((1, 3, 64, 64))
+    anime[:, 0, :, :32] = 0.95
+    anime[:, 1, :, :32] = 0.20
+    anime[:, 2, :, 32:] = 0.90
+    anime[:, :, :, 31:33] = 0.0
+    rep_ani = analyze_image_physics(anime)
+    assert rep_ani.recommended_route == "anime"
+    assert rep_ani.recommended_preset == "anime"
+
+    # 3. High-ISO noisy photo -> avoids RealPLKSR B2 noise trap!
+    gen = torch.Generator().manual_seed(7)
+    noisy = (0.5 + 0.14 * torch.randn((1, 3, 64, 64), generator=gen)).clamp(0.0, 1.0)
+    rep_noisy = analyze_image_physics(noisy)
+    assert rep_noisy.recommended_route == "photo_heavy_esrgan"
+
+    # 4. Explicit text override
+    rep_txt = analyze_image_physics(anime, has_text=True)
+    assert rep_txt.recommended_route == "text_vosr"
+
+
+def test_asymmetric_dmp_suppresses_flat_halo_without_erasing_stroke():
+    lr = torch.full((1, 3, 32, 32), 0.80)
+    lr[:, :, 14:18, 8:24] = 0.10  # crisp dark bar
+    sr = torch.nn.functional.interpolate(lr, scale_factor=4, mode="nearest")
+    # Inject bright white halo overshoot (+0.18) in flat background far from bar
+    sr[:, :, 4:16, 4:16] = 0.98
+    shielded = apply_geoshield_pro(sr, lr, preset="text")
+    # Flat halo overshoot must be clamped near 0.80 + 0.015 = 0.815
+    assert float(shielded[:, :, 8, 8].mean().item()) <= 0.83
+    # Dark bar interior stays dark (not grayed out!)
+    assert float(shielded[:, :, 64, 64].mean().item()) <= 0.16
+
+
+def test_ifcsr_slider_endpoints_and_bw_lock():
+    lr_bw = torch.full((1, 3, 16, 16), 0.5)
+    fid = torch.full((1, 3, 64, 64), 0.2)
+    real = torch.full((1, 3, 64, 64), 0.8)
+    real[:, 0] = 0.9  # tinted realism branch
+    assert torch.allclose(apply_ifcsr_slider(fid, real, 0.0, lr_rgb=lr_bw), fid, atol=1e-6)
+    mid = apply_ifcsr_slider(fid, real, 0.5, lr_rgb=lr_bw)
+    assert float((mid.max(dim=1).values - mid.min(dim=1).values).max().item()) == 0.0
+
+
+def test_hanning_tiling_exact_partition_of_unity():
+    # 1D exact unity across overlapping windows
+    w_left = make_boundary_aware_hanning_1d(64, left_ov=0, right_ov=16, device=torch.device("cpu"))
+    w_right = make_boundary_aware_hanning_1d(64, left_ov=16, right_ov=0, device=torch.device("cpu"))
+    assert torch.allclose(w_left[-16:] + w_right[:16], torch.ones(16), atol=1e-6)
+    assert float(w_left[0].item()) == 1.0
+    assert float(w_right[-1].item()) == 1.0
+
+    # 2D tiled constant-image preservation & B&W zero chroma
+    lr = torch.full((1, 3, 72, 80), 0.42)
+    out = upscale_tiled_hanning(
+        lambda p: torch.nn.functional.interpolate(p, scale_factor=4, mode="nearest"),
+        lr,
+        scale=4,
+        tile=40,
+        overlap=8,
+        apply_shield=True,
+        shield_preset="manga",
+    )
+    assert tuple(out.shape) == (1, 3, 288, 320)
+    assert float((out - 0.42).abs().max().item()) < 1e-5
+    assert float((out.max(dim=1).values - out.min(dim=1).values).max().item()) == 0.0
+
+
+def test_soft_reference_ocr_sharpen_runs_and_preserves_shape():
+    im = Image.new("RGB", (256, 96), (250, 250, 250))
+    ImageDraw.Draw(im).text((16, 28), "HELLO 4K", fill=(20, 20, 20))
+    dets = [TextDetection(box=(8, 16, 200, 72), text="HELLO 4K", confidence=0.95)]
+    out_im, stats = soft_reference_ocr_sharpen(im, dets, min_conf=0.5, min_ncc=0.05)
+    assert out_im.size == im.size
+    assert stats["total_detections"] == 1
+
+
+def test_comfyui_nodes_end_to_end():
+    assert set(NODE_CLASS_MAPPINGS.keys()) == {
+        "YiyanGeoShieldPro",
+        "YiyanSoftRefOCR",
+        "YiyanPhysicsRouter",
+    }
+    lr_comfy = torch.full((1, 32, 32, 3), 0.75)
+    sr_comfy = torch.full((1, 128, 128, 3), 0.75)
+    sr_comfy[..., 0] = 0.85  # pink tint
+
+    route, preset, is_bw, noise, jpeg = YiyanPhysicsRouterNode().inspect(lr_comfy)
+    assert is_bw is True
+    assert route == "manga_bw"
+    assert preset == "manga"
+
+    out_img, used = YiyanGeoShieldProNode().apply(sr_comfy, lr_comfy, preset="auto")
+    assert tuple(out_img.shape) == (1, 128, 128, 3)
+    assert used == "manga"
+    assert float((out_img.max(dim=-1).values - out_img.min(dim=-1).values).max().item()) == 0.0
+
+    # SoftRef node gracefully handles blank image with 0 boxes
+    out_sr, n_app = YiyanSoftRefOCRNode().sharpen(out_img, lr_comfy)
+    assert tuple(out_sr.shape) == (1, 128, 128, 3)
+    assert n_app >= 0
+
+
+def test_cli_inspect_shield_and_bench(tmp_path: Path, capsys):
+    lr_p = tmp_path / "lr.png"
+    sr_p = tmp_path / "sr.png"
+    out_p = tmp_path / "shielded.png"
+    Image.new("RGB", (32, 32), (180, 180, 180)).save(lr_p)
+    Image.new("RGB", (128, 128), (200, 175, 170)).save(sr_p)
+
+    assert cli_main(["inspect", str(lr_p)]) == 0
+    rep = json.loads(capsys.readouterr().out)
+    assert rep["is_bw"] is True
+
+    assert cli_main(["shield", str(sr_p), str(lr_p), "-o", str(out_p), "--no-soft-ref"]) == 0
+    assert out_p.is_file()
+    arr = np.asarray(Image.open(out_p))
+    assert int(arr.max(axis=-1).max() - arr.min(axis=-1).min()) <= 1
+
+    bench_dir = tmp_path / "bench_out"
+    assert cli_main(["bench", "--out", str(bench_dir)]) == 0
+    bench_json = json.loads((bench_dir / "bench_sanity.json").read_text(encoding="utf-8"))
+    assert bench_json["T2_Manga_Bubble_BW"]["bicubic_plus_geoshield"]["bw_chroma_err"] == 0.0
+    assert levenshtein_distance("VOSR", "VOSR") == 0
+    assert levenshtein_distance("4B", "48") == 1

@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+.lake/
+*.olean
+*.safetensors
+*.pth
+*.pt
+*.onnx
+outputs/
+work/
+.DS_Store

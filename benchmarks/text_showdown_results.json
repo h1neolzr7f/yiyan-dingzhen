@@ -1,0 +1,575 @@
+{
+  "summary": {
+    "LR_Bicubic": {
+      "mean_char_acc": 0.656,
+      "mean_word_recall": 0.4157,
+      "mean_lpips": 0.3932,
+      "mean_halo_pct": 12.69,
+      "max_bw_chroma_err": 0.015686
+    },
+    "RealESRGAN_x4": {
+      "mean_char_acc": 0.2841,
+      "mean_word_recall": 0.0994,
+      "mean_lpips": 0.1555,
+      "mean_halo_pct": 5.58,
+      "max_bw_chroma_err": 0.321569
+    },
+    "RealPLKSR": {
+      "mean_char_acc": 0.3875,
+      "mean_word_recall": 0.187,
+      "mean_lpips": 0.1294,
+      "mean_halo_pct": 24.86,
+      "max_bw_chroma_err": 0.14902
+    },
+    "4xNomos8kDAT": {
+      "mean_char_acc": 0.5109,
+      "mean_word_recall": 0.2107,
+      "mean_lpips": 0.1426,
+      "mean_halo_pct": 14.28,
+      "max_bw_chroma_err": 0.227451
+    },
+    "VOSR2_Raw": {
+      "mean_char_acc": 0.9678,
+      "mean_word_recall": 0.87,
+      "mean_lpips": 0.042,
+      "mean_halo_pct": 5.85,
+      "max_bw_chroma_err": 0.027451
+    },
+    "Shield_MeyerDAT_VOSR": {
+      "mean_char_acc": 0.9684,
+      "mean_word_recall": 0.8714,
+      "mean_lpips": 0.1062,
+      "mean_halo_pct": 6.93,
+      "max_bw_chroma_err": 0.0
+    },
+    "OmniGeoSR_SoftRef": {
+      "mean_char_acc": 0.9684,
+      "mean_word_recall": 0.8714,
+      "mean_lpips": 0.1046,
+      "mean_halo_pct": 6.93,
+      "max_bw_chroma_err": 0.0
+    },
+    "OmniGeoSR_TextV1": {
+      "mean_char_acc": 0.962,
+      "mean_word_recall": 0.8514,
+      "mean_lpips": 0.1073,
+      "mean_halo_pct": 7.21,
+      "max_bw_chroma_err": 0.0
+    },
+    "GT": {
+      "mean_char_acc": 0.9957,
+      "mean_word_recall": 0.9857,
+      "mean_lpips": 0.0,
+      "mean_halo_pct": 0.0,
+      "max_bw_chroma_err": 0.019608
+    }
+  },
+  "per_case": {
+    "T1_CodeUI_18px": {
+      "LR_Bicubic": {
+        "char_acc": 0.5914,
+        "cer": 0.4086,
+        "word_recall": 0.1786,
+        "lines_readable": "1/8",
+        "pred_preview": "Geofuslon vl6.1 Super-Resolutkn | def yer_fuiatu,Y,clphaja | retarnchram_Locklnut) | P-31.425-0.541 | M1e-5.35Chroma-8.00 | StaounPASS AL &Bckats",
+        "lpips": 0.3895,
+        "psnr_y": 19.61,
+        "halo_pct": 6.6,
+        "bw_chroma_err": 0.086275
+      },
+      "GT": {
+        "char_acc": 0.9785,
+        "cer": 0.0215,
+        "word_recall": 0.9286,
+        "lines_readable": "8/8",
+        "pred_preview": "GeoFusion vl6.1 Super-Resolution | def meyer_fuse(u, V, alpha): | out = u + alpha * v | return chroma_lock(out) | PSNR = 31.42 dB 1 SSIM = 0.941 | Halo = 5.70% 1 Chroma = 0.000",
+        "lpips": 0.0,
+        "psnr_y": 100.0,
+        "halo_pct": 0.0,
+        "bw_chroma_err": 0.078431
+      },
+      "RealESRGAN_x4": {
+        "char_acc": 0.2258,
+        "cer": 0.7742,
+        "word_recall": 0.0357,
+        "lines_readable": "0/8",
+        "pred_preview": "Cooruilonvlo.l Slyor-aoolutbn | r oo)arum(w, y, ooD)) | nla a .o 1 0rou a o.m",
+        "lpips": 0.2095,
+        "psnr_y": 18.81,
+        "halo_pct": 2.81,
+        "bw_chroma_err": 0.329412
+      },
+      "RealPLKSR": {
+        "char_acc": 0.3172,
+        "cer": 0.6828,
+        "word_recall": 0.0714,
+        "lines_readable": "0/8",
+        "pred_preview": "Goonuilon vlo.l Sugor-Ronolutlon | Gof moyor_huoon, w,olphn]a | noom oogulmod (out) | o8.3001On0006.000 | Llounpog doooho-t.o Opon Ooo",
+        "lpips": 0.1164,
+        "psnr_y": 18.55,
+        "halo_pct": 10.24,
+        "bw_chroma_err": 0.172549
+      },
+      "4xNomos8kDAT": {
+        "char_acc": 0.4355,
+        "cer": 0.5645,
+        "word_recall": 0.1071,
+        "lines_readable": "0/8",
+        "pred_preview": "Gooruslon vlol Supor-luaaolutlon | Gof aopur_futo(o,v.olph) | roooro chnonp loca(out) | Mlo5.00Cronaa0.000 | GTADJDI DDAGOD AIL G DUC&OD | Llcenioi Aopcho-2.o Opto Codo",
+        "lpips": 0.1313,
+        "psnr_y": 20.97,
+        "halo_pct": 11.94,
+        "bw_chroma_err": 0.2
+      },
+      "VOSR2_Raw": {
+        "char_acc": 0.9677,
+        "cer": 0.0323,
+        "word_recall": 0.8929,
+        "lines_readable": "8/8",
+        "pred_preview": "GeoFusion vl6.1 Super-Resolution | GeoFusion v16.1 | def mayer_fuse(u,V, alpha): | out = u + alpha * v | returnchroma_lock(out) | PSNR=31.42dB1SSIM=0.941",
+        "lpips": 0.0279,
+        "psnr_y": 26.32,
+        "halo_pct": 0.73,
+        "bw_chroma_err": 0.094118
+      },
+      "Shield_MeyerDAT_VOSR": {
+        "char_acc": 0.957,
+        "cer": 0.043,
+        "word_recall": 0.8571,
+        "lines_readable": "8/8",
+        "pred_preview": "GeoFusion vl6.1 Super-Resolution | def mayer_fuse(u, V, alpha): | out = u + alpha * y | return chroma_lock(out) | PSNR=31.42dB/SSIM=0.941 | Halo=5.70%1Chroma =0.000",
+        "lpips": 0.1116,
+        "psnr_y": 23.1,
+        "halo_pct": 3.09,
+        "bw_chroma_err": 0.121569
+      },
+      "OmniGeoSR_SoftRef": {
+        "char_acc": 0.957,
+        "cer": 0.043,
+        "word_recall": 0.8571,
+        "lines_readable": "8/8",
+        "pred_preview": "GeoFusion vl6.1 Super-Resolution | def mayer_fuse(u, V, alpha): | out = u + alpha * y | return chroma_lock(out) | PSNR=31.42dB/SSIM=0.941 | Halo = 5.70% 1 Chroma = 0.000",
+        "lpips": 0.1073,
+        "psnr_y": 23.16,
+        "halo_pct": 3.09,
+        "bw_chroma_err": 0.121569
+      },
+      "OmniGeoSR_TextV1": {
+        "char_acc": 0.9624,
+        "cer": 0.0376,
+        "word_recall": 0.8571,
+        "lines_readable": "8/8",
+        "pred_preview": "GeoFusion vl6.1 Super-Resolutionn | def mayer_fuse(u, V, alpha): | out = u + alpha * v | return chroma lock(out) | PSNR=31.42dB1SSIM=0.941 | Halo=5.70%1Chroma=0.000",
+        "lpips": 0.1376,
+        "psnr_y": 18.19,
+        "halo_pct": 3.33,
+        "bw_chroma_err": 0.098039
+      }
+    },
+    "T2_DenseUI_14px": {
+      "LR_Bicubic": {
+        "char_acc": 0.1719,
+        "cer": 0.8281,
+        "word_recall": 0.0,
+        "lines_readable": "0/7",
+        "pred_preview": "e iseiip wl it Paftl Tet",
+        "lpips": 0.4065,
+        "psnr_y": 20.27,
+        "halo_pct": 5.59,
+        "bw_chroma_err": 0.015686
+      },
+      "GT": {
+        "char_acc": 1.0,
+        "cer": 0.0,
+        "word_recall": 1.0,
+        "lines_readable": "7/7",
+        "pred_preview": "Anti-Goodhart Typography Test | Model: OmniGeoSR Text Shield v1 | Latency:145.6msat2048x2048 | Zero Gibbs Halo & Zero Color Drift | Lean4VerifiedTheorem#54Lock | ocR Accuracy Must Beat Martian Text",
+        "lpips": 0.0,
+        "psnr_y": 100.0,
+        "halo_pct": 0.0,
+        "bw_chroma_err": 0.019608
+      },
+      "RealESRGAN_x4": {
+        "char_acc": 0.0,
+        "cer": 1.0,
+        "word_recall": 0.0,
+        "lines_readable": "0/7",
+        "pred_preview": "",
+        "lpips": 0.2088,
+        "psnr_y": 18.69,
+        "halo_pct": 2.09,
+        "bw_chroma_err": 0.258824
+      },
+      "RealPLKSR": {
+        "char_acc": 0.1406,
+        "cer": 0.8594,
+        "word_recall": 0.0,
+        "lines_readable": "0/7",
+        "pred_preview": "LDDOOCUO BGUUSOHD DR DODMJOOE | GDOO OOUDO LD O DOO OJDOO DOOJDI | Loom G worobou Ybocoun o6n Los | DOO GDOOPOOU ODI DDOO CDOULQR UINI",
+        "lpips": 0.1116,
+        "psnr_y": 18.89,
+        "halo_pct": 15.73,
+        "bw_chroma_err": 0.145098
+      },
+      "4xNomos8kDAT": {
+        "char_acc": 0.2188,
+        "cer": 0.7812,
+        "word_recall": 0.0,
+        "lines_readable": "0/7",
+        "pred_preview": "Auu.Cooanl Dresynrh Il | DrDOIDAODDJDCLO | LeteVmodhnnaMLc | Bodeiroarore()",
+        "lpips": 0.1591,
+        "psnr_y": 20.68,
+        "halo_pct": 2.54,
+        "bw_chroma_err": 0.192157
+      },
+      "VOSR2_Raw": {
+        "char_acc": 0.8958,
+        "cer": 0.1042,
+        "word_recall": 0.6286,
+        "lines_readable": "5/7",
+        "pred_preview": "Anti-GoodbartTypographyTest | Model: Denibnon8 Test Shield vi | Latency:145.6mnat2048x2048 | ZeroCzbbsHale&ZeroColorDrift | Lean4VerifiedTheorem#54Lock | oCK Accuracy Host Best Partian Test",
+        "lpips": 0.0541,
+        "psnr_y": 23.49,
+        "halo_pct": 5.21,
+        "bw_chroma_err": 0.023529
+      },
+      "Shield_MeyerDAT_VOSR": {
+        "char_acc": 0.8958,
+        "cer": 0.1042,
+        "word_recall": 0.6,
+        "lines_readable": "5/7",
+        "pred_preview": "Anti-Goodbart TypographyTest | Modeli Denibeon8 Test Shield vl | Latency:145.6mnat2048x2048 | Zero Czbbs Hale & Zero Color Drift | Lean4VerifiedTheoremA54Lock | ock Accuracy Host Best Martian Test",
+        "lpips": 0.1317,
+        "psnr_y": 22.45,
+        "halo_pct": 3.22,
+        "bw_chroma_err": 0.0
+      },
+      "OmniGeoSR_SoftRef": {
+        "char_acc": 0.8958,
+        "cer": 0.1042,
+        "word_recall": 0.6,
+        "lines_readable": "5/7",
+        "pred_preview": "Anti-Goodbart TypographyTest | Modeli Denibeon8 Test Shield vl | Latency:145.6mnat2048x2048 | Zero Czbbs Hale & Zero Color Drift | Lean4VerifiedTheorem弄54Lock | ock Accuracy Host Best Martian Test",
+        "lpips": 0.128,
+        "psnr_y": 22.41,
+        "halo_pct": 3.2,
+        "bw_chroma_err": 0.0
+      },
+      "OmniGeoSR_TextV1": {
+        "char_acc": 0.8698,
+        "cer": 0.1302,
+        "word_recall": 0.6,
+        "lines_readable": "5/7",
+        "pred_preview": "AAnti-GoodbartTypographyTest | Modeli Denibeon8 Test Shield vl | LLatency:145.6mnat2048x20488 | Zero Czbbs Hale & Zero Color Drift | Lean4VerifiedTheorem弄54Lock | ock Accuracy Host Best Martian Test",
+        "lpips": 0.1361,
+        "psnr_y": 20.27,
+        "halo_pct": 3.66,
+        "bw_chroma_err": 0.0
+      }
+    },
+    "T3_CJK_Mixed_Doc": {
+      "LR_Bicubic": {
+        "char_acc": 0.7033,
+        "cer": 0.2967,
+        "word_recall": 0.4,
+        "lines_readable": "1/6",
+        "pred_preview": "自研图像超分与文宇保真测试 | 特心尊满：正安小液专零色润顿 | 对比限型：RAMESRGAN手VOSR | 拒地火握文，随求离实可请拥节 | 图标：0C8准动车95%以上 | 分牌率：4信无明高清重建2026",
+        "lpips": 0.3892,
+        "psnr_y": 18.53,
+        "halo_pct": 5.04,
+        "bw_chroma_err": 0.027451
+      },
+      "GT": {
+        "char_acc": 1.0,
+        "cer": 0.0,
+        "word_recall": 1.0,
+        "lines_readable": "6/6",
+        "pred_preview": "自研图像超分与文字保真测试 | 核心算法：正交小波与零色偏锁 | 对比模型：RealESRGAN与VOSR | 拒绝火星文，追求真实可读细节 | 指标：OCR准确率95%以上 | 分辨率：4倍无损高清重建2026",
+        "lpips": 0.0,
+        "psnr_y": 100.0,
+        "halo_pct": 0.0,
+        "bw_chroma_err": 0.019608
+      },
+      "RealESRGAN_x4": {
+        "char_acc": 0.022,
+        "cer": 0.978,
+        "word_recall": 0.0,
+        "lines_readable": "0/6",
+        "pred_preview": "Du :oou xr",
+        "lpips": 0.1566,
+        "psnr_y": 16.69,
+        "halo_pct": 2.72,
+        "bw_chroma_err": 0.266667
+      },
+      "RealPLKSR": {
+        "char_acc": 0.1868,
+        "cer": 0.8132,
+        "word_recall": 0.1,
+        "lines_readable": "0/6",
+        "pred_preview": "TtUMEL : BNIESAOI J VOSR | 随火妞文，随求用实可用书 | n n66 01000 : 8 | 分  : @9  2006",
+        "lpips": 0.1295,
+        "psnr_y": 16.93,
+        "halo_pct": 12.11,
+        "bw_chroma_err": 0.196078
+      },
+      "4xNomos8kDAT": {
+        "char_acc": 0.3626,
+        "cer": 0.6374,
+        "word_recall": 0.1,
+        "lines_readable": "0/6",
+        "pred_preview": "自研用做购分母好文呼像预刻试 | 对比网型：RNIESRGANVOCR | 图招：0CR双钢率95名以上 | 分用年：4光期小图值2025",
+        "lpips": 0.1526,
+        "psnr_y": 19.13,
+        "halo_pct": 2.62,
+        "bw_chroma_err": 0.188235
+      },
+      "VOSR2_Raw": {
+        "char_acc": 0.989,
+        "cer": 0.011,
+        "word_recall": 0.9,
+        "lines_readable": "6/6",
+        "pred_preview": "自研图像超分与文字保真测试 | 核心算法：正交小波与零色偏锁 | 对比模型：RealESRGAN与VOSR | 拒绝火星文。追求真实可读细节 | 指标：OCR准确率95%以上 | 分辨率：4倍无损高清重建2026",
+        "lpips": 0.0316,
+        "psnr_y": 22.2,
+        "halo_pct": 2.09,
+        "bw_chroma_err": 0.043137
+      },
+      "Shield_MeyerDAT_VOSR": {
+        "char_acc": 0.989,
+        "cer": 0.011,
+        "word_recall": 0.9,
+        "lines_readable": "6/6",
+        "pred_preview": "自研图像超分与文字保真测试 | 核心算法：正交小波与零色偏锁 | 对比模型：RealESRGAN与VOSR | 拒绝火星文。追求真实可读细节 | 指标：OCR准确率95%以上 | 分辨率：4倍无损高清重建2026",
+        "lpips": 0.1266,
+        "psnr_y": 20.68,
+        "halo_pct": 2.03,
+        "bw_chroma_err": 0.0
+      },
+      "OmniGeoSR_SoftRef": {
+        "char_acc": 0.989,
+        "cer": 0.011,
+        "word_recall": 0.9,
+        "lines_readable": "6/6",
+        "pred_preview": "自研图像超分与文字保真测试 | 核心算法：正交小波与零色偏锁 | 对比模型：RealESRGAN与VOSR | 拒绝火星文。追求真实可读细节 | 指标：OCR准确率95%以上 | 分辨率：4倍无损高清重建2026",
+        "lpips": 0.1266,
+        "psnr_y": 20.68,
+        "halo_pct": 2.03,
+        "bw_chroma_err": 0.0
+      },
+      "OmniGeoSR_TextV1": {
+        "char_acc": 0.978,
+        "cer": 0.022,
+        "word_recall": 0.8,
+        "lines_readable": "6/6",
+        "pred_preview": "自研图像超分享文字保真测试 | 核心算法：正交小波与零色偏锁 | 对比模型：RealESRGAN与VOSR | 拒绝火星文。追求真实可读细节 | 指标：OCR准确率95%以上 | 分辨率：4倍无损高清重建2026",
+        "lpips": 0.0933,
+        "psnr_y": 17.5,
+        "halo_pct": 2.66,
+        "bw_chroma_err": 0.0
+      }
+    },
+    "T4_Signboard_JPEG": {
+      "LR_Bicubic": {
+        "char_acc": 0.8133,
+        "cer": 0.1867,
+        "word_recall": 0.5,
+        "lines_readable": "3/5",
+        "pred_preview": "CENTRALSTATION | PLATFORM4BEXPRESS | NEKTTRAINEOOIS | EXITNOTHGATE | TICEEEOPFECOEN",
+        "lpips": 0.435,
+        "psnr_y": 20.87,
+        "halo_pct": 22.34,
+        "bw_chroma_err": 0.678431
+      },
+      "GT": {
+        "char_acc": 1.0,
+        "cer": 0.0,
+        "word_recall": 1.0,
+        "lines_readable": "5/5",
+        "pred_preview": "CENTRAL STATION | PLATFORM 4B EXPRESS | EXPRESS | NEXT TRAIN: 20:45 | EXIT NORTH GATE | TICKETOFFICEOPEN",
+        "lpips": 0.0,
+        "psnr_y": 100.0,
+        "halo_pct": 0.0,
+        "bw_chroma_err": 0.603922
+      },
+      "RealESRGAN_x4": {
+        "char_acc": 0.3333,
+        "cer": 0.6667,
+        "word_recall": 0.0,
+        "lines_readable": "0/5",
+        "pred_preview": "CEIUL STATON | PUFOUMAODPNESS",
+        "lpips": 0.0833,
+        "psnr_y": 22.05,
+        "halo_pct": 11.86,
+        "bw_chroma_err": 0.909804
+      },
+      "RealPLKSR": {
+        "char_acc": 0.4,
+        "cer": 0.6,
+        "word_recall": 0.0714,
+        "lines_readable": "1/5",
+        "pred_preview": "CEIRALSTATION | PUFOAN ABEORESS | DOEKOVODDOIVN",
+        "lpips": 0.1895,
+        "psnr_y": 20.37,
+        "halo_pct": 19.54,
+        "bw_chroma_err": 0.788235
+      },
+      "4xNomos8kDAT": {
+        "char_acc": 0.5733,
+        "cer": 0.4267,
+        "word_recall": 0.0,
+        "lines_readable": "1/5",
+        "pred_preview": "CEHTRAL SYATION | PLAYFORM AB EOORESS | OKT THAINIAOAS | EKTNOIIH QAE | TEHEEOFVTODON",
+        "lpips": 0.1189,
+        "psnr_y": 22.6,
+        "halo_pct": 18.7,
+        "bw_chroma_err": 0.803922
+      },
+      "VOSR2_Raw": {
+        "char_acc": 0.9867,
+        "cer": 0.0133,
+        "word_recall": 0.9286,
+        "lines_readable": "5/5",
+        "pred_preview": "CENTRAL STATION | PLATFORM48 EXPRESS | NEXT TRAIN: 20:45 | EXITNORTHGATE | TICKETOFFICEOPEN",
+        "lpips": 0.0338,
+        "psnr_y": 29.21,
+        "halo_pct": 5.13,
+        "bw_chroma_err": 0.745098
+      },
+      "Shield_MeyerDAT_VOSR": {
+        "char_acc": 1.0,
+        "cer": 0.0,
+        "word_recall": 1.0,
+        "lines_readable": "5/5",
+        "pred_preview": "CENTRAL STATION | PLATFORM4B EXPRESS | NEXTTRAIN:20:45 | EXITNORTHGATE | TICKETOFFICEOPEN",
+        "lpips": 0.0663,
+        "psnr_y": 26.19,
+        "halo_pct": 6.03,
+        "bw_chroma_err": 0.709804
+      },
+      "OmniGeoSR_SoftRef": {
+        "char_acc": 1.0,
+        "cer": 0.0,
+        "word_recall": 1.0,
+        "lines_readable": "5/5",
+        "pred_preview": "CENTRAL STATION | PLATFORM4B EXPRESS | NEXTTRAIN:20:45 | EXITNORTHGATE | TICKETOFFICEOPEN",
+        "lpips": 0.0658,
+        "psnr_y": 26.27,
+        "halo_pct": 6.07,
+        "bw_chroma_err": 0.709804
+      },
+      "OmniGeoSR_TextV1": {
+        "char_acc": 1.0,
+        "cer": 0.0,
+        "word_recall": 1.0,
+        "lines_readable": "5/5",
+        "pred_preview": "CENTRAL STATION | PLATFORM4B EXPRESS | NEXTTRAIN:20:45 | EXITNORTHGATE | TICKETOFFICEOPEN",
+        "lpips": 0.0744,
+        "psnr_y": 22.07,
+        "halo_pct": 6.12,
+        "bw_chroma_err": 0.709804
+      }
+    },
+    "T5_Manga_Bubble_BW": {
+      "LR_Bicubic": {
+        "char_acc": 1.0,
+        "cer": 0.0,
+        "word_recall": 1.0,
+        "lines_readable": "4/4",
+        "pred_preview": "NO MOREMARTIAN | TEXTIN4KMANGA! | CRISPLINES&DOTS | ZERO COLORTINT!",
+        "lpips": 0.346,
+        "psnr_y": 15.5,
+        "halo_pct": 23.89,
+        "bw_chroma_err": 0.0
+      },
+      "GT": {
+        "char_acc": 1.0,
+        "cer": 0.0,
+        "word_recall": 1.0,
+        "lines_readable": "4/4",
+        "pred_preview": "NO MORE MARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!",
+        "lpips": 0.0,
+        "psnr_y": 100.0,
+        "halo_pct": 0.0,
+        "bw_chroma_err": 0.0
+      },
+      "RealESRGAN_x4": {
+        "char_acc": 0.8393,
+        "cer": 0.1607,
+        "word_recall": 0.4615,
+        "lines_readable": "2/4",
+        "pred_preview": "NO MOAE MARYIAN | TEXT In aK MANGAI | CRUSP LIHES & DOTS | ZERO COLOR THT",
+        "lpips": 0.1191,
+        "psnr_y": 17.88,
+        "halo_pct": 8.44,
+        "bw_chroma_err": 0.321569
+      },
+      "RealPLKSR": {
+        "char_acc": 0.8929,
+        "cer": 0.1071,
+        "word_recall": 0.6923,
+        "lines_readable": "3/4",
+        "pred_preview": "NO PIORE MARTIAN | TEXT IN AK MANGA! | CSP LINES & DOTS | ZERO COLOR TIMT!",
+        "lpips": 0.0999,
+        "psnr_y": 16.2,
+        "halo_pct": 66.67,
+        "bw_chroma_err": 0.14902
+      },
+      "4xNomos8kDAT": {
+        "char_acc": 0.9643,
+        "cer": 0.0357,
+        "word_recall": 0.8462,
+        "lines_readable": "4/4",
+        "pred_preview": "NO MORE MARTIAN | TEXT IN AK MANGA! | CRISP LINES & OOTS | ZERO COLOR TINT!",
+        "lpips": 0.1509,
+        "psnr_y": 17.24,
+        "halo_pct": 35.6,
+        "bw_chroma_err": 0.227451
+      },
+      "VOSR2_Raw": {
+        "char_acc": 1.0,
+        "cer": 0.0,
+        "word_recall": 1.0,
+        "lines_readable": "4/4",
+        "pred_preview": "NO MORE MARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!",
+        "lpips": 0.0626,
+        "psnr_y": 20.41,
+        "halo_pct": 16.07,
+        "bw_chroma_err": 0.027451
+      },
+      "Shield_MeyerDAT_VOSR": {
+        "char_acc": 1.0,
+        "cer": 0.0,
+        "word_recall": 1.0,
+        "lines_readable": "4/4",
+        "pred_preview": "NO MORE MARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!",
+        "lpips": 0.0947,
+        "psnr_y": 18.89,
+        "halo_pct": 20.28,
+        "bw_chroma_err": 0.0
+      },
+      "OmniGeoSR_SoftRef": {
+        "char_acc": 1.0,
+        "cer": 0.0,
+        "word_recall": 1.0,
+        "lines_readable": "4/4",
+        "pred_preview": "NO MOREMARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!",
+        "lpips": 0.0951,
+        "psnr_y": 18.89,
+        "halo_pct": 20.27,
+        "bw_chroma_err": 0.0
+      },
+      "OmniGeoSR_TextV1": {
+        "char_acc": 1.0,
+        "cer": 0.0,
+        "word_recall": 1.0,
+        "lines_readable": "4/4",
+        "pred_preview": "NO MOREMARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!",
+        "lpips": 0.0951,
+        "psnr_y": 18.89,
+        "halo_pct": 20.27,
+        "bw_chroma_err": 0.0
+      }
+    }
+  },
+  "vosr_ok": true
+}

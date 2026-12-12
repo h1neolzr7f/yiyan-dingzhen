@@ -1,0 +1,533 @@
+{
+  "device": "NVIDIA L4",
+  "backbone_3b": "seedvr2_ema_3b_fp16.safetensors",
+  "dinov2_backend": "timm",
+  "params": 2693070,
+  "frozen_dinov2_params": 22056192,
+  "fp16_mb": 5.4,
+  "train_patches": 96,
+  "phase1_steps": 850,
+  "phase2_steps": 1950,
+  "cache_stats": {
+    "tr_reused": 0,
+    "tr_generated": 96,
+    "ev_reused": 0,
+    "ev_generated": 35,
+    "seedvr2_elapsed_s": 1121.9
+  },
+  "domains": {
+    "Hostile_MBlur_ISO": {
+      "SeedVR2_lab": {
+        "psnr": 25.3413,
+        "ssim": 0.6904,
+        "lpips": 0.3263,
+        "dists": 0.4037,
+        "halo": 5.4583,
+        "dc": 3.679
+      },
+      "SeedVR2_graph_wavelet": {
+        "psnr": 25.4087,
+        "ssim": 0.6949,
+        "lpips": 0.3197,
+        "dists": 0.3992,
+        "halo": 4.8447,
+        "dc": 3.486
+      },
+      "GeoSeed_v22": {
+        "psnr": 25.5783,
+        "ssim": 0.7059,
+        "lpips": 0.3037,
+        "dists": 0.4032,
+        "halo": 3.9025,
+        "dc": 3.4503
+      },
+      "GeoSeed_v3": {
+        "psnr": 25.6883,
+        "ssim": 0.7122,
+        "lpips": 0.307,
+        "dists": 0.4012,
+        "halo": 3.0833,
+        "dc": 3.4275
+      },
+      "GeoSeed_v4": {
+        "psnr": 25.5027,
+        "ssim": 0.7068,
+        "lpips": 0.3227,
+        "dists": 0.4178,
+        "halo": 4.6178,
+        "dc": 3.643
+      }
+    },
+    "D10_Hard_Real": {
+      "SeedVR2_lab": {
+        "psnr": 22.0429,
+        "ssim": 0.8906,
+        "lpips": 0.1023,
+        "dists": 0.2524,
+        "halo": 7.6725,
+        "dc": 3.682
+      },
+      "SeedVR2_graph_wavelet": {
+        "psnr": 22.6078,
+        "ssim": 0.9474,
+        "lpips": 0.0493,
+        "dists": 0.1665,
+        "halo": 1.1427,
+        "dc": 1.207
+      },
+      "GeoSeed_v22": {
+        "psnr": 22.6167,
+        "ssim": 0.9467,
+        "lpips": 0.0495,
+        "dists": 0.1727,
+        "halo": 1.1755,
+        "dc": 1.2815
+      },
+      "GeoSeed_v3": {
+        "psnr": 22.6517,
+        "ssim": 0.9297,
+        "lpips": 0.083,
+        "dists": 0.1721,
+        "halo": 0.7298,
+        "dc": 1.6733
+      },
+      "GeoSeed_v4": {
+        "psnr": 22.5212,
+        "ssim": 0.9283,
+        "lpips": 0.0857,
+        "dists": 0.1779,
+        "halo": 0.764,
+        "dc": 1.841
+      }
+    },
+    "D7_JPEG_Noisy": {
+      "SeedVR2_lab": {
+        "psnr": 24.3114,
+        "ssim": 0.7547,
+        "lpips": 0.2292,
+        "dists": 0.3502,
+        "halo": 6.7167,
+        "dc": 3.2117
+      },
+      "SeedVR2_graph_wavelet": {
+        "psnr": 24.3696,
+        "ssim": 0.7594,
+        "lpips": 0.2263,
+        "dists": 0.3462,
+        "halo": 6.098,
+        "dc": 3.0465
+      },
+      "GeoSeed_v22": {
+        "psnr": 24.5859,
+        "ssim": 0.7619,
+        "lpips": 0.2419,
+        "dists": 0.3559,
+        "halo": 3.0692,
+        "dc": 3.0245
+      },
+      "GeoSeed_v3": {
+        "psnr": 24.6782,
+        "ssim": 0.7678,
+        "lpips": 0.2462,
+        "dists": 0.3518,
+        "halo": 2.1167,
+        "dc": 3.0545
+      },
+      "GeoSeed_v4": {
+        "psnr": 24.5613,
+        "ssim": 0.7642,
+        "lpips": 0.246,
+        "dists": 0.3606,
+        "halo": 2.5612,
+        "dc": 3.2927
+      }
+    },
+    "D4_UI_Text_Hard": {
+      "SeedVR2_lab": {
+        "psnr": 17.9749,
+        "ssim": 0.8019,
+        "lpips": 0.1007,
+        "dists": 0.3302,
+        "halo": 2.5097,
+        "dc": 4.176
+      },
+      "SeedVR2_graph_wavelet": {
+        "psnr": 17.7936,
+        "ssim": 0.8104,
+        "lpips": 0.0891,
+        "dists": 0.2843,
+        "halo": 1.272,
+        "dc": 2.1345
+      },
+      "GeoSeed_v22": {
+        "psnr": 17.9311,
+        "ssim": 0.8049,
+        "lpips": 0.0836,
+        "dists": 0.2828,
+        "halo": 0.7472,
+        "dc": 2.1183
+      },
+      "GeoSeed_v3": {
+        "psnr": 17.8907,
+        "ssim": 0.8009,
+        "lpips": 0.0898,
+        "dists": 0.2913,
+        "halo": 0.4415,
+        "dc": 2.4377
+      },
+      "GeoSeed_v4": {
+        "psnr": 17.9419,
+        "ssim": 0.8031,
+        "lpips": 0.0882,
+        "dists": 0.2911,
+        "halo": 0.6345,
+        "dc": 2.4635
+      }
+    },
+    "D1_Anime_Clean": {
+      "SeedVR2_lab": {
+        "psnr": 27.0979,
+        "ssim": 0.9258,
+        "lpips": 0.0685,
+        "dists": 0.187,
+        "halo": 3.198,
+        "dc": 1.3505
+      },
+      "SeedVR2_graph_wavelet": {
+        "psnr": 26.9517,
+        "ssim": 0.9295,
+        "lpips": 0.0684,
+        "dists": 0.1832,
+        "halo": 1.4575,
+        "dc": 1.4002
+      },
+      "GeoSeed_v22": {
+        "psnr": 27.6491,
+        "ssim": 0.9367,
+        "lpips": 0.0594,
+        "dists": 0.1804,
+        "halo": 2.1355,
+        "dc": 0.8818
+      },
+      "GeoSeed_v3": {
+        "psnr": 27.8578,
+        "ssim": 0.9377,
+        "lpips": 0.0526,
+        "dists": 0.1644,
+        "halo": 0.7583,
+        "dc": 0.796
+      },
+      "GeoSeed_v4": {
+        "psnr": 27.7536,
+        "ssim": 0.9414,
+        "lpips": 0.056,
+        "dists": 0.1688,
+        "halo": 1.5882,
+        "dc": 0.866
+      }
+    },
+    "D3_Kodak_Clean": {
+      "SeedVR2_lab": {
+        "psnr": 28.0704,
+        "ssim": 0.7572,
+        "lpips": 0.2902,
+        "dists": 0.3435,
+        "halo": 4.045,
+        "dc": 2.8022
+      },
+      "SeedVR2_graph_wavelet": {
+        "psnr": 27.9196,
+        "ssim": 0.7503,
+        "lpips": 0.2973,
+        "dists": 0.3488,
+        "halo": 4.1465,
+        "dc": 3.0328
+      },
+      "GeoSeed_v22": {
+        "psnr": 28.8144,
+        "ssim": 0.7781,
+        "lpips": 0.2678,
+        "dists": 0.333,
+        "halo": 2.2067,
+        "dc": 2.4965
+      },
+      "GeoSeed_v3": {
+        "psnr": 29.6169,
+        "ssim": 0.8137,
+        "lpips": 0.2437,
+        "dists": 0.307,
+        "halo": 1.3525,
+        "dc": 2.046
+      },
+      "GeoSeed_v4": {
+        "psnr": 29.3724,
+        "ssim": 0.8024,
+        "lpips": 0.2467,
+        "dists": 0.3173,
+        "halo": 1.8405,
+        "dc": 2.1818
+      }
+    },
+    "D5_Manga_Halftone": {
+      "SeedVR2_lab": {
+        "psnr": 13.6057,
+        "ssim": 0.6885,
+        "lpips": 0.2314,
+        "dists": 0.3936,
+        "halo": 8.0395,
+        "dc": 0.0
+      },
+      "SeedVR2_graph_wavelet": {
+        "psnr": 13.3552,
+        "ssim": 0.6958,
+        "lpips": 0.2312,
+        "dists": 0.372,
+        "halo": 3.32,
+        "dc": 0.0
+      },
+      "GeoSeed_v22": {
+        "psnr": 14.2884,
+        "ssim": 0.7299,
+        "lpips": 0.2329,
+        "dists": 0.3606,
+        "halo": 0.7615,
+        "dc": 0.0
+      },
+      "GeoSeed_v3": {
+        "psnr": 14.2549,
+        "ssim": 0.6605,
+        "lpips": 0.2417,
+        "dists": 0.3756,
+        "halo": 0.7705,
+        "dc": 0.0
+      },
+      "GeoSeed_v4": {
+        "psnr": 12.955,
+        "ssim": 0.6587,
+        "lpips": 0.2579,
+        "dists": 0.4044,
+        "halo": 4.584,
+        "dc": 0.0
+      }
+    }
+  },
+  "overall_mean": {
+    "SeedVR2_lab": {
+      "psnr": 22.6349,
+      "ssim": 0.787,
+      "lpips": 0.1927,
+      "dists": 0.323,
+      "halo": 5.3771,
+      "dc": 2.7002
+    },
+    "SeedVR2_graph_wavelet": {
+      "psnr": 22.6295,
+      "ssim": 0.7982,
+      "lpips": 0.183,
+      "dists": 0.3,
+      "halo": 3.1831,
+      "dc": 2.0439
+    },
+    "GeoSeed_v22": {
+      "psnr": 23.0663,
+      "ssim": 0.8092,
+      "lpips": 0.177,
+      "dists": 0.2984,
+      "halo": 1.9998,
+      "dc": 1.8932
+    },
+    "GeoSeed_v3": {
+      "psnr": 23.2341,
+      "ssim": 0.8032,
+      "lpips": 0.1806,
+      "dists": 0.2947,
+      "halo": 1.3218,
+      "dc": 1.9193
+    },
+    "GeoSeed_v4": {
+      "psnr": 22.944,
+      "ssim": 0.8007,
+      "lpips": 0.1862,
+      "dists": 0.3054,
+      "halo": 2.37,
+      "dc": 2.0411
+    }
+  },
+  "ifcsr_hanning_audit": {
+    "d1_6_jpeg_noisy_777": {
+      "alpha_0.0_psnr": 20.5227,
+      "alpha_0.0_lpips": 0.7117,
+      "alpha_0.0_max_rgb_spread": 0.89750439,
+      "alpha_0.5_psnr": 20.8307,
+      "alpha_0.5_lpips": 0.4385,
+      "alpha_0.5_max_rgb_spread": 0.84390259,
+      "alpha_1.0_psnr": 20.314,
+      "alpha_1.0_lpips": 0.3285,
+      "alpha_1.0_max_rgb_spread": 0.80765396
+    },
+    "d5_0_clean_777": {
+      "alpha_0.0_psnr": 9.9404,
+      "alpha_0.0_lpips": 0.751,
+      "alpha_0.0_max_rgb_spread": 0.0,
+      "alpha_0.5_psnr": 10.9509,
+      "alpha_0.5_lpips": 0.6626,
+      "alpha_0.5_max_rgb_spread": 0.0,
+      "alpha_1.0_psnr": 11.3897,
+      "alpha_1.0_lpips": 0.601,
+      "alpha_1.0_max_rgb_spread": 0.0
+    }
+  },
+  "v4_bootstrap_vs_seedvr2_lab": {
+    "psnr": {
+      "mean_diff": 0.30906,
+      "ci95_lo": -0.0583,
+      "ci95_hi": 0.61018,
+      "p_value": 0.088
+    },
+    "ssim": {
+      "mean_diff": 0.01369,
+      "ci95_lo": -0.00762,
+      "ci95_hi": 0.03057,
+      "p_value": 0.1744
+    },
+    "lpips": {
+      "mean_diff": -0.00649,
+      "ci95_lo": -0.02224,
+      "ci95_hi": 0.01069,
+      "p_value": 0.4324
+    },
+    "dists": {
+      "mean_diff": -0.01755,
+      "ci95_lo": -0.03334,
+      "ci95_hi": -0.00119,
+      "p_value": 0.038
+    },
+    "halo": {
+      "mean_diff": -3.00707,
+      "ci95_lo": -4.41401,
+      "ci95_hi": -1.7803,
+      "p_value": 0.0
+    },
+    "dc": {
+      "mean_diff": -0.65907,
+      "ci95_lo": -1.00006,
+      "ci95_hi": -0.34948,
+      "p_value": 0.0
+    }
+  },
+  "v4_bootstrap_vs_graph_wavelet": {
+    "psnr": {
+      "mean_diff": 0.31452,
+      "ci95_lo": -0.03925,
+      "ci95_hi": 0.63928,
+      "p_value": 0.0816
+    },
+    "ssim": {
+      "mean_diff": 0.00247,
+      "ci95_lo": -0.01864,
+      "ci95_hi": 0.01944,
+      "p_value": 0.7532
+    },
+    "lpips": {
+      "mean_diff": 0.00313,
+      "ci95_lo": -0.01309,
+      "ci95_hi": 0.02119,
+      "p_value": 0.7372
+    },
+    "dists": {
+      "mean_diff": 0.00537,
+      "ci95_lo": -0.00605,
+      "ci95_hi": 0.01916,
+      "p_value": 0.3912
+    },
+    "halo": {
+      "mean_diff": -0.81304,
+      "ci95_lo": -2.25121,
+      "ci95_hi": 0.76086,
+      "p_value": 0.2996
+    },
+    "dc": {
+      "mean_diff": -0.00271,
+      "ci95_lo": -0.2375,
+      "ci95_hi": 0.24094,
+      "p_value": 0.9632
+    }
+  },
+  "v4_bootstrap_vs_v22": {
+    "psnr": {
+      "mean_diff": -0.12229,
+      "ci95_lo": -0.41317,
+      "ci95_hi": 0.10261,
+      "p_value": 0.3644
+    },
+    "ssim": {
+      "mean_diff": -0.00845,
+      "ci95_lo": -0.02698,
+      "ci95_hi": 0.00484,
+      "p_value": 0.2992
+    },
+    "lpips": {
+      "mean_diff": 0.00919,
+      "ci95_lo": -0.00284,
+      "ci95_hi": 0.02449,
+      "p_value": 0.166
+    },
+    "dists": {
+      "mean_diff": 0.00702,
+      "ci95_lo": -0.00269,
+      "ci95_hi": 0.01944,
+      "p_value": 0.1884
+    },
+    "halo": {
+      "mean_diff": 0.37029,
+      "ci95_lo": -0.50484,
+      "ci95_hi": 1.65197,
+      "p_value": 0.608
+    },
+    "dc": {
+      "mean_diff": 0.14789,
+      "ci95_lo": -0.03017,
+      "ci95_hi": 0.3447,
+      "p_value": 0.11
+    }
+  },
+  "v4_bootstrap_vs_v3": {
+    "psnr": {
+      "mean_diff": -0.29007,
+      "ci95_lo": -0.69338,
+      "ci95_hi": 0.05266,
+      "p_value": 0.1096
+    },
+    "ssim": {
+      "mean_diff": -0.00251,
+      "ci95_lo": -0.02014,
+      "ci95_hi": 0.01826,
+      "p_value": 0.7552
+    },
+    "lpips": {
+      "mean_diff": 0.0056,
+      "ci95_lo": 0.00029,
+      "ci95_hi": 0.01164,
+      "p_value": 0.038
+    },
+    "dists": {
+      "mean_diff": 0.01065,
+      "ci95_lo": 0.00329,
+      "ci95_hi": 0.0201,
+      "p_value": 0.0036
+    },
+    "halo": {
+      "mean_diff": 1.04825,
+      "ci95_lo": 0.23767,
+      "ci95_hi": 2.29491,
+      "p_value": 0.0
+    },
+    "dc": {
+      "mean_diff": 0.12186,
+      "ci95_lo": 0.02714,
+      "ci95_hi": 0.22447,
+      "p_value": 0.0108
+    }
+  },
+  "total_elapsed_s": 2096.8
+}

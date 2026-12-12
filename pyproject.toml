@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yiyan-dingzhen"
+version = "0.1.0"
+description = "义眼盯真 (Yiyan-Dingzhen): Verified 4K Super-Resolution & Anti-Martian Text Shield for Photos, Anime, B&W Manga, and UI/Documents."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+  {name = "h1neolzr7f"}
+]
+keywords = [
+  "super-resolution",
+  "upscaling",
+  "anime-upscaler",
+  "text-super-resolution",
+  "ocr",
+  "comfyui",
+  "lean4",
+  "anti-halo",
+  "vosr",
+  "plksr",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Image Processing",
+  "Topic :: Multimedia :: Graphics",
+]
+dependencies = [
+  "numpy>=1.24",
+  "pillow>=10.0",
+  "torch>=2.1",
+]
+
+[project.optional-dependencies]
+ocr = [
+  "rapidocr-onnxruntime>=1.3.20",
+]
+backends = [
+  "spandrel>=0.4.0",
+  "huggingface-hub>=0.24.0",
+  "safetensors>=0.4.3",
+]
+bench = [
+  "rapidocr-onnxruntime>=1.3.20",
+  "lpips>=0.1.4",
+  "spandrel>=0.4.0",
+  "huggingface-hub>=0.24.0",
+]
+all = [
+  "rapidocr-onnxruntime>=1.3.20",
+  "spandrel>=0.4.0",
+  "huggingface-hub>=0.24.0",
+  "safetensors>=0.4.3",
+  "lpips>=0.1.4",
+]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+yiyan = "yiyan_dingzhen.cli:main"
+dingzhen = "yiyan_dingzhen.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/h1neolzr7f/yiyan-dingzhen"
+Repository = "https://github.com/h1neolzr7f/yiyan-dingzhen"
+Issues = "https://github.com/h1neolzr7f/yiyan-dingzhen/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
