@@ -143,7 +143,10 @@ class YiyanSoftRefOCRNode:
                 "strength": ("FLOAT", {"default": 0.45, "min": 0.0, "max": 1.0, "step": 0.05}),
                 "min_conf": ("FLOAT", {"default": 0.50, "min": 0.1, "max": 0.99, "step": 0.05}),
                 "prefer_mono": ("BOOLEAN", {"default": False}),
-            }
+            },
+            "optional": {
+                "ocr_backend": (["rapidocr", "ppocrv5"], {"default": "rapidocr"}),
+            },
         }
 
     RETURN_TYPES = ("IMAGE", "INT")
@@ -158,6 +161,7 @@ class YiyanSoftRefOCRNode:
         strength: float = 0.45,
         min_conf: float = 0.50,
         prefer_mono: bool = False,
+        ocr_backend: str = "rapidocr",
     ) -> Tuple[torch.Tensor, int]:
         sr_b = _comfy_to_bchw(image)
         lr_b = _comfy_to_bchw(lr_image)
@@ -165,7 +169,7 @@ class YiyanSoftRefOCRNode:
         total_applied = 0
         for i in range(sr_b.shape[0]):
             pil_sr = tensor_to_pil(sr_b[i : i + 1])
-            dets = detect_text_multiscale_rapidocr(pil_sr)
+            dets = detect_text_multiscale_rapidocr(pil_sr, backend=ocr_backend)
             if dets:
                 pil_sr, st = soft_reference_ocr_sharpen(
                     pil_sr, dets, min_conf=min_conf, strength=strength, prefer_mono=prefer_mono

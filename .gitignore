@@ -15,3 +15,4 @@ build/
 outputs/
 work/
 .DS_Store
+weights/yiyan_vosr2_omnilora_*.safetensors

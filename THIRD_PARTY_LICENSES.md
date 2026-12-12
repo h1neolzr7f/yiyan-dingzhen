@@ -10,6 +10,7 @@ Optional upstream open-source models and libraries that `yiyan-dingzhen` can orc
 | **SeedVR2** (`numz/ComfyUI-SeedVR2_VideoUpscaler`, ByteDance SeedVR2) | Optional 3B/7B 1-step diffusion backbone paired with `Yiyan-OmniDualSkip v2.4` | **Apache-2.0** | https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler |
 | **VOSR 2.0** (`cswry/VOSR`, `CSWRY/VOSR`) | Vision-only 1.4B one-step DiT backbone for text/UI/document/photo restoration | **Apache-2.0** | https://github.com/cswry/VOSR |
 | **RapidOCR** (`rapidocr-onnxruntime`) | Fast ONNX OCR engine for SoftRef guidance and Anti-Goodhart CER benchmarking | **Apache-2.0** | https://github.com/RapidAI/RapidOCR |
+| **Baidu PaddleOCR / PP-OCRv5** (`PaddlePaddle/PaddleOCR`, `frotms/PaddleOCR2Pytorch`, `JoyCN/PaddleOCR-Pytorch`, `bluecopa/paddleocr-v5-onnx`) | Frozen differentiable `PP-OCRv5_server_rec` stroke+CTC training teacher for `OmniLoRA v3` & optional ONNX `SoftRef` backend (18,385-class CJK/Digit/Formula) | **Apache-2.0** | https://github.com/PaddlePaddle/PaddleOCR |
 | **PaddleOCR-VL** (`PaddlePaddle/PaddleOCR-VL`) | Optional 0.9B VLM text spotter for tiny/dense CJK & Latin typography | **Apache-2.0** | https://huggingface.co/PaddlePaddle |
 | **Real-ESRGAN** (`RealESRGAN_x4plus`, `RealESRGAN_x4plus_anime_6B`) | Classic photography (severe noise/Row-4) and fast anime 6B upscaling backbones | **BSD-3-Clause** | https://github.com/xinntao/Real-ESRGAN |
 | **PLKSR** (`dslisleedh/PLKSR`) | Architectural inspiration for Partial Large Kernel CNN acceleration | **MIT** | https://github.com/dslisleedh/PLKSR |

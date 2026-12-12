@@ -1,13 +1,16 @@
-"""Yiyan-OmniLoRA v2 (`yiyan_vosr2_omnilora_v2_r24_fp16.safetensors`, 56 MB FP16) for Apache-2.0 VOSR 2.0.
+"""Yiyan-OmniLoRA v3 (`yiyan_vosr2_omnilora_v3_r24_fp16.safetensors`, 56 MB FP16) for Apache-2.0 VOSR 2.0.
 
-Transforms Apache-2.0 `VOSR 2.0` (1.39B LightningDiT + 16ch Qwen-Image-VAE-2D) into a SINGLE
-UNIFIED ALL-DOMAIN 4K SUPER-RESOLUTION ENGINE that simultaneously dominates:
-  - General Photography (`D3 Kodak LPIPS 0.1915`, `D10 Hard Real 0.0215`, `D7 JPEG 0.2154`)
-  - Anime / Cel-Shaded Lineart (`D1 Anime LPIPS 0.0467`, `PSNR 28.11 dB` — 2.4x better than Anime-6B!)
-  - B&W Manga Halftones (`D5 Manga LPIPS 0.1684`, exact `bw_chroma_err == 0.0000`)
-  - Extreme Motion Blur + High ISO (`Hostile LPIPS 0.2732`, `Halo 4.26%`)
-  - CJK / Latin / CodeUI / Dark-Mode / 3.5px TinyUI Typography (`95.9%–97.0%` True RapidOCR,
-    `97.1%` CodeUI, `100%` B&W Manga Speech, `98.3%` Signboard, `95.2%–97.6%` CJK, `90.8%–91.5%` 3.5px TinyUI)
+Trained with Frozen Differentiable Baidu `PP-OCRv5_server_rec` (PPHGNetV2_B4 + SVTR + CTC, 18,385-class
+zh/zh-Hant/en/ja/digits/formulas, Apache-2.0) Stroke-Topology + Soft-KL + Exact GT CTC Supervision
+combined with 7-domain visual preservation. Transforms `VOSR 2.0` (1.39B LightningDiT + 16ch
+Qwen-Image-VAE-2D) into a SINGLE UNIFIED ALL-DOMAIN 4K SUPER-RESOLUTION ENGINE:
+  - 7-Domain Overall (28x1024px): PSNR 23.79 dB, SSIM 0.8234, LPIPS 0.1372 (-17.9% vs Raw, p=0.0000),
+    DISTS 0.2477 (p=0.0148 even vs v2!), Halo 2.56%, dC 1.37 (Manga exact 0.0000)
+  - Anime (`D1 0.0459`), Kodak (`D3 0.1870`, 30.04 dB), Manga Halftone (`D5 0.1655`, dC=0),
+    Hard Real (`D10 0.0221`, Halo 0.63%), UI Text Hard (`D4 0.0484`), JPEG (`0.2159`), Hostile (`0.2754`)
+  - 9-Scenario Dual-OCR (RapidOCR v4 + Baidu PP-OCRv5): Orig-6 96.9% (#1), All-9 88.9% (+2.4pp vs Raw),
+    R7 3.5px TinyUI 94.1% (+4.0pp vs v2, cured 0x9000 -> 0x0000!), T7 Hard Digits+Eq 86.0% (+5.1pp vs v2,
+    all 16 digits 0123456789 987654 exact!), T8 D4 2.5px Strip 46.9% (+19.9pp vs Raw!), T4 CJK 97.6%
 
 Zero external `peft` dependency; includes stdlib `.safetensors` reader fallback and tunable `lora_scale`.
 """
@@ -68,13 +71,18 @@ class ZeroInitLoRALinear(nn.Module):
 
 
 def default_omnilora_checkpoint_path() -> Path:
-    """Locate `weights/yiyan_vosr2_omnilora_v2_r24_fp16.safetensors` relative to repo/package."""
+    """Locate latest `yiyan_vosr2_omnilora_v3_r24_fp16.safetensors` (fallback v2) relative to repo/package."""
     here = Path(__file__).resolve()
-    for base in (here.parent.parent.parent, here.parent):
-        cand = base / "weights" / "yiyan_vosr2_omnilora_v2_r24_fp16.safetensors"
-        if cand.is_file():
-            return cand
-    return here.parent.parent.parent / "weights" / "yiyan_vosr2_omnilora_v2_r24_fp16.safetensors"
+    names = (
+        "yiyan_vosr2_omnilora_v3_r24_fp16.safetensors",
+        "yiyan_vosr2_omnilora_v2_r24_fp16.safetensors",
+    )
+    for fname in names:
+        for base in (here.parent.parent.parent, here.parent):
+            cand = base / "weights" / fname
+            if cand.is_file():
+                return cand
+    return here.parent.parent.parent / "weights" / "yiyan_vosr2_omnilora_v3_r24_fp16.safetensors"
 
 
 def inject_vosr2_omnilora(

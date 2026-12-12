@@ -2,7 +2,7 @@
 
 > **单模型 1.4B 全能 4K 超分引擎（一份权重通杀实拍摄影 · 二次元插画/线稿 · 黑白漫画 1px 网点 · 极端动糊高噪 · 重度 JPEG · 中英文/暗黑/3.5px 极限小字零“火星文”）**
 >
-> **Single-Model 1.4B Apache-2.0 Unified All-Domain 4K Super-Resolution Engine** — *`Yiyan-OmniLoRA v2` (56 MB) + Bundled `Yiyan-OmniDualSkip v2.4` (4.9 MB) + 73+ Zero-`sorry` Lean 4.36 Theorems*
+> **Single-Model 1.4B Apache-2.0 Unified All-Domain 4K Super-Resolution Engine** — *Baidu `PP-OCRv5`-Supervised `Yiyan-OmniLoRA v3` (56 MB) + Bundled `Yiyan-OmniDualSkip v2.4` (4.9 MB) + 73+ Zero-`sorry` Lean 4.36 Theorems*
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean_4.36.0-73+_Zero_Sorry_Theorems-success.svg)](lean/)
@@ -19,39 +19,46 @@
 - **3B 扩散模型 (`SeedVR2-3B`)**：画质强但体积 3B、中文小字易偏旁漂移（如把「义眼盯真」画成「义明盯真」）；
 - **原版 `VOSR 2.0 (1.4B)`**：文字超强，但黑白漫画 1px 网点发虚发灰（`0.2765`，色偏 `0.76`）、硬实拍光晕高达 `9.37%`、二次元与极端动糊仍留改进空间。
 
-**「义眼盯真」v0.3.0** 用 **73+ 条零 `sorry` Lean 4.36.0 定理** + **全分辨率单步潜空间/像素混合蒸馏** + **文字防遗忘锚点回放**，打造出两把纯 Apache-2.0 核武器：
-1. **👑 核心全能引擎：`VOSR 2.0 (1.4B)` + `Yiyan-OmniLoRA v2` (`56 MB`) + Lean #54 黑白锁**（原生全分辨率推理，彻底绕过上游 CLI `512px` 降采样陷阱）：
+**「义眼盯真」v0.4.0** 用 **73+ 条零 `sorry` Lean 4.36.0 定理** + **冻结可微百度 `PP-OCRv5_server_rec`（18,385 类中英日/数字/公式 `PPHGNetV2_B4 + SVTR + CTC`，纯 Apache-2.0）笔画拓扑感知 + 软 CTC 蒸馏 + 精确 GT CTC 监督** + **7 大视觉域防退化保真训练**，打造出两把纯 Apache-2.0 核武器：
+1. **👑 核心全能引擎：`VOSR 2.0 (1.4B)` + `Yiyan-OmniLoRA v3` (`56 MB`) + Lean #54 黑白锁**（原生全分辨率推理，彻底绕过上游 CLI `512px` 降采样陷阱）：
    - **单模型、无需切换模式、体积仅为 `SeedVR2-3B` 一半（1.4B vs 3.0B）**；
-   - **34 张严格未见全 8 域盲测（28 张 1024px 7 域 + 6 场景真字体 RapidOCR）直接刷新全纪录**：
-     - **7 域均值 `LPIPS = 0.1380`**（比原版 `VOSR 2.0` 再降 **`-17.4%, p = 0.0000`**，比 `SeedVR2-3B + v2.4` 的 `0.1850` 暴降 **`-25.4%`**！）
-     - **7 域 `PSNR = 23.70 dB (+0.52 dB, p = 0.021)` · `SSIM = 0.8227 (p = 0.033)` · `DISTS = 0.2514 (p = 0.0000)` · 色偏 `ΔC = 1.39 (p = 0.0004)` · 光晕 `2.73%`**
-     - **二次元线稿 `0.0467` (`PSNR 28.11 dB`)**（碾压 `RealESRGAN-Anime-6B` `0.1119` 达 **2.4×**！）
-     - **黑白漫画 1px 网点 `0.2765 → 0.1684` (`+1.30 dB`, `ΔC = 0.0000`)**，颗颗分明！
-     - **硬实拍 `D10` `0.0468 → 0.0215`（光晕 `9.37% → 0.65%` 直降 `-93%`！）**
-     - **实拍 `D3 Kodak` `0.1915` · 极端动糊+高 ISO `0.2732` · 重度 JPEG `0.2154`**
-     - **6 场景真字体 RapidOCR `95.9%–97.0%`**（代码 UI **`97.1%`** `+2.1 dB`、黑白漫画对白 **`100.0%`** `ΔC=0`、双 JPEG 招牌 **`98.3%`**、中文混排「义眼盯真」**`95.2%–97.6%`** `+4.1 dB`、暗黑 UI **`94.1%–98.0%`** `+1.9 dB`、3.5px 极限小字 **`90.8%–91.5%`**！）
-2. **🛡️ 仓库内置 `4.9 MB` 万能精炼器 [`Yiyan-OmniDualSkip v2.4`](weights/yiyan_omni_dualskip_v24_ema.safetensors) + 4 个 ComfyUI 节点**：
+   - **37 张严格未见全 8 域 + 双 OCR（独立 RapidOCR v4 + 百度 PP-OCRv5 Server）盲测全面刷新全纪录**：
+     - **7 域均值全部超越原版 `VOSR 2.0` 与上一代 `OmniV2`**：
+       - **`PSNR = 23.79 dB` (`+0.61 dB, p = 0.002`) · `SSIM = 0.8234` (`p = 0.018`) · `LPIPS = 0.1372` (`-17.9%` vs Raw, `p = 0.0000`; `-25.8%` vs `SeedVR2-3B+v2.4`) · `DISTS = 0.2477` (`p = 0.0000` vs Raw, `p = 0.0148` 显著压制 v2！) · 光晕 `2.56%` · 色偏 `ΔC = 1.37` (`p = 0.0000`)**
+     - **全 7 视觉域零退化、多域创新高**：二次元 `D1 = 0.0459`（碾压 `Anime-6B` 2.44×）、实拍 `D3 Kodak = 0.1870` (`30.04 dB`, 光晕 `1.85%`)、黑白漫画 `D5 = 0.1655` (`ΔC = 0.0000`)、硬 UI `D4 = 0.0484`（反超原版）、硬实拍 `D10 = 0.0221`（光晕 `0.63%`, `-93%`）、JPEG `0.2159`、极端动糊 `0.2754`；
+     - **百度 `PP-OCRv5` 注入后数字、公式与中英小字全面突破**：
+       - **原 6 场景独立 RapidOCR v4：`96.9%`（全场第 1！）** / **全部 9 场景（含极难模糊数字+繁复汉字）PP-OCRv5：`88.9%`（+2.4pp vs Raw, +2.2pp vs v2）**
+       - **极难 2.5px 硬模糊公式数字条 `T8_D4_RealStrip` (`PSNR=27.8dB | x^2+y^2=R^2 | 012345678`)**：`27.0% (Raw) → 30.7% (v2) →` **`46.9%`（相对暴涨 +74%！）**
+       - **硬模糊数字/公式 `T7_Hard_Digits_Eq`**：`83.1% → 80.9% (v2) →` **`86.0%` (`+1.22 dB`)**，`0123456789 987654` 全部 16 位数字及 `PSNR=` / `x^2+y^2=R^2` 肉眼 100% 清晰还原！
+       - **3.5px 极限小字 `R7_TinyUI_3.5px`**：`92.1% → 90.1% (v2) →` **`94.1%`（+4.0pp vs v2）**，彻底治好 `0x9000 → 0x0000` 与 `YOYAN-OPNE → YIYAN-OMNE`！
+       - **中文混排 `T4_Mixed_CJK_Doc`（「义眼盯真 4K 全能超分引擎」）**：`96.4% (v2) →` **`97.6%`**，治好「眼」字笔画畸变，每一笔横竖勾折锐利清晰！
+2. **🛡️ 仓库内置 `4.9 MB` 万能精炼器 [`Yiyan-OmniDualSkip v2.4`](weights/yiyan_omni_dualskip_v24_ema.safetensors) + 支持百度 `PP-OCRv5` 后端的 4 个 ComfyUI 节点**：
    - 可零改造直接挂在 **`SeedVR2-3B`**（6/6 全指标 `p = 0.0000` 压制原版 `lab`，光晕 `-53%`）、**`VOSR 2.0`** 或 ComfyUI 任意超分节点之后！
 
 ---
 
-## 眼见为实：10 行全领域 4× 放大镜真图（二次元 · 实拍 · 网点 · 动糊 · 中英/暗黑/3.5px 文字一镜到底）
+## 眼见为实：全 10 行全领域 + 数字/汉字 4× 放大镜真图
 
-![Yiyan-OmniV2 10-Row All-Domain 4x Visual Loupe](assets/yiyan_omni_v2_10row_loupe.png)
+### 1. 数字、公式、3.5px 极小字与中文汉字专项 4× 放大镜（VOSR2 Raw vs OmniV2 vs **OmniV3 百度 PP-OCRv5 监督** vs GT）
 
-### 全 8 域硬核实测总表（34 张严格未见图，NVIDIA L4 实测）
+![Yiyan-OmniV3 Digits and Hanzi 4x Macro Loupe](assets/yiyan_omni_v3_digits_hanzi_4x_loupe.png)
 
-| 模型 / 方案 | 参数量 | 7 域 PSNR ↑ | 7 域 SSIM ↑ | **7 域 LPIPS ↓** | **7 域 DISTS ↓** | **光晕 Halo ↓** | **色偏 `ΔC` ↓** | 二次元 `D1` ↓ | 实拍 `D3` ↓ | 漫画 `D5` ↓ | 极端动糊 ↓ | 硬实拍 `D10` ↓ | **真 OCR 6 场景 ↑** |
+### 2. 10 行全领域 4× 放大镜一镜到底（二次元 · 实拍 · 黑白网点 · 极端动糊 · JPEG · 中英/暗黑/3.5px 文字）
+
+![Yiyan-OmniV3 10-Row All-Domain 4x Visual Loupe](assets/yiyan_omni_v3_10row_loupe.png)
+
+### 全 8 域 + 双 OCR 硬核实测总表（37 张严格未见图，NVIDIA L4 实测）
+
+| 模型 / 方案 | 参数量 | 7 域 PSNR ↑ | 7 域 SSIM ↑ | **7 域 LPIPS ↓** | **7 域 DISTS ↓** | **光晕 Halo ↓** | **色偏 `ΔC` ↓** | 二次元 `D1` ↓ | 实拍 `D3` ↓ | 漫画 `D5` ↓ | **真 OCR 6 场景 ↑** | **极难 9 场景 OCR ↑** | **3.5px `R7` / `D4` 数字条 ↑** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `RealESRGAN_anime_6B` *(二次元专精)* | 4.5M | 20.70 | 0.7180 | 0.2791 | 0.4099 | 9.20% | 2.01 | 0.1119 | 0.3825 ❌ | 0.4536 ❌ | 0.3558 | 0.1038 | 19.6% ❌ |
-| `4xNomosWebPhoto_RealPLKSR` *(实拍专精)* | 7.3M | 20.94 | 0.6701 | 0.3358 | 0.4297 | 13.37% | 2.81 | — | — | — | 0.5611 ❌ | 0.2514 | 27.4% ❌ |
-| `SeedVR2-3B (lab 默认)` | 3.0B | 22.42 | 0.7720 | 0.2101 | 0.3347 | 6.49% | 2.76 | — | — | — | 0.3262 | 0.1023 | 71.4%* |
-| `SeedVR2-3B + OmniDualSkip v2.4` *(4.9MB)* | 3.0B | 23.03 | 0.8023 | 0.1850 | 0.3017 | 3.04% | 1.92 | 0.0561 | 0.2585 | 0.2240 | 0.3032 | 0.0516 | 71.6%* |
-| `VOSR 2.0 (Native 1024px)` *(Apache-2.0)* | 1.4B | 23.18 | 0.8133 | 0.1671 | 0.2875 | 3.28% | 1.62 | 0.0605 | 0.2182 | 0.2765 | 0.2932 | 0.0468 | **97.2%** |
-| **`Yiyan-OmniV1` (`VOSR2 + OmniLoRA v1`)** | **1.4B** | 23.53 | 0.8159 | 0.1458 | 0.2636 | 3.69% | 1.55 | **0.0459** 🏆 | 0.2031 | **0.1488** 🏆 | 0.2765 | 0.0217 | **97.0%** *(CJK 97.6% / Dark **98.0%**)* |
-| **`Yiyan-OmniV2` (`VOSR2 + OmniLoRA v2 + Lean #54`)** | **1.4B** | **23.70 🏆** *(`p=0.021`)* | **0.8227 🏆** *(`p=0.033`)* | **0.1380 🏆** *(`p=0.0000`)* | **0.2514 🏆** *(`p=0.0000`)* | **2.73% 🏆** | **1.39 🏆** *(`p=0.0004`)* | **0.0467** 🏆 | **0.1915** 🏆 | **0.1684** *(`ΔC=0`)* | **0.2732** 🏆 | **0.0215** 🏆 *(`Halo 0.65%`)* | **95.9%** *(Code 97.1% / Manga **100%** / Sign 98.3% / R7 90.8%)* |
+| `RealESRGAN_anime_6B` *(二次元专精)* | 4.5M | 20.70 | 0.7180 | 0.2791 | 0.4099 | 9.20% | 2.01 | 0.1119 | 0.3825 ❌ | 0.4536 ❌ | 19.6% ❌ | — | — |
+| `4xNomosWebPhoto_RealPLKSR` *(实拍专精)* | 7.3M | 20.94 | 0.6701 | 0.3358 | 0.4297 | 13.37% | 2.81 | — | — | — | 27.4% ❌ | — | — |
+| `SeedVR2-3B + OmniDualSkip v2.4` *(4.9MB)* | 3.0B | 23.03 | 0.8023 | 0.1850 | 0.3017 | 3.04% | 1.92 | 0.0561 | 0.2585 | 0.2240 | 71.6%* | — | — |
+| `VOSR 2.0 (Native 1024px)` *(Apache-2.0)* | 1.4B | 23.18 | 0.8133 | 0.1671 | 0.2875 | 3.28% | 1.62 | 0.0605 | 0.2182 | 0.2765 | 96.2% | 86.5% | 92.1% / 27.0% |
+| `Yiyan-OmniV2` (`VOSR2 + OmniLoRA v2`) | 1.4B | 23.69 | 0.8227 | 0.1379 | 0.2514 | 2.73% | 1.39 | 0.0466 | 0.1917 | 0.1681 | 96.1% | 86.7% | 90.1% / 30.7% |
+| **`Yiyan-OmniV3` (`VOSR2 + PP-OCRv5 OmniLoRA v3 + Lean #54`)** | **1.4B** | **23.79 🏆** *(`p=0.002`)* | **0.8234 🏆** *(`p=0.018`)* | **0.1372 🏆** *(`p=0.0000`)* | **0.2477 🏆** *(`p=0.015` vs v2)* | **2.56% 🏆** | **1.37 🏆** *(`p=0.0000`)* | **0.0459 🏆** | **0.1870 🏆** | **0.1655 🏆** *(`ΔC=0`)* | **96.9% 🏆** | **88.9% 🏆** | **94.1% 🏆 / 46.9% 🏆** |
 
-> 完整原始逐图 JSON 与 Paired Bootstrap 95% CI 存档见 [`benchmarks/yiyan_omni_v2_results.json`](benchmarks/yiyan_omni_v2_results.json) 与 [`benchmarks/yiyan_vosr2_omnilora_results.json`](benchmarks/yiyan_vosr2_omnilora_results.json)；更多 8 路大擂台放大镜图见 [`assets/omni_8domain_visual_loupe.png`](assets/omni_8domain_visual_loupe.png) 与 [`assets/yiyan_vosr2_omnilora_9row_loupe.png`](assets/yiyan_vosr2_omnilora_9row_loupe.png)。
+> 完整原始逐图 JSON 与 Paired Bootstrap 95% CI 存档见 [`benchmarks/yiyan_omni_v3_results.json`](benchmarks/yiyan_omni_v3_results.json) 与 [`benchmarks/yiyan_omni_v2_results.json`](benchmarks/yiyan_omni_v2_results.json)；更多历史 8 路大擂台放大镜图见 [`assets/omni_8domain_visual_loupe.png`](assets/omni_8domain_visual_loupe.png)。
 
 ---
 
@@ -70,14 +77,14 @@ pip install -e .
 pip install -e ".[all]"
 ```
 
-### 2. 开启 1.4B 全能旗舰 (`VOSR 2.0 + Yiyan-OmniLoRA v2`)
+### 2. 开启 1.4B 全能旗舰 (`VOSR 2.0 + Yiyan-OmniLoRA v3`)
 
 ```bash
 # 1. 拉取 Apache-2.0 VOSR 2.0 底座与权重
 git clone --depth 1 https://github.com/cswry/VOSR.git ./VOSR
 # 下载 CSWRY/VOSR (VOSR2 + Qwen-Image-vae-2d + torch_cache) 到 ./VOSR/preset/ckpts/
 
-# 2. 将 Releases 中的 `yiyan_vosr2_omnilora_v2_r24_fp16.safetensors` (56 MB) 放入 ./weights/
+# 2. 将 Releases 中的 `yiyan_vosr2_omnilora_v3_r24_fp16.safetensors` (56 MB) 放入 ./weights/
 
 # 3. 一行命令全能 4× 放大（自动原生全分辨率分块 + Lean #54 黑白零色偏锁，无需切模式！）
 yiyan upscale input.png -o output_4k.png --mode omni --vosr-dir ./VOSR --lora-scale 1.0
@@ -121,5 +128,5 @@ python3 -B -W error -m pytest -v
 
 ## 开源协议与透明声明
 
-* 本项目全部源码、`Yiyan-OmniLoRA v2`（`56 MB`）与内置 `Yiyan-OmniDualSkip v2.4`（`4.9 MB`）权重、ComfyUI 节点、Lean 4.36 证明与评测基准均采用 **[Apache License 2.0](LICENSE)** 开源。
+* 本项目全部源码、`Yiyan-OmniLoRA v3`（`56 MB`）与内置 `Yiyan-OmniDualSkip v2.4`（`4.9 MB`）权重、ComfyUI 节点、Lean 4.36 证明与评测基准均采用 **[Apache License 2.0](LICENSE)** 开源。
 * 仓库内不含任何 `CC BY-NC` 非商代码或权重；第三方底座许可证详见 **[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)**。

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yiyan-dingzhen"
-version = "0.3.0"
-description = "义眼盯真 (Yiyan-Dingzhen): Single-Model 1.4B Apache-2.0 Unified All-Domain 4K Super-Resolution Engine (Yiyan-OmniLoRA v2 + 4.9MB OmniDualSkip v2.4 + 73+ Lean 4.36 Invariants)."
+version = "0.4.0"
+description = "义眼盯真 (Yiyan-Dingzhen): Single-Model 1.4B Apache-2.0 Unified All-Domain 4K Super-Resolution Engine (Baidu PP-OCRv5 Supervised OmniLoRA v3 + 4.9MB OmniDualSkip v2.4 + 73+ Lean 4.36 Invariants)."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"

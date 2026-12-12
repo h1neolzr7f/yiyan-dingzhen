@@ -31,6 +31,7 @@ from .shield import (
 from .soft_ref import (
     TextDetection,
     detect_text_multiscale_rapidocr,
+    detect_text_ppocrv5,
     detect_text_rapidocr,
     soft_reference_ocr_sharpen,
 )
@@ -49,7 +50,7 @@ from .vosr_omnilora import (
     load_vosr2_omnilora_weights,
 )
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "__version__",
@@ -71,6 +72,7 @@ __all__ = [
     "compute_psnr_halo_chroma",
     "default_omni_checkpoint_path",
     "detect_text_multiscale_rapidocr",
+    "detect_text_ppocrv5",
     "detect_text_rapidocr",
     "evaluate_true_ocr_readability",
     "exact_lean54_bw_chroma_lock",

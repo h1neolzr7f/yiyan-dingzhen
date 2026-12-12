@@ -27,6 +27,7 @@ from yiyan_dingzhen import (
     compute_psnr_halo_chroma,
     default_omni_checkpoint_path,
     default_omnilora_checkpoint_path,
+    detect_text_multiscale_rapidocr,
     exact_lean54_bw_chroma_lock,
     generate_benchmark_cases,
     inject_vosr2_omnilora,
@@ -165,6 +166,8 @@ def test_soft_reference_ocr_sharpen_runs_and_preserves_shape():
     out_im, stats = soft_reference_ocr_sharpen(im, dets, min_conf=0.5, min_ncc=0.05)
     assert out_im.size == im.size
     assert stats["total_detections"] == 1
+    with pytest.raises(ValueError):
+        detect_text_multiscale_rapidocr(im, backend="invalid_ocr_backend")
 
 
 def test_omni_dualskip_v24_checkpoint_forward_tiled_and_bw_lock(tmp_path: Path):

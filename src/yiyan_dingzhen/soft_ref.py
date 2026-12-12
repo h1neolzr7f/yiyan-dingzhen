@@ -18,6 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 _RAPIDOCR_SINGLETON = None
+_PPOCRV5_SINGLETON = None
 
 
 @dataclass(frozen=True)
@@ -169,7 +170,7 @@ def align_mask_ncc(
 
 
 def detect_text_rapidocr(img_pil: Image.Image) -> List[TextDetection]:
-    """Run lightweight RapidOCR (ONNX PP-OCRv4/v5, Apache-2.0) if installed."""
+    """Run lightweight RapidOCR (ONNX PP-OCRv4, Apache-2.0) if installed."""
     global _RAPIDOCR_SINGLETON
     if _RAPIDOCR_SINGLETON is None:
         from rapidocr_onnxruntime import RapidOCR
@@ -191,12 +192,86 @@ def detect_text_rapidocr(img_pil: Image.Image) -> List[TextDetection]:
     return dets
 
 
-def detect_text_multiscale_rapidocr(img_pil: Image.Image) -> List[TextDetection]:
-    """Run RapidOCR at 1x + 2x supersampled scales to catch tiny 10-16px UI fonts."""
+def detect_text_ppocrv5(
+    img_pil: Image.Image,
+    *,
+    cache_dir: Optional[str] = None,
+    repo_id: str = "bluecopa/paddleocr-v5-onnx",
+) -> List[TextDetection]:
+    """Run Baidu PP-OCRv5 Server ONNX (18,383-char CJK/Digit/Latin/JA, Apache-2.0) via RapidOCR.
+
+    Downloads ONNX weights + official `ppocrv5_dict.txt` from HuggingFace on first use and caches
+    them locally. Falls back cleanly to standard `detect_text_rapidocr` if offline or unavailable.
+    """
+    global _PPOCRV5_SINGLETON
+    if _PPOCRV5_SINGLETON is None:
+        from huggingface_hub import hf_hub_download
+        import rapidocr_onnxruntime
+        from rapidocr_onnxruntime import RapidOCR
+        import yaml
+
+        cdir = cache_dir or str(Path.home() / ".cache" / "yiyan_dingzhen" / "ppocrv5_onnx")
+        Path(cdir).mkdir(parents=True, exist_ok=True)
+        det_p = hf_hub_download(repo_id=repo_id, filename="PP-OCRv5_server_det_infer.onnx", local_dir=cdir)
+        rec_p = hf_hub_download(repo_id=repo_id, filename="PP-OCRv5_server_rec_infer.onnx", local_dir=cdir)
+        dict_p = hf_hub_download(repo_id=repo_id, filename="ppocrv5_dict.txt", local_dir=cdir)
+
+        base_cfg_p = Path(rapidocr_onnxruntime.__file__).resolve().parent / "config.yaml"
+        with open(base_cfg_p, encoding="utf-8") as f:
+            rcfg = yaml.safe_load(f)
+        rcfg["Det"]["model_path"] = str(det_p)
+        rcfg["Rec"]["model_path"] = str(rec_p)
+        rcfg["Rec"]["keys_path"] = str(dict_p)
+        rcfg["Rec"]["rec_img_shape"] = [3, 48, 320]
+        rcfg["Global"]["use_angle_cls"] = False
+        cfg_out = Path(cdir) / "ppocrv5_rapidocr.yaml"
+        with open(cfg_out, "w", encoding="utf-8") as f:
+            yaml.safe_dump(rcfg, f, allow_unicode=True)
+        _PPOCRV5_SINGLETON = RapidOCR(config_path=str(cfg_out))
+    res, _ = _PPOCRV5_SINGLETON(np.asarray(img_pil.convert("RGB")))
+    dets: List[TextDetection] = []
+    if not res:
+        return dets
+    for poly, txt, conf in res:
+        xs = [p[0] for p in poly]
+        ys = [p[1] for p in poly]
+        dets.append(
+            TextDetection(
+                box=(int(min(xs)), int(min(ys)), int(max(xs)), int(max(ys))),
+                text=str(txt),
+                confidence=float(conf),
+            )
+        )
+    return dets
+
+
+def detect_text_multiscale_rapidocr(
+    img_pil: Image.Image,
+    *,
+    backend: str = "rapidocr",
+    cache_dir: Optional[str] = None,
+) -> List[TextDetection]:
+    """Run OCR at 1x + 2x supersampled scales to catch tiny 10-16px UI/CJK/digit fonts.
+
+    Args:
+        backend: `"rapidocr"` (default lightweight PP-OCRv4) or `"ppocrv5"` (Baidu PP-OCRv5 Server
+            ONNX with 18,383-char CJK/Digit/Formula dictionary, auto-fallback to RapidOCR if offline).
+    """
+    if backend not in ("rapidocr", "ppocrv5"):
+        raise ValueError(f"Unsupported OCR backend '{backend}'; expected 'rapidocr' or 'ppocrv5'")
+
+    def _run_once(im: Image.Image) -> List[TextDetection]:
+        if backend == "ppocrv5":
+            try:
+                return detect_text_ppocrv5(im, cache_dir=cache_dir)
+            except Exception:
+                return detect_text_rapidocr(im)
+        return detect_text_rapidocr(im)
+
     w, h = img_pil.size
     dets: List[TextDetection] = []
     try:
-        dets.extend(detect_text_rapidocr(img_pil))
+        dets.extend(_run_once(img_pil))
     except ImportError:
         return dets
     except Exception:
@@ -204,7 +279,7 @@ def detect_text_multiscale_rapidocr(img_pil: Image.Image) -> List[TextDetection]
 
     try:
         up2 = img_pil.resize((w * 2, h * 2), Image.Resampling.LANCZOS)
-        for d in detect_text_rapidocr(up2):
+        for d in _run_once(up2):
             bx = (d.box[0] // 2, d.box[1] // 2, (d.box[2] + 1) // 2, (d.box[3] + 1) // 2)
             overlapped = False
             for i, ex in enumerate(dets):
