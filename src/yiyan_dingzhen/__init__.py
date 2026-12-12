@@ -40,7 +40,16 @@ from .tiling import (
     upscale_tiled_hanning,
 )
 
-__version__ = "0.2.0"
+from .vosr_omnilora import (
+    OMNILORA_TARGET_SUFFIXES,
+    VOSR2OmniEngine,
+    ZeroInitLoRALinear,
+    default_omnilora_checkpoint_path,
+    inject_vosr2_omnilora,
+    load_vosr2_omnilora_weights,
+)
+
+__version__ = "0.3.0"
 
 __all__ = [
     "__version__",
@@ -48,6 +57,12 @@ __all__ = [
     "BSplineUEPFramelet2D",
     "ImagePhysicsReport",
     "TextDetection",
+    "OMNILORA_TARGET_SUFFIXES",
+    "VOSR2OmniEngine",
+    "ZeroInitLoRALinear",
+    "default_omnilora_checkpoint_path",
+    "inject_vosr2_omnilora",
+    "load_vosr2_omnilora_weights",
     "YiyanEngine",
     "YiyanOmniDualSkip",
     "analyze_image_physics",

@@ -20,13 +20,17 @@ sys.path.insert(0, str(ROOT))
 from yiyan_dingzhen import (
     TextDetection,
     YiyanOmniDualSkip,
+    ZeroInitLoRALinear,
     analyze_image_physics,
     apply_geoshield_pro,
     apply_ifcsr_slider,
     compute_psnr_halo_chroma,
     default_omni_checkpoint_path,
+    default_omnilora_checkpoint_path,
     exact_lean54_bw_chroma_lock,
     generate_benchmark_cases,
+    inject_vosr2_omnilora,
+    load_vosr2_omnilora_weights,
     load_yiyan_omni_refiner,
     make_boundary_aware_hanning_1d,
     make_boundary_aware_hanning_2d,
@@ -200,6 +204,58 @@ def test_omni_dualskip_v24_checkpoint_forward_tiled_and_bw_lock(tmp_path: Path):
     sr_pil.save(sr_p)
     assert cli_main(["refine", str(sr_p), str(lr_p), "-o", str(out_p), "--device", "cpu"]) == 0
     assert out_p.is_file()
+
+
+def test_vosr2_omnilora_zero_init_and_real_checkpoint_parity():
+    # Lean Theorem 5.2: ZeroInitLoRALinear is exact base identity at init (B == 0)
+    base = torch.nn.Linear(16, 24)
+    x = torch.randn(2, 16)
+    y_base = base(x)
+    lora = ZeroInitLoRALinear(base, rank=8, alpha=8.0)
+    assert torch.allclose(lora(x), y_base, atol=1e-7)
+
+    # Verify injection + real trained 56MB checkpoint loading on a tiny mock LightningDiT block 0
+    class _MockAttn(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.qkv = torch.nn.Linear(1536, 4608)
+            self.proj = torch.nn.Linear(1536, 1536)
+
+    class _MockMLP(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.w12 = torch.nn.Linear(1536, 8192)
+            self.w3 = torch.nn.Linear(4096, 1536)
+
+    class _MockCross(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.q_linear = torch.nn.Linear(1536, 1536)
+            self.v_linear = torch.nn.Linear(1536, 1536)
+            self.proj = torch.nn.Linear(1536, 1536)
+
+    class _MockBlock(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.attn = _MockAttn()
+            self.mlp = _MockMLP()
+            self.cross_attn = _MockCross()
+
+    class _MockDiT(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.blocks = torch.nn.ModuleList([_MockBlock()])
+
+    mock_dit = _MockDiT()
+    replaced = inject_vosr2_omnilora(mock_dit, rank=24, alpha=24.0)
+    assert len(replaced) == 7
+
+    ckpt = default_omnilora_checkpoint_path()
+    if ckpt.is_file():
+        n_loaded = load_vosr2_omnilora_weights(mock_dit, ckpt, lora_scale=1.0)
+        assert n_loaded == 7
+        # Non-zero trained LoRA B weights after loading!
+        assert float(mock_dit.blocks[0].attn.qkv.lora_B.abs().max().item()) > 0.0
 
 
 def test_comfyui_nodes_end_to_end():

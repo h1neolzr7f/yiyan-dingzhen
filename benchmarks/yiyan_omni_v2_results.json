@@ -1,0 +1,288 @@
+{
+  "elapsed_s": 710.1,
+  "lora_mb_fp16": 58.44,
+  "overall_7dom": {
+    "VOSR2_Raw": {
+      "psnr": 23.178,
+      "ssim": 0.8133,
+      "lpips": 0.1671,
+      "dists": 0.2875,
+      "halo": 3.2786,
+      "dc": 1.6196
+    },
+    "Yiyan_OmniV2_Locked": {
+      "psnr": 23.696,
+      "ssim": 0.8227,
+      "lpips": 0.138,
+      "dists": 0.2514,
+      "halo": 2.7264,
+      "dc": 1.3912
+    }
+  },
+  "per_domain_7dom": {
+    "Hostile_MBlur_ISO": {
+      "VOSR2_Raw": {
+        "psnr": 25.0137,
+        "ssim": 0.6944,
+        "lpips": 0.2932,
+        "dists": 0.3915,
+        "halo": 5.895,
+        "dc": 2.8217
+      },
+      "Yiyan_OmniV2_Locked": {
+        "psnr": 25.3518,
+        "ssim": 0.7177,
+        "lpips": 0.2732,
+        "dists": 0.3754,
+        "halo": 4.2633,
+        "dc": 2.5728
+      }
+    },
+    "D10_Hard_Real": {
+      "VOSR2_Raw": {
+        "psnr": 22.6802,
+        "ssim": 0.9576,
+        "lpips": 0.0468,
+        "dists": 0.1559,
+        "halo": 9.3735,
+        "dc": 0.841
+      },
+      "Yiyan_OmniV2_Locked": {
+        "psnr": 23.5298,
+        "ssim": 0.9722,
+        "lpips": 0.0215,
+        "dists": 0.1127,
+        "halo": 0.6457,
+        "dc": 0.99
+      }
+    },
+    "D7_JPEG_Noisy": {
+      "VOSR2_Raw": {
+        "psnr": 24.6851,
+        "ssim": 0.7812,
+        "lpips": 0.2257,
+        "dists": 0.3385,
+        "halo": 2.537,
+        "dc": 2.4987
+      },
+      "Yiyan_OmniV2_Locked": {
+        "psnr": 24.9192,
+        "ssim": 0.7814,
+        "lpips": 0.2154,
+        "dists": 0.3221,
+        "halo": 3.104,
+        "dc": 2.3987
+      }
+    },
+    "D4_UI_Text_Hard": {
+      "VOSR2_Raw": {
+        "psnr": 19.2199,
+        "ssim": 0.8502,
+        "lpips": 0.049,
+        "dists": 0.2393,
+        "halo": 1.9647,
+        "dc": 1.262
+      },
+      "Yiyan_OmniV2_Locked": {
+        "psnr": 18.8592,
+        "ssim": 0.8494,
+        "lpips": 0.0495,
+        "dists": 0.2155,
+        "halo": 6.2828,
+        "dc": 1.3392
+      }
+    },
+    "D1_Anime_Clean": {
+      "VOSR2_Raw": {
+        "psnr": 26.8704,
+        "ssim": 0.9399,
+        "lpips": 0.0605,
+        "dists": 0.1704,
+        "halo": 0.8377,
+        "dc": 1.183
+      },
+      "Yiyan_OmniV2_Locked": {
+        "psnr": 28.1144,
+        "ssim": 0.9529,
+        "lpips": 0.0467,
+        "dists": 0.1421,
+        "halo": 0.81,
+        "dc": 0.7965
+      }
+    },
+    "D3_Kodak_Clean": {
+      "VOSR2_Raw": {
+        "psnr": 29.746,
+        "ssim": 0.8229,
+        "lpips": 0.2182,
+        "dists": 0.2966,
+        "halo": 1.1668,
+        "dc": 1.97
+      },
+      "Yiyan_OmniV2_Locked": {
+        "psnr": 29.7723,
+        "ssim": 0.8238,
+        "lpips": 0.1915,
+        "dists": 0.2623,
+        "halo": 2.491,
+        "dc": 1.641
+      }
+    },
+    "D5_Manga_Halftone": {
+      "VOSR2_Raw": {
+        "psnr": 14.0305,
+        "ssim": 0.647,
+        "lpips": 0.2765,
+        "dists": 0.4199,
+        "halo": 1.1752,
+        "dc": 0.7608
+      },
+      "Yiyan_OmniV2_Locked": {
+        "psnr": 15.3256,
+        "ssim": 0.6619,
+        "lpips": 0.1684,
+        "dists": 0.3297,
+        "halo": 1.4877,
+        "dc": 0.0
+      }
+    }
+  },
+  "ocr_summary": {
+    "VOSR2_Raw": {
+      "mean_6_char_acc": 0.9723,
+      "r7_tiny_char_acc": 0.9211,
+      "t4_cjk_char_acc": 0.9881,
+      "t5_dark_char_acc": 0.9703
+    },
+    "Yiyan_OmniV2_Locked": {
+      "mean_6_char_acc": 0.9592,
+      "r7_tiny_char_acc": 0.9079,
+      "t4_cjk_char_acc": 0.9524,
+      "t5_dark_char_acc": 0.9406
+    }
+  },
+  "ocr_per_scenario": {
+    "T1_CodeUI_18px": {
+      "VOSR2_Raw": {
+        "char_acc": 0.971,
+        "halo_pct": 0.38,
+        "bw_chroma": 0.095703,
+        "psnr": 27.17
+      },
+      "Yiyan_OmniV2_Locked": {
+        "char_acc": 0.971,
+        "halo_pct": 0.53,
+        "bw_chroma": 0.101562,
+        "psnr": 29.29
+      }
+    },
+    "T2_Manga_Bubble_BW": {
+      "VOSR2_Raw": {
+        "char_acc": 1.0,
+        "halo_pct": 3.83,
+        "bw_chroma": 0.034424,
+        "psnr": 19.31
+      },
+      "Yiyan_OmniV2_Locked": {
+        "char_acc": 1.0,
+        "halo_pct": 1.89,
+        "bw_chroma": 0.0,
+        "psnr": 19.51
+      }
+    },
+    "T3_Signboard_JPEG": {
+      "VOSR2_Raw": {
+        "char_acc": 0.9831,
+        "halo_pct": 3.42,
+        "bw_chroma": 0.755859,
+        "psnr": 28.52
+      },
+      "Yiyan_OmniV2_Locked": {
+        "char_acc": 0.9831,
+        "halo_pct": 10.61,
+        "bw_chroma": 0.757812,
+        "psnr": 28.68
+      }
+    },
+    "T4_Mixed_CJK_Doc": {
+      "VOSR2_Raw": {
+        "char_acc": 0.9881,
+        "halo_pct": 0.45,
+        "bw_chroma": 0.05957,
+        "psnr": 21.69
+      },
+      "Yiyan_OmniV2_Locked": {
+        "char_acc": 0.9524,
+        "halo_pct": 0.67,
+        "bw_chroma": 0.028791,
+        "psnr": 25.8
+      }
+    },
+    "T5_DarkMode_UI": {
+      "VOSR2_Raw": {
+        "char_acc": 0.9703,
+        "halo_pct": 1.16,
+        "bw_chroma": 0.09668,
+        "psnr": 29.62
+      },
+      "Yiyan_OmniV2_Locked": {
+        "char_acc": 0.9406,
+        "halo_pct": 0.94,
+        "bw_chroma": 0.101562,
+        "psnr": 31.49
+      }
+    },
+    "R7_TinyUI_3.5px": {
+      "VOSR2_Raw": {
+        "char_acc": 0.9211,
+        "halo_pct": 0.24,
+        "bw_chroma": 0.041016,
+        "psnr": 28.75
+      },
+      "Yiyan_OmniV2_Locked": {
+        "char_acc": 0.9079,
+        "halo_pct": 0.58,
+        "bw_chroma": 0.035156,
+        "psnr": 29.22
+      }
+    }
+  },
+  "bootstrap_omniv2_vs_vosr2_raw": {
+    "psnr": {
+      "mean_diff": 0.51807,
+      "ci95_lo": 0.06038,
+      "ci95_hi": 1.00681,
+      "p_value": 0.0212
+    },
+    "ssim": {
+      "mean_diff": 0.00941,
+      "ci95_lo": 0.00075,
+      "ci95_hi": 0.01732,
+      "p_value": 0.0328
+    },
+    "lpips": {
+      "mean_diff": -0.02908,
+      "ci95_lo": -0.0455,
+      "ci95_hi": -0.01538,
+      "p_value": 0.0
+    },
+    "dists": {
+      "mean_diff": -0.03605,
+      "ci95_lo": -0.049,
+      "ci95_hi": -0.02454,
+      "p_value": 0.0
+    },
+    "halo": {
+      "mean_diff": -0.55221,
+      "ci95_lo": -3.65218,
+      "ci95_hi": 1.47647,
+      "p_value": 0.7712
+    },
+    "dc": {
+      "mean_diff": -0.22843,
+      "ci95_lo": -0.34661,
+      "ci95_hi": -0.11317,
+      "p_value": 0.0004
+    }
+  }
+}

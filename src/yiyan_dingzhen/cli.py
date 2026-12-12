@@ -60,8 +60,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_up.add_argument("--tile", type=int, default=256)
     p_up.add_argument("--overlap", type=int, default=32)
     p_up.add_argument("--model", type=str, default=None, help="Custom .pth/.safetensors path when --mode custom")
-    p_up.add_argument("--seedvr2-dir", type=str, default=None, help="Local clone of numz/ComfyUI-SeedVR2_VideoUpscaler")
-    p_up.add_argument("--vosr-dir", type=str, default=None, help="Optional local clone of cswry/VOSR")
+    p_up.add_argument("--seedvr2-dir", type=str, default=None, help="Optional local clone of numz/ComfyUI-SeedVR2_VideoUpscaler")
+    p_up.add_argument("--vosr-dir", type=str, default=None, help="Local clone of cswry/VOSR (Primary 1.4B Apache-2.0 Flagship)")
+    p_up.add_argument("--omnilora", type=str, default=None, help="Optional path to yiyan_vosr2_omnilora_v2_r24_fp16.safetensors")
+    p_up.add_argument("--lora-scale", type=float, default=1.0, help="OmniLoRA strength [0.0=base VOSR2, 1.0=full all-domain v2]")
     p_up.add_argument("--omni-ckpt", type=str, default=None, help="Optional custom OmniDualSkip v2.4 checkpoint")
     p_up.add_argument("--soft-ref", action="store_true", help="Enable Bayesian SoftRef OCR sharpening")
     p_up.add_argument("--alpha", type=float, default=1.0, help="IFCSR fidelity-realism slider in [0, 1]")
@@ -121,6 +123,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             device=args.device,
             seedvr2_repo_dir=Path(args.seedvr2_dir) if args.seedvr2_dir else None,
             vosr_repo_dir=Path(args.vosr_dir) if args.vosr_dir else None,
+            omnilora_path=Path(args.omnilora) if args.omnilora else None,
+            lora_scale=args.lora_scale,
             omni_ckpt_path=Path(args.omni_ckpt) if args.omni_ckpt else None,
         )
         out_im, meta = engine.upscale(

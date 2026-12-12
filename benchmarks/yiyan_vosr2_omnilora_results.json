@@ -1,0 +1,501 @@
+{
+  "device": "NVIDIA L4",
+  "elapsed_s": 1313.4,
+  "lora_mb_fp16": 58.44,
+  "overall_7dom": {
+    "VOSR2_Raw": {
+      "psnr": 23.178,
+      "ssim": 0.8133,
+      "lpips": 0.1671,
+      "dists": 0.2875,
+      "halo": 3.2786,
+      "dc": 1.6196
+    },
+    "VOSR2_Yiyan_v24": {
+      "psnr": 23.4394,
+      "ssim": 0.8173,
+      "lpips": 0.1639,
+      "dists": 0.2875,
+      "halo": 1.7994,
+      "dc": 1.5256
+    },
+    "VOSR2_OmniLoRA": {
+      "psnr": 23.526,
+      "ssim": 0.8159,
+      "lpips": 0.1458,
+      "dists": 0.2636,
+      "halo": 3.6855,
+      "dc": 1.5478
+    },
+    "VOSR2_OmniLoRA_v24": {
+      "psnr": 23.5523,
+      "ssim": 0.8167,
+      "lpips": 0.1474,
+      "dists": 0.2699,
+      "halo": 3.055,
+      "dc": 1.4987
+    }
+  },
+  "per_domain_7dom": {
+    "Hostile_MBlur_ISO": {
+      "VOSR2_Raw": {
+        "psnr": 25.0137,
+        "ssim": 0.6944,
+        "lpips": 0.2932,
+        "dists": 0.3915,
+        "halo": 5.895,
+        "dc": 2.8217
+      },
+      "VOSR2_Yiyan_v24": {
+        "psnr": 25.1679,
+        "ssim": 0.7092,
+        "lpips": 0.2875,
+        "dists": 0.3918,
+        "halo": 4.157,
+        "dc": 3.2105
+      },
+      "VOSR2_OmniLoRA": {
+        "psnr": 25.2372,
+        "ssim": 0.7069,
+        "lpips": 0.2765,
+        "dists": 0.3776,
+        "halo": 5.0187,
+        "dc": 2.621
+      },
+      "VOSR2_OmniLoRA_v24": {
+        "psnr": 25.2908,
+        "ssim": 0.7162,
+        "lpips": 0.2718,
+        "dists": 0.3802,
+        "halo": 4.817,
+        "dc": 3.072
+      }
+    },
+    "D10_Hard_Real": {
+      "VOSR2_Raw": {
+        "psnr": 22.6802,
+        "ssim": 0.9576,
+        "lpips": 0.0468,
+        "dists": 0.1559,
+        "halo": 9.3735,
+        "dc": 0.841
+      },
+      "VOSR2_Yiyan_v24": {
+        "psnr": 22.7651,
+        "ssim": 0.9543,
+        "lpips": 0.0506,
+        "dists": 0.1676,
+        "halo": 0.645,
+        "dc": 1.134
+      },
+      "VOSR2_OmniLoRA": {
+        "psnr": 23.497,
+        "ssim": 0.9724,
+        "lpips": 0.0217,
+        "dists": 0.1132,
+        "halo": 3.4317,
+        "dc": 0.9937
+      },
+      "VOSR2_OmniLoRA_v24": {
+        "psnr": 23.6036,
+        "ssim": 0.9678,
+        "lpips": 0.0258,
+        "dists": 0.1281,
+        "halo": 0.9985,
+        "dc": 1.141
+      }
+    },
+    "D7_JPEG_Noisy": {
+      "VOSR2_Raw": {
+        "psnr": 24.6851,
+        "ssim": 0.7812,
+        "lpips": 0.2257,
+        "dists": 0.3385,
+        "halo": 2.537,
+        "dc": 2.4987
+      },
+      "VOSR2_Yiyan_v24": {
+        "psnr": 24.6798,
+        "ssim": 0.7782,
+        "lpips": 0.2371,
+        "dists": 0.3489,
+        "halo": 3.6585,
+        "dc": 2.9055
+      },
+      "VOSR2_OmniLoRA": {
+        "psnr": 24.8419,
+        "ssim": 0.7799,
+        "lpips": 0.2139,
+        "dists": 0.3218,
+        "halo": 3.467,
+        "dc": 2.412
+      },
+      "VOSR2_OmniLoRA_v24": {
+        "psnr": 24.7675,
+        "ssim": 0.7785,
+        "lpips": 0.2287,
+        "dists": 0.3322,
+        "halo": 4.5483,
+        "dc": 2.7885
+      }
+    },
+    "D4_UI_Text_Hard": {
+      "VOSR2_Raw": {
+        "psnr": 19.2199,
+        "ssim": 0.8502,
+        "lpips": 0.049,
+        "dists": 0.2393,
+        "halo": 1.9647,
+        "dc": 1.262
+      },
+      "VOSR2_Yiyan_v24": {
+        "psnr": 19.1816,
+        "ssim": 0.8421,
+        "lpips": 0.051,
+        "dists": 0.2464,
+        "halo": 1.7783,
+        "dc": 1.3562
+      },
+      "VOSR2_OmniLoRA": {
+        "psnr": 18.382,
+        "ssim": 0.8218,
+        "lpips": 0.111,
+        "dists": 0.2923,
+        "halo": 8.6438,
+        "dc": 1.4877
+      },
+      "VOSR2_OmniLoRA_v24": {
+        "psnr": 18.5028,
+        "ssim": 0.8171,
+        "lpips": 0.1021,
+        "dists": 0.2881,
+        "halo": 6.5633,
+        "dc": 1.5593
+      }
+    },
+    "D1_Anime_Clean": {
+      "VOSR2_Raw": {
+        "psnr": 26.8704,
+        "ssim": 0.9399,
+        "lpips": 0.0605,
+        "dists": 0.1704,
+        "halo": 0.8377,
+        "dc": 1.183
+      },
+      "VOSR2_Yiyan_v24": {
+        "psnr": 27.1481,
+        "ssim": 0.942,
+        "lpips": 0.0558,
+        "dists": 0.1692,
+        "halo": 1.181,
+        "dc": 0.7192
+      },
+      "VOSR2_OmniLoRA": {
+        "psnr": 28.0918,
+        "ssim": 0.9528,
+        "lpips": 0.0459,
+        "dists": 0.1416,
+        "halo": 0.8692,
+        "dc": 0.8355
+      },
+      "VOSR2_OmniLoRA_v24": {
+        "psnr": 27.931,
+        "ssim": 0.9508,
+        "lpips": 0.0477,
+        "dists": 0.1544,
+        "halo": 1.2805,
+        "dc": 0.6743
+      }
+    },
+    "D3_Kodak_Clean": {
+      "VOSR2_Raw": {
+        "psnr": 29.746,
+        "ssim": 0.8229,
+        "lpips": 0.2182,
+        "dists": 0.2966,
+        "halo": 1.1668,
+        "dc": 1.97
+      },
+      "VOSR2_Yiyan_v24": {
+        "psnr": 30.4185,
+        "ssim": 0.8378,
+        "lpips": 0.2007,
+        "dists": 0.2851,
+        "halo": 0.5737,
+        "dc": 1.354
+      },
+      "VOSR2_OmniLoRA": {
+        "psnr": 29.5382,
+        "ssim": 0.8156,
+        "lpips": 0.2031,
+        "dists": 0.2664,
+        "halo": 3.0988,
+        "dc": 1.6415
+      },
+      "VOSR2_OmniLoRA_v24": {
+        "psnr": 29.9893,
+        "ssim": 0.8302,
+        "lpips": 0.1978,
+        "dists": 0.2641,
+        "halo": 2.0613,
+        "dc": 1.256
+      }
+    },
+    "D5_Manga_Halftone": {
+      "VOSR2_Raw": {
+        "psnr": 14.0305,
+        "ssim": 0.647,
+        "lpips": 0.2765,
+        "dists": 0.4199,
+        "halo": 1.1752,
+        "dc": 0.7608
+      },
+      "VOSR2_Yiyan_v24": {
+        "psnr": 14.7148,
+        "ssim": 0.6577,
+        "lpips": 0.265,
+        "dists": 0.4034,
+        "halo": 0.6023,
+        "dc": 0.0
+      },
+      "VOSR2_OmniLoRA": {
+        "psnr": 15.0938,
+        "ssim": 0.6616,
+        "lpips": 0.1488,
+        "dists": 0.332,
+        "halo": 1.2695,
+        "dc": 0.8428
+      },
+      "VOSR2_OmniLoRA_v24": {
+        "psnr": 14.7811,
+        "ssim": 0.6563,
+        "lpips": 0.158,
+        "dists": 0.342,
+        "halo": 1.1162,
+        "dc": 0.0
+      }
+    }
+  },
+  "ocr_summary": {
+    "VOSR2_Raw": {
+      "mean_6_char_acc": 0.9723,
+      "r7_tiny_char_acc": 0.9211,
+      "t4_cjk_char_acc": 0.9881,
+      "t5_dark_char_acc": 0.9703
+    },
+    "VOSR2_Yiyan_v24": {
+      "mean_6_char_acc": 0.9733,
+      "r7_tiny_char_acc": 0.9276,
+      "t4_cjk_char_acc": 0.9881,
+      "t5_dark_char_acc": 0.9703
+    },
+    "VOSR2_OmniLoRA": {
+      "mean_6_char_acc": 0.9696,
+      "r7_tiny_char_acc": 0.9145,
+      "t4_cjk_char_acc": 0.9762,
+      "t5_dark_char_acc": 0.9802
+    },
+    "VOSR2_OmniLoRA_v24": {
+      "mean_6_char_acc": 0.9657,
+      "r7_tiny_char_acc": 0.9079,
+      "t4_cjk_char_acc": 0.9643,
+      "t5_dark_char_acc": 0.9604
+    }
+  },
+  "ocr_per_scenario": {
+    "T1_CodeUI_18px": {
+      "VOSR2_Raw": {
+        "char_acc": 0.971,
+        "halo_pct": 0.38,
+        "bw_chroma": 0.095703,
+        "psnr": 27.17
+      },
+      "VOSR2_Yiyan_v24": {
+        "char_acc": 0.971,
+        "halo_pct": 4.18,
+        "bw_chroma": 0.0,
+        "psnr": 26.68
+      },
+      "VOSR2_OmniLoRA": {
+        "char_acc": 0.9638,
+        "halo_pct": 0.72,
+        "bw_chroma": 0.097656,
+        "psnr": 28.73
+      },
+      "VOSR2_OmniLoRA_v24": {
+        "char_acc": 0.9783,
+        "halo_pct": 5.43,
+        "bw_chroma": 0.0,
+        "psnr": 27.84
+      }
+    },
+    "T2_Manga_Bubble_BW": {
+      "VOSR2_Raw": {
+        "char_acc": 1.0,
+        "halo_pct": 3.83,
+        "bw_chroma": 0.034424,
+        "psnr": 19.31
+      },
+      "VOSR2_Yiyan_v24": {
+        "char_acc": 1.0,
+        "halo_pct": 7.22,
+        "bw_chroma": 0.0,
+        "psnr": 19.47
+      },
+      "VOSR2_OmniLoRA": {
+        "char_acc": 1.0,
+        "halo_pct": 1.95,
+        "bw_chroma": 0.037109,
+        "psnr": 19.6
+      },
+      "VOSR2_OmniLoRA_v24": {
+        "char_acc": 1.0,
+        "halo_pct": 2.06,
+        "bw_chroma": 0.0,
+        "psnr": 19.57
+      }
+    },
+    "T3_Signboard_JPEG": {
+      "VOSR2_Raw": {
+        "char_acc": 0.9831,
+        "halo_pct": 3.42,
+        "bw_chroma": 0.755859,
+        "psnr": 28.52
+      },
+      "VOSR2_Yiyan_v24": {
+        "char_acc": 0.9831,
+        "halo_pct": 33.61,
+        "bw_chroma": 0.672644,
+        "psnr": 28.16
+      },
+      "VOSR2_OmniLoRA": {
+        "char_acc": 0.9831,
+        "halo_pct": 12.79,
+        "bw_chroma": 0.802734,
+        "psnr": 28.69
+      },
+      "VOSR2_OmniLoRA_v24": {
+        "char_acc": 0.9831,
+        "halo_pct": 36.59,
+        "bw_chroma": 0.634217,
+        "psnr": 28.47
+      }
+    },
+    "T4_Mixed_CJK_Doc": {
+      "VOSR2_Raw": {
+        "char_acc": 0.9881,
+        "halo_pct": 0.45,
+        "bw_chroma": 0.05957,
+        "psnr": 21.69
+      },
+      "VOSR2_Yiyan_v24": {
+        "char_acc": 0.9881,
+        "halo_pct": 0.92,
+        "bw_chroma": 0.0,
+        "psnr": 21.72
+      },
+      "VOSR2_OmniLoRA": {
+        "char_acc": 0.9762,
+        "halo_pct": 0.74,
+        "bw_chroma": 0.056641,
+        "psnr": 25.59
+      },
+      "VOSR2_OmniLoRA_v24": {
+        "char_acc": 0.9643,
+        "halo_pct": 0.64,
+        "bw_chroma": 0.0,
+        "psnr": 25.57
+      }
+    },
+    "T5_DarkMode_UI": {
+      "VOSR2_Raw": {
+        "char_acc": 0.9703,
+        "halo_pct": 1.16,
+        "bw_chroma": 0.09668,
+        "psnr": 29.62
+      },
+      "VOSR2_Yiyan_v24": {
+        "char_acc": 0.9703,
+        "halo_pct": 0.58,
+        "bw_chroma": 0.096727,
+        "psnr": 29.88
+      },
+      "VOSR2_OmniLoRA": {
+        "char_acc": 0.9802,
+        "halo_pct": 0.98,
+        "bw_chroma": 0.089844,
+        "psnr": 31.45
+      },
+      "VOSR2_OmniLoRA_v24": {
+        "char_acc": 0.9604,
+        "halo_pct": 0.51,
+        "bw_chroma": 0.087026,
+        "psnr": 31.66
+      }
+    },
+    "R7_TinyUI_3.5px": {
+      "VOSR2_Raw": {
+        "char_acc": 0.9211,
+        "halo_pct": 0.24,
+        "bw_chroma": 0.041016,
+        "psnr": 28.75
+      },
+      "VOSR2_Yiyan_v24": {
+        "char_acc": 0.9276,
+        "halo_pct": 0.29,
+        "bw_chroma": 0.0,
+        "psnr": 28.76
+      },
+      "VOSR2_OmniLoRA": {
+        "char_acc": 0.9145,
+        "halo_pct": 0.61,
+        "bw_chroma": 0.042969,
+        "psnr": 28.92
+      },
+      "VOSR2_OmniLoRA_v24": {
+        "char_acc": 0.9079,
+        "halo_pct": 1.37,
+        "bw_chroma": 0.0,
+        "psnr": 28.76
+      }
+    }
+  },
+  "bootstrap_omnilora_v24_vs_vosr2_raw": {
+    "psnr": {
+      "mean_diff": 0.37434,
+      "ci95_lo": -0.05028,
+      "ci95_hi": 0.8325,
+      "p_value": 0.0832
+    },
+    "ssim": {
+      "mean_diff": 0.00337,
+      "ci95_lo": -0.00656,
+      "ci95_hi": 0.01283,
+      "p_value": 0.4872
+    },
+    "lpips": {
+      "mean_diff": -0.01969,
+      "ci95_lo": -0.04397,
+      "ci95_hi": 0.00124,
+      "p_value": 0.0692
+    },
+    "dists": {
+      "mean_diff": -0.01757,
+      "ci95_lo": -0.0337,
+      "ci95_hi": -0.0015,
+      "p_value": 0.036
+    },
+    "halo": {
+      "mean_diff": -0.22357,
+      "ci95_lo": -3.38846,
+      "ci95_hi": 1.90814,
+      "p_value": 0.9484
+    },
+    "dc": {
+      "mean_diff": -0.12089,
+      "ci95_lo": -0.31275,
+      "ci95_hi": 0.05672,
+      "p_value": 0.2012
+    }
+  }
+}
