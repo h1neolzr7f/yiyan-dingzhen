@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yiyan-dingzhen"
-version = "0.1.0"
-description = "义眼盯真 (Yiyan-Dingzhen): Verified 4K Super-Resolution & Anti-Martian Text Shield for Photos, Anime, B&W Manga, and UI/Documents."
+version = "0.2.0"
+description = "义眼盯真 (Yiyan-Dingzhen): Unified All-Domain 4K Super-Resolution Engine (Photo, Anime, B&W Manga, Hostile Blur+ISO & Anti-Martian Text) with 4.9MB OmniDualSkip v2.4 & 73+ Lean 4.36 Invariants."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
@@ -39,6 +39,7 @@ classifiers = [
 dependencies = [
   "numpy>=1.24",
   "pillow>=10.0",
+  "safetensors>=0.4.3",
   "torch>=2.1",
 ]
 

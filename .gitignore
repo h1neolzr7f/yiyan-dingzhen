@@ -8,6 +8,7 @@ build/
 .lake/
 *.olean
 *.safetensors
+!weights/yiyan_omni_dualskip_v24_ema.safetensors
 *.pth
 *.pt
 *.onnx

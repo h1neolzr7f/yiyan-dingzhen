@@ -19,15 +19,19 @@ sys.path.insert(0, str(ROOT))
 
 from yiyan_dingzhen import (
     TextDetection,
+    YiyanOmniDualSkip,
     analyze_image_physics,
     apply_geoshield_pro,
     apply_ifcsr_slider,
     compute_psnr_halo_chroma,
+    default_omni_checkpoint_path,
     exact_lean54_bw_chroma_lock,
     generate_benchmark_cases,
+    load_yiyan_omni_refiner,
     make_boundary_aware_hanning_1d,
     make_boundary_aware_hanning_2d,
     pil_to_tensor,
+    refine_image_pair,
     rgb_to_ycocg,
     shield_image_pair,
     soft_reference_ocr_sharpen,
@@ -40,6 +44,7 @@ from yiyan_dingzhen.ocr_bench import levenshtein_distance
 from comfyui_node.nodes import (
     NODE_CLASS_MAPPINGS,
     YiyanGeoShieldProNode,
+    YiyanOmniDualSkipRefinerNode,
     YiyanPhysicsRouterNode,
     YiyanSoftRefOCRNode,
 )
@@ -158,15 +163,59 @@ def test_soft_reference_ocr_sharpen_runs_and_preserves_shape():
     assert stats["total_detections"] == 1
 
 
+def test_omni_dualskip_v24_checkpoint_forward_tiled_and_bw_lock(tmp_path: Path):
+    ckpt = default_omni_checkpoint_path()
+    assert ckpt.is_file(), f"Missing bundled trained checkpoint at {ckpt}"
+    model = load_yiyan_omni_refiner(ckpt, device="cpu")
+    assert isinstance(model, YiyanOmniDualSkip)
+
+    # Color image forward + seamless tiled inference
+    gen = torch.Generator().manual_seed(123)
+    lr_col = torch.rand((1, 3, 16, 16), generator=gen)
+    sr_col = torch.nn.functional.interpolate(lr_col, scale_factor=4, mode="bicubic", align_corners=False).clamp(0.0, 1.0)
+    out_direct = model(sr_col, lr_col)
+    out_tiled = model.refine_tiled(sr_col, lr_col, tile_hr=48, overlap_hr=16)
+    assert tuple(out_direct.shape) == (1, 3, 64, 64)
+    assert tuple(out_tiled.shape) == (1, 3, 64, 64)
+    assert torch.isfinite(out_direct).all() and torch.isfinite(out_tiled).all()
+
+    # Exact Lean #54 B&W Chroma-Lock inside trained neural refiner!
+    g = torch.linspace(0.1, 0.9, 16 * 16).view(1, 1, 16, 16)
+    lr_bw = g.repeat(1, 3, 1, 1)
+    sr_tinted = torch.nn.functional.interpolate(lr_bw, scale_factor=4, mode="bilinear", align_corners=False)
+    sr_tinted[:, 0] = (sr_tinted[:, 0] + 0.10).clamp(0.0, 1.0)
+    out_bw = model(sr_tinted, lr_bw)
+    bw_err = float((out_bw.max(dim=1).values - out_bw.min(dim=1).values).max().item())
+    assert bw_err == 0.0
+
+    # High-level refine_image_pair + CLI `yiyan refine`
+    lr_pil = tensor_to_pil(lr_bw)
+    sr_pil = tensor_to_pil(sr_tinted)
+    ref_pil, meta = refine_image_pair(sr_pil, lr_pil, refiner=model, device="cpu")
+    assert ref_pil.size == (64, 64)
+    assert "OmniDualSkip" in str(meta["refiner"])
+
+    lr_p, sr_p, out_p = tmp_path / "lr_bw.png", tmp_path / "sr_bw.png", tmp_path / "refined.png"
+    lr_pil.save(lr_p)
+    sr_pil.save(sr_p)
+    assert cli_main(["refine", str(sr_p), str(lr_p), "-o", str(out_p), "--device", "cpu"]) == 0
+    assert out_p.is_file()
+
+
 def test_comfyui_nodes_end_to_end():
     assert set(NODE_CLASS_MAPPINGS.keys()) == {
+        "YiyanOmniDualSkipRefiner",
         "YiyanGeoShieldPro",
         "YiyanSoftRefOCR",
         "YiyanPhysicsRouter",
     }
-    lr_comfy = torch.full((1, 32, 32, 3), 0.75)
-    sr_comfy = torch.full((1, 128, 128, 3), 0.75)
+    lr_comfy = torch.full((1, 16, 16, 3), 0.75)
+    sr_comfy = torch.full((1, 64, 64, 3), 0.75)
     sr_comfy[..., 0] = 0.85  # pink tint
+
+    (ref_img,) = YiyanOmniDualSkipRefinerNode().refine(sr_comfy, lr_comfy, tile_hr=64, overlap_hr=16)
+    assert tuple(ref_img.shape) == (1, 64, 64, 3)
+    assert float((ref_img.max(dim=-1).values - ref_img.min(dim=-1).values).max().item()) == 0.0
 
     route, preset, is_bw, noise, jpeg = YiyanPhysicsRouterNode().inspect(lr_comfy)
     assert is_bw is True
@@ -174,13 +223,13 @@ def test_comfyui_nodes_end_to_end():
     assert preset == "manga"
 
     out_img, used = YiyanGeoShieldProNode().apply(sr_comfy, lr_comfy, preset="auto")
-    assert tuple(out_img.shape) == (1, 128, 128, 3)
+    assert tuple(out_img.shape) == (1, 64, 64, 3)
     assert used == "manga"
     assert float((out_img.max(dim=-1).values - out_img.min(dim=-1).values).max().item()) == 0.0
 
     # SoftRef node gracefully handles blank image with 0 boxes
     out_sr, n_app = YiyanSoftRefOCRNode().sharpen(out_img, lr_comfy)
-    assert tuple(out_sr.shape) == (1, 128, 128, 3)
+    assert tuple(out_sr.shape) == (1, 64, 64, 3)
     assert n_app >= 0
 
 

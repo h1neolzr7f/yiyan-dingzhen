@@ -1,22 +1,27 @@
-"""ComfyUI Custom Nodes for 义眼盯真 (Yiyan-Dingzhen) — Universal Anti-Halo / Anti-Martian SR Shield.
+"""ComfyUI Custom Nodes for 义眼盯真 (Yiyan-Dingzhen) — Unified All-Domain 4K SR Refiner & Shield.
 
-Drop this folder (or clone the repo) into `ComfyUI/custom_nodes/yiyan-dingzhen` and restart ComfyUI.
-Works seamlessly after ANY upscaler node (VOSR 2.0, SeedVR2, RealESRGAN, Anime-6B, RealPLKSR, DAT, HAT).
+Drop this repository into `ComfyUI/custom_nodes/yiyan-dingzhen` and restart ComfyUI.
+Provides 4 plug-and-play nodes under `Yiyan-Dingzhen (义眼盯真)`:
+  1. `YiyanOmniDualSkipRefiner` (Flagship 4.9MB FP16 Neural+Math Refiner — upgrades SeedVR2 / VOSR2 / any SR
+     across Photo, Anime, B&W Manga, Hostile MBlur+ISO, and CJK/Latin UI Text with ZERO mode switching!)
+  2. `YiyanGeoShieldPro` (Zero-weight millisecond Anti-Halo & Lean #54 Zero-Chroma Shield)
+  3. `YiyanSoftRefOCR` (Lean Theorem 3 Bayesian Gradient-Gated OCR Sharpening — 0% typo hallucination)
+  4. `YiyanPhysicsRouter` (<1 ms Physics & Degradation Inspector)
 """
 from __future__ import annotations
 
 import sys
 from pathlib import Path
-from typing import Tuple
+from typing import Dict, Optional, Tuple
 
 import torch
 
-# Allow direct ComfyUI custom_nodes drop-in even without pip install
 _SRC_DIR = Path(__file__).resolve().parent.parent / "src"
 if _SRC_DIR.is_dir() and str(_SRC_DIR) not in sys.path:
     sys.path.insert(0, str(_SRC_DIR))
 
 from yiyan_dingzhen.engines import pil_to_tensor, tensor_to_pil
+from yiyan_dingzhen.omni_refiner import YiyanOmniDualSkip, load_yiyan_omni_refiner
 from yiyan_dingzhen.shield import (
     analyze_image_physics,
     apply_geoshield_pro,
@@ -25,15 +30,63 @@ from yiyan_dingzhen.shield import (
 )
 from yiyan_dingzhen.soft_ref import detect_text_multiscale_rapidocr, soft_reference_ocr_sharpen
 
+_REFINER_CACHE: Dict[str, YiyanOmniDualSkip] = {}
+
 
 def _comfy_to_bchw(img: torch.Tensor) -> torch.Tensor:
-    """Convert ComfyUI IMAGE [B, H, W, C] -> [B, C, H, W]."""
     return img.permute(0, 3, 1, 2).contiguous().float().clamp(0.0, 1.0)
 
 
 def _bchw_to_comfy(img: torch.Tensor) -> torch.Tensor:
-    """Convert [B, C, H, W] -> ComfyUI IMAGE [B, H, W, C]."""
     return img.permute(0, 2, 3, 1).contiguous().float().clamp(0.0, 1.0)
+
+
+class YiyanOmniDualSkipRefinerNode:
+    """Flagship 4.9MB FP16 Unified All-Domain Dual-Space Refiner (Anime + Photo + Manga + Hostile + Text)."""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "sr_image": ("IMAGE",),
+                "lr_image": ("IMAGE",),
+                "tile_hr": ("INT", {"default": 512, "min": 128, "max": 2048, "step": 64}),
+                "overlap_hr": ("INT", {"default": 64, "min": 16, "max": 256, "step": 16}),
+                "fidelity_alpha": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.05}),
+            },
+            "optional": {
+                "checkpoint_path": ("STRING", {"default": ""}),
+            },
+        }
+
+    RETURN_TYPES = ("IMAGE",)
+    RETURN_NAMES = ("image",)
+    FUNCTION = "refine"
+    CATEGORY = "Yiyan-Dingzhen (义眼盯真)"
+
+    def refine(
+        self,
+        sr_image: torch.Tensor,
+        lr_image: torch.Tensor,
+        tile_hr: int = 512,
+        overlap_hr: int = 64,
+        fidelity_alpha: float = 1.0,
+        checkpoint_path: str = "",
+    ) -> Tuple[torch.Tensor]:
+        dev = sr_image.device
+        cache_key = f"{checkpoint_path or 'default'}@{dev}"
+        model: Optional[YiyanOmniDualSkip] = _REFINER_CACHE.get(cache_key)
+        if model is None:
+            model = load_yiyan_omni_refiner(checkpoint_path or None, device=dev)
+            _REFINER_CACHE[cache_key] = model
+
+        sr = _comfy_to_bchw(sr_image).to(dev)
+        lr = _comfy_to_bchw(lr_image).to(dev)
+        out = model.refine_tiled(sr, lr, tile_hr=int(tile_hr), overlap_hr=int(overlap_hr))
+        if fidelity_alpha < 0.9999:
+            bic = torch.nn.functional.interpolate(lr, size=sr.shape[-2:], mode="bicubic", align_corners=False).clamp(0.0, 1.0)
+            out = apply_ifcsr_slider(bic, out, alpha=float(fidelity_alpha), lr_rgb=lr)
+        return (_bchw_to_comfy(out),)
 
 
 class YiyanGeoShieldProNode:
@@ -87,7 +140,7 @@ class YiyanSoftRefOCRNode:
             "required": {
                 "image": ("IMAGE",),
                 "lr_image": ("IMAGE",),
-                "strength": ("FLOAT", {"default": 0.55, "min": 0.0, "max": 1.0, "step": 0.05}),
+                "strength": ("FLOAT", {"default": 0.45, "min": 0.0, "max": 1.0, "step": 0.05}),
                 "min_conf": ("FLOAT", {"default": 0.50, "min": 0.1, "max": 0.99, "step": 0.05}),
                 "prefer_mono": ("BOOLEAN", {"default": False}),
             }
@@ -102,7 +155,7 @@ class YiyanSoftRefOCRNode:
         self,
         image: torch.Tensor,
         lr_image: torch.Tensor,
-        strength: float = 0.55,
+        strength: float = 0.45,
         min_conf: float = 0.50,
         prefer_mono: bool = False,
     ) -> Tuple[torch.Tensor, int]:
@@ -125,7 +178,7 @@ class YiyanSoftRefOCRNode:
 
 
 class YiyanPhysicsRouterNode:
-    """<1 ms Physics & Degradation Inspector for Automatic Photo/Anime/Manga/Text Branching."""
+    """<1 ms Physics & Degradation Inspector for Automatic Photo/Anime/Manga/Text Diagnostics."""
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -148,13 +201,15 @@ class YiyanPhysicsRouterNode:
 
 
 NODE_CLASS_MAPPINGS = {
+    "YiyanOmniDualSkipRefiner": YiyanOmniDualSkipRefinerNode,
     "YiyanGeoShieldPro": YiyanGeoShieldProNode,
     "YiyanSoftRefOCR": YiyanSoftRefOCRNode,
     "YiyanPhysicsRouter": YiyanPhysicsRouterNode,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "YiyanGeoShieldPro": "义眼盯真 · GeoShield-Pro (Anti-Halo & Zero-Chroma)",
+    "YiyanOmniDualSkipRefiner": "义眼盯真 · OmniDualSkip v2.4 Refiner (4.9MB All-Domain)",
+    "YiyanGeoShieldPro": "义眼盯真 · GeoShield-Pro (Zero-Weight Shield)",
     "YiyanSoftRefOCR": "义眼盯真 · SoftRef Bayesian OCR Sharpen",
     "YiyanPhysicsRouter": "义眼盯真 · Physics Domain Router",
 }

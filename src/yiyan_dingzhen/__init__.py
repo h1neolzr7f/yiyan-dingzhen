@@ -1,8 +1,24 @@
-"""义眼盯真 (Yiyan-Dingzhen): Formally Verified Multi-Domain 4K Super-Resolution & Anti-Martian Text Shield."""
+"""义眼盯真 (Yiyan-Dingzhen): Unified All-Domain 4K Super-Resolution Engine & Anti-Martian Text Shield."""
 from __future__ import annotations
 
-from .engines import BACKBONE_REGISTRY, YiyanEngine, pil_to_tensor, shield_image_pair, tensor_to_pil
+from .engines import (
+    BACKBONE_REGISTRY,
+    YiyanEngine,
+    pil_to_tensor,
+    refine_image_pair,
+    shield_image_pair,
+    tensor_to_pil,
+)
 from .ocr_bench import compute_psnr_halo_chroma, evaluate_true_ocr_readability, generate_benchmark_cases
+from .omni_refiner import (
+    BSplineUEPFramelet2D,
+    YiyanOmniDualSkip,
+    default_omni_checkpoint_path,
+    graph_laplacian_pnp_prox,
+    graph_wavelet_precondition,
+    load_yiyan_omni_refiner,
+    recursive_frb_shock_step,
+)
 from .shield import (
     ImagePhysicsReport,
     analyze_image_physics,
@@ -24,26 +40,34 @@ from .tiling import (
     upscale_tiled_hanning,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
     "BACKBONE_REGISTRY",
+    "BSplineUEPFramelet2D",
     "ImagePhysicsReport",
     "TextDetection",
     "YiyanEngine",
+    "YiyanOmniDualSkip",
     "analyze_image_physics",
     "apply_geoshield_pro",
     "apply_ifcsr_slider",
     "compute_psnr_halo_chroma",
+    "default_omni_checkpoint_path",
     "detect_text_multiscale_rapidocr",
     "detect_text_rapidocr",
     "evaluate_true_ocr_readability",
     "exact_lean54_bw_chroma_lock",
     "generate_benchmark_cases",
+    "graph_laplacian_pnp_prox",
+    "graph_wavelet_precondition",
+    "load_yiyan_omni_refiner",
     "make_boundary_aware_hanning_1d",
     "make_boundary_aware_hanning_2d",
     "pil_to_tensor",
+    "recursive_frb_shock_step",
+    "refine_image_pair",
     "rgb_to_ycocg",
     "shield_image_pair",
     "soft_reference_ocr_sharpen",

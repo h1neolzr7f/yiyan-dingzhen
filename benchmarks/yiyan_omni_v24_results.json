@@ -1,0 +1,903 @@
+{
+  "device": "NVIDIA L4",
+  "elapsed_s": 828.4,
+  "ckpt_mb_fp16": 5.1,
+  "overall_7dom": {
+    "SeedVR2_lab": {
+      "psnr": 22.4188,
+      "ssim": 0.772,
+      "lpips": 0.2101,
+      "dists": 0.3347,
+      "halo": 6.4854,
+      "dc": 2.7638
+    },
+    "SeedVR2_gw": {
+      "psnr": 22.4115,
+      "ssim": 0.783,
+      "lpips": 0.2007,
+      "dists": 0.312,
+      "halo": 4.3455,
+      "dc": 2.115
+    },
+    "SeedVR2_GeoSeed_v22": {
+      "psnr": 22.9793,
+      "ssim": 0.8003,
+      "lpips": 0.1871,
+      "dists": 0.3065,
+      "halo": 2.7484,
+      "dc": 1.9832
+    },
+    "SeedVR2_Yiyan_v24": {
+      "psnr": 23.0328,
+      "ssim": 0.8023,
+      "lpips": 0.185,
+      "dists": 0.3017,
+      "halo": 3.0374,
+      "dc": 1.9183
+    },
+    "VOSR2_Raw": {
+      "psnr": 20.9855,
+      "ssim": 0.7234,
+      "lpips": 0.2472,
+      "dists": 0.4472,
+      "halo": 6.1442,
+      "dc": 2.1834
+    },
+    "VOSR2_Yiyan_v24": {
+      "psnr": 21.321,
+      "ssim": 0.7339,
+      "lpips": 0.244,
+      "dists": 0.4345,
+      "halo": 3.7893,
+      "dc": 2.0007
+    }
+  },
+  "per_domain_7dom": {
+    "Hostile_MBlur_ISO": {
+      "SeedVR2_lab": {
+        "psnr": 25.3413,
+        "ssim": 0.6904,
+        "lpips": 0.3263,
+        "dists": 0.4037,
+        "halo": 5.4583,
+        "dc": 3.679
+      },
+      "SeedVR2_gw": {
+        "psnr": 25.4087,
+        "ssim": 0.6949,
+        "lpips": 0.3197,
+        "dists": 0.3992,
+        "halo": 4.8447,
+        "dc": 3.486
+      },
+      "SeedVR2_GeoSeed_v22": {
+        "psnr": 25.593,
+        "ssim": 0.7072,
+        "lpips": 0.3031,
+        "dists": 0.399,
+        "halo": 3.5408,
+        "dc": 3.4703
+      },
+      "SeedVR2_Yiyan_v24": {
+        "psnr": 25.5474,
+        "ssim": 0.7048,
+        "lpips": 0.3032,
+        "dists": 0.3978,
+        "halo": 3.8735,
+        "dc": 3.4715
+      },
+      "VOSR2_Raw": {
+        "psnr": 23.3168,
+        "ssim": 0.6207,
+        "lpips": 0.4483,
+        "dists": 0.5354,
+        "halo": 11.277,
+        "dc": 4.1448
+      },
+      "VOSR2_Yiyan_v24": {
+        "psnr": 23.5485,
+        "ssim": 0.6322,
+        "lpips": 0.4418,
+        "dists": 0.5309,
+        "halo": 10.066,
+        "dc": 4.1765
+      }
+    },
+    "D10_Hard_Real": {
+      "SeedVR2_lab": {
+        "psnr": 22.0429,
+        "ssim": 0.8906,
+        "lpips": 0.1023,
+        "dists": 0.2524,
+        "halo": 7.6725,
+        "dc": 3.682
+      },
+      "SeedVR2_gw": {
+        "psnr": 22.6078,
+        "ssim": 0.9474,
+        "lpips": 0.0493,
+        "dists": 0.1665,
+        "halo": 1.1427,
+        "dc": 1.207
+      },
+      "SeedVR2_GeoSeed_v22": {
+        "psnr": 22.6436,
+        "ssim": 0.9467,
+        "lpips": 0.0493,
+        "dists": 0.1712,
+        "halo": 1.123,
+        "dc": 1.2715
+      },
+      "SeedVR2_Yiyan_v24": {
+        "psnr": 22.6641,
+        "ssim": 0.9448,
+        "lpips": 0.0516,
+        "dists": 0.172,
+        "halo": 1.1572,
+        "dc": 1.2483
+      },
+      "VOSR2_Raw": {
+        "psnr": 18.451,
+        "ssim": 0.8856,
+        "lpips": 0.1197,
+        "dists": 0.4056,
+        "halo": 6.9735,
+        "dc": 1.7147
+      },
+      "VOSR2_Yiyan_v24": {
+        "psnr": 18.6647,
+        "ssim": 0.8876,
+        "lpips": 0.1215,
+        "dists": 0.3938,
+        "halo": 3.6825,
+        "dc": 1.8298
+      }
+    },
+    "D7_JPEG_Noisy": {
+      "SeedVR2_lab": {
+        "psnr": 22.7983,
+        "ssim": 0.6494,
+        "lpips": 0.3516,
+        "dists": 0.4325,
+        "halo": 14.4745,
+        "dc": 3.6565
+      },
+      "SeedVR2_gw": {
+        "psnr": 22.8441,
+        "ssim": 0.6529,
+        "lpips": 0.3501,
+        "dists": 0.4298,
+        "halo": 14.235,
+        "dc": 3.5447
+      },
+      "SeedVR2_GeoSeed_v22": {
+        "psnr": 23.3298,
+        "ssim": 0.6789,
+        "lpips": 0.3216,
+        "dists": 0.4192,
+        "halo": 10.4392,
+        "dc": 3.5533
+      },
+      "SeedVR2_Yiyan_v24": {
+        "psnr": 23.2638,
+        "ssim": 0.6769,
+        "lpips": 0.3203,
+        "dists": 0.4152,
+        "halo": 10.9383,
+        "dc": 3.5645
+      },
+      "VOSR2_Raw": {
+        "psnr": 22.1386,
+        "ssim": 0.6861,
+        "lpips": 0.3264,
+        "dists": 0.473,
+        "halo": 13.194,
+        "dc": 3.7315
+      },
+      "VOSR2_Yiyan_v24": {
+        "psnr": 22.4427,
+        "ssim": 0.6952,
+        "lpips": 0.3265,
+        "dists": 0.4702,
+        "halo": 6.124,
+        "dc": 3.8148
+      }
+    },
+    "D4_UI_Text_Hard": {
+      "SeedVR2_lab": {
+        "psnr": 17.9749,
+        "ssim": 0.8019,
+        "lpips": 0.1007,
+        "dists": 0.3302,
+        "halo": 2.5097,
+        "dc": 4.176
+      },
+      "SeedVR2_gw": {
+        "psnr": 17.7936,
+        "ssim": 0.8104,
+        "lpips": 0.0891,
+        "dists": 0.2842,
+        "halo": 1.272,
+        "dc": 2.1345
+      },
+      "SeedVR2_GeoSeed_v22": {
+        "psnr": 17.9581,
+        "ssim": 0.8032,
+        "lpips": 0.0818,
+        "dists": 0.2845,
+        "halo": 0.7118,
+        "dc": 2.12
+      },
+      "SeedVR2_Yiyan_v24": {
+        "psnr": 17.9896,
+        "ssim": 0.8032,
+        "lpips": 0.0815,
+        "dists": 0.2875,
+        "halo": 0.5982,
+        "dc": 2.1583
+      },
+      "VOSR2_Raw": {
+        "psnr": 16.4232,
+        "ssim": 0.6008,
+        "lpips": 0.142,
+        "dists": 0.4973,
+        "halo": 5.9945,
+        "dc": 2.0553
+      },
+      "VOSR2_Yiyan_v24": {
+        "psnr": 16.5085,
+        "ssim": 0.5966,
+        "lpips": 0.1514,
+        "dists": 0.4984,
+        "halo": 2.8678,
+        "dc": 2.0787
+      }
+    },
+    "D1_Anime_Clean": {
+      "SeedVR2_lab": {
+        "psnr": 27.0979,
+        "ssim": 0.9258,
+        "lpips": 0.0685,
+        "dists": 0.1871,
+        "halo": 3.198,
+        "dc": 1.3505
+      },
+      "SeedVR2_gw": {
+        "psnr": 26.9517,
+        "ssim": 0.9295,
+        "lpips": 0.0684,
+        "dists": 0.1832,
+        "halo": 1.4575,
+        "dc": 1.4002
+      },
+      "SeedVR2_GeoSeed_v22": {
+        "psnr": 27.6819,
+        "ssim": 0.9383,
+        "lpips": 0.0586,
+        "dists": 0.174,
+        "halo": 1.2588,
+        "dc": 0.918
+      },
+      "SeedVR2_Yiyan_v24": {
+        "psnr": 27.4285,
+        "ssim": 0.9391,
+        "lpips": 0.0561,
+        "dists": 0.1706,
+        "halo": 1.721,
+        "dc": 0.8505
+      },
+      "VOSR2_Raw": {
+        "psnr": 24.4611,
+        "ssim": 0.8751,
+        "lpips": 0.1487,
+        "dists": 0.3436,
+        "halo": 2.6325,
+        "dc": 1.1792
+      },
+      "VOSR2_Yiyan_v24": {
+        "psnr": 24.7224,
+        "ssim": 0.885,
+        "lpips": 0.1461,
+        "dists": 0.3216,
+        "halo": 2.3945,
+        "dc": 0.8307
+      }
+    },
+    "D3_Kodak_Clean": {
+      "SeedVR2_lab": {
+        "psnr": 28.0704,
+        "ssim": 0.7572,
+        "lpips": 0.2902,
+        "dists": 0.3435,
+        "halo": 4.045,
+        "dc": 2.8022
+      },
+      "SeedVR2_gw": {
+        "psnr": 27.9196,
+        "ssim": 0.7503,
+        "lpips": 0.2973,
+        "dists": 0.3488,
+        "halo": 4.1465,
+        "dc": 3.0328
+      },
+      "SeedVR2_GeoSeed_v22": {
+        "psnr": 28.8755,
+        "ssim": 0.7826,
+        "lpips": 0.2624,
+        "dists": 0.3335,
+        "halo": 1.9745,
+        "dc": 2.5492
+      },
+      "SeedVR2_Yiyan_v24": {
+        "psnr": 28.9155,
+        "ssim": 0.7897,
+        "lpips": 0.2585,
+        "dists": 0.3228,
+        "halo": 2.461,
+        "dc": 2.1353
+      },
+      "VOSR2_Raw": {
+        "psnr": 29.7312,
+        "ssim": 0.8148,
+        "lpips": 0.2392,
+        "dists": 0.3285,
+        "halo": 0.4638,
+        "dc": 1.521
+      },
+      "VOSR2_Yiyan_v24": {
+        "psnr": 30.0509,
+        "ssim": 0.8247,
+        "lpips": 0.2295,
+        "dists": 0.3164,
+        "halo": 0.3223,
+        "dc": 1.2742
+      }
+    },
+    "D5_Manga_Halftone": {
+      "SeedVR2_lab": {
+        "psnr": 13.6057,
+        "ssim": 0.6885,
+        "lpips": 0.2314,
+        "dists": 0.3936,
+        "halo": 8.0395,
+        "dc": 0.0
+      },
+      "SeedVR2_gw": {
+        "psnr": 13.3552,
+        "ssim": 0.6958,
+        "lpips": 0.2312,
+        "dists": 0.372,
+        "halo": 3.32,
+        "dc": 0.0
+      },
+      "SeedVR2_GeoSeed_v22": {
+        "psnr": 14.7729,
+        "ssim": 0.745,
+        "lpips": 0.2328,
+        "dists": 0.3645,
+        "halo": 0.191,
+        "dc": 0.0
+      },
+      "SeedVR2_Yiyan_v24": {
+        "psnr": 15.4205,
+        "ssim": 0.7579,
+        "lpips": 0.224,
+        "dists": 0.3458,
+        "halo": 0.5122,
+        "dc": 0.0
+      },
+      "VOSR2_Raw": {
+        "psnr": 12.3763,
+        "ssim": 0.581,
+        "lpips": 0.3064,
+        "dists": 0.547,
+        "halo": 2.4743,
+        "dc": 0.9375
+      },
+      "VOSR2_Yiyan_v24": {
+        "psnr": 13.3095,
+        "ssim": 0.6157,
+        "lpips": 0.2911,
+        "dists": 0.5105,
+        "halo": 1.0683,
+        "dc": 0.0
+      }
+    }
+  },
+  "ocr_summary": {
+    "SeedVR2_lab": {
+      "mean_6_char_acc": 0.7143,
+      "r7_3px_char_acc": 0.2556,
+      "mean_halo_pct": 8.2733
+    },
+    "SeedVR2_gw": {
+      "mean_6_char_acc": 0.7164,
+      "r7_3px_char_acc": 0.2611,
+      "mean_halo_pct": 4.72
+    },
+    "SeedVR2_GeoSeed_v22": {
+      "mean_6_char_acc": 0.7153,
+      "r7_3px_char_acc": 0.2556,
+      "mean_halo_pct": 6.1267
+    },
+    "SeedVR2_Yiyan_v24": {
+      "mean_6_char_acc": 0.7159,
+      "r7_3px_char_acc": 0.2667,
+      "mean_halo_pct": 6.84
+    },
+    "VOSR2_Raw": {
+      "mean_6_char_acc": 0.7513,
+      "r7_3px_char_acc": 0.3278,
+      "mean_halo_pct": 5.06
+    },
+    "VOSR2_Yiyan_v24": {
+      "mean_6_char_acc": 0.7536,
+      "r7_3px_char_acc": 0.3333,
+      "mean_halo_pct": 8.53
+    },
+    "SeedVR2_Yiyan_v24_SoftRef": {
+      "mean_6_char_acc": 0.7142,
+      "r7_3px_char_acc": 0.2556,
+      "mean_halo_pct": 6.8133
+    },
+    "VOSR2_Yiyan_v24_SoftRef": {
+      "mean_6_char_acc": 0.7487,
+      "r7_3px_char_acc": 0.3278,
+      "mean_halo_pct": 8.33
+    }
+  },
+  "ocr_per_scenario": {
+    "T1_CodeUI_18px": {
+      "SeedVR2_lab": {
+        "char_acc": 0.8913,
+        "halo_pct": 4.15,
+        "bw_chroma": 0.126309,
+        "psnr": 25.25
+      },
+      "SeedVR2_gw": {
+        "char_acc": 0.8986,
+        "halo_pct": 2.6,
+        "bw_chroma": 0.0,
+        "psnr": 25.27
+      },
+      "SeedVR2_GeoSeed_v22": {
+        "char_acc": 0.913,
+        "halo_pct": 1.89,
+        "bw_chroma": 0.0,
+        "psnr": 24.99
+      },
+      "SeedVR2_Yiyan_v24": {
+        "char_acc": 0.9058,
+        "halo_pct": 2.72,
+        "bw_chroma": 0.0,
+        "psnr": 24.92
+      },
+      "VOSR2_Raw": {
+        "char_acc": 0.9638,
+        "halo_pct": 0.36,
+        "bw_chroma": 0.094118,
+        "psnr": 28.4
+      },
+      "VOSR2_Yiyan_v24": {
+        "char_acc": 0.9638,
+        "halo_pct": 4.15,
+        "bw_chroma": 0.0,
+        "psnr": 27.59
+      },
+      "SeedVR2_Yiyan_v24_SoftRef": {
+        "char_acc": 0.8986,
+        "halo_pct": 2.69,
+        "bw_chroma": 0.0,
+        "psnr": 24.78
+      },
+      "VOSR2_Yiyan_v24_SoftRef": {
+        "char_acc": 0.9638,
+        "halo_pct": 3.76,
+        "bw_chroma": 0.0,
+        "psnr": 27.38
+      }
+    },
+    "T2_Manga_Bubble_BW": {
+      "SeedVR2_lab": {
+        "char_acc": 1.0,
+        "halo_pct": 21.45,
+        "bw_chroma": 1e-06,
+        "psnr": 21.52
+      },
+      "SeedVR2_gw": {
+        "char_acc": 1.0,
+        "halo_pct": 10.21,
+        "bw_chroma": 0.0,
+        "psnr": 22.41
+      },
+      "SeedVR2_GeoSeed_v22": {
+        "char_acc": 1.0,
+        "halo_pct": 3.11,
+        "bw_chroma": 0.0,
+        "psnr": 22.99
+      },
+      "SeedVR2_Yiyan_v24": {
+        "char_acc": 1.0,
+        "halo_pct": 2.22,
+        "bw_chroma": 0.0,
+        "psnr": 22.85
+      },
+      "VOSR2_Raw": {
+        "char_acc": 1.0,
+        "halo_pct": 20.67,
+        "bw_chroma": 0.027451,
+        "psnr": 19.43
+      },
+      "VOSR2_Yiyan_v24": {
+        "char_acc": 1.0,
+        "halo_pct": 11.13,
+        "bw_chroma": 0.0,
+        "psnr": 19.5
+      },
+      "SeedVR2_Yiyan_v24_SoftRef": {
+        "char_acc": 1.0,
+        "halo_pct": 2.03,
+        "bw_chroma": 0.0,
+        "psnr": 22.8
+      },
+      "VOSR2_Yiyan_v24_SoftRef": {
+        "char_acc": 1.0,
+        "halo_pct": 10.17,
+        "bw_chroma": 0.0,
+        "psnr": 19.5
+      }
+    },
+    "T3_Signboard_JPEG": {
+      "SeedVR2_lab": {
+        "char_acc": 0.9831,
+        "halo_pct": 13.61,
+        "bw_chroma": 0.711366,
+        "psnr": 27.66
+      },
+      "SeedVR2_gw": {
+        "char_acc": 0.9831,
+        "halo_pct": 3.89,
+        "bw_chroma": 0.785069,
+        "psnr": 28.44
+      },
+      "SeedVR2_GeoSeed_v22": {
+        "char_acc": 0.9831,
+        "halo_pct": 26.34,
+        "bw_chroma": 0.635855,
+        "psnr": 27.13
+      },
+      "SeedVR2_Yiyan_v24": {
+        "char_acc": 0.9831,
+        "halo_pct": 31.81,
+        "bw_chroma": 0.640996,
+        "psnr": 27.96
+      },
+      "VOSR2_Raw": {
+        "char_acc": 0.9831,
+        "halo_pct": 3.82,
+        "bw_chroma": 0.74902,
+        "psnr": 29.91
+      },
+      "VOSR2_Yiyan_v24": {
+        "char_acc": 0.9831,
+        "halo_pct": 33.71,
+        "bw_chroma": 0.723531,
+        "psnr": 29.17
+      },
+      "SeedVR2_Yiyan_v24_SoftRef": {
+        "char_acc": 0.9831,
+        "halo_pct": 31.92,
+        "bw_chroma": 0.643137,
+        "psnr": 27.88
+      },
+      "VOSR2_Yiyan_v24_SoftRef": {
+        "char_acc": 0.9831,
+        "halo_pct": 33.88,
+        "bw_chroma": 0.721569,
+        "psnr": 29.1
+      }
+    },
+    "T4_Mixed_CJK_Doc": {
+      "SeedVR2_lab": {
+        "char_acc": 0.9318,
+        "halo_pct": 5.75,
+        "bw_chroma": 0.048969,
+        "psnr": 22.34
+      },
+      "SeedVR2_gw": {
+        "char_acc": 0.9318,
+        "halo_pct": 9.54,
+        "bw_chroma": 0.0,
+        "psnr": 22.23
+      },
+      "SeedVR2_GeoSeed_v22": {
+        "char_acc": 0.9318,
+        "halo_pct": 4.35,
+        "bw_chroma": 0.0,
+        "psnr": 22.29
+      },
+      "SeedVR2_Yiyan_v24": {
+        "char_acc": 0.9318,
+        "halo_pct": 3.27,
+        "bw_chroma": 0.0,
+        "psnr": 22.31
+      },
+      "VOSR2_Raw": {
+        "char_acc": 0.9773,
+        "halo_pct": 4.52,
+        "bw_chroma": 0.054902,
+        "psnr": 21.5
+      },
+      "VOSR2_Yiyan_v24": {
+        "char_acc": 0.9773,
+        "halo_pct": 1.38,
+        "bw_chroma": 0.0,
+        "psnr": 21.51
+      },
+      "SeedVR2_Yiyan_v24_SoftRef": {
+        "char_acc": 0.9318,
+        "halo_pct": 3.07,
+        "bw_chroma": 0.0,
+        "psnr": 22.31
+      },
+      "VOSR2_Yiyan_v24_SoftRef": {
+        "char_acc": 0.9773,
+        "halo_pct": 1.23,
+        "bw_chroma": 0.0,
+        "psnr": 21.51
+      }
+    },
+    "T5_DarkMode_UI": {
+      "SeedVR2_lab": {
+        "char_acc": 0.224,
+        "halo_pct": 2.53,
+        "bw_chroma": 0.082504,
+        "psnr": 25.29
+      },
+      "SeedVR2_gw": {
+        "char_acc": 0.224,
+        "halo_pct": 1.55,
+        "bw_chroma": 0.167858,
+        "psnr": 24.9
+      },
+      "SeedVR2_GeoSeed_v22": {
+        "char_acc": 0.208,
+        "halo_pct": 0.86,
+        "bw_chroma": 0.166481,
+        "psnr": 25.4
+      },
+      "SeedVR2_Yiyan_v24": {
+        "char_acc": 0.208,
+        "halo_pct": 0.79,
+        "bw_chroma": 0.164808,
+        "psnr": 25.32
+      },
+      "VOSR2_Raw": {
+        "char_acc": 0.256,
+        "halo_pct": 0.82,
+        "bw_chroma": 0.098039,
+        "psnr": 25.39
+      },
+      "VOSR2_Yiyan_v24": {
+        "char_acc": 0.264,
+        "halo_pct": 0.54,
+        "bw_chroma": 0.097684,
+        "psnr": 25.58
+      },
+      "SeedVR2_Yiyan_v24_SoftRef": {
+        "char_acc": 0.216,
+        "halo_pct": 0.96,
+        "bw_chroma": 0.164706,
+        "psnr": 25.1
+      },
+      "VOSR2_Yiyan_v24_SoftRef": {
+        "char_acc": 0.24,
+        "halo_pct": 0.7,
+        "bw_chroma": 0.098039,
+        "psnr": 25.36
+      }
+    },
+    "R7_TinyUI_3px": {
+      "SeedVR2_lab": {
+        "char_acc": 0.2556,
+        "halo_pct": 2.15,
+        "bw_chroma": 0.032966,
+        "psnr": 23.71
+      },
+      "SeedVR2_gw": {
+        "char_acc": 0.2611,
+        "halo_pct": 0.53,
+        "bw_chroma": 0.0,
+        "psnr": 23.45
+      },
+      "SeedVR2_GeoSeed_v22": {
+        "char_acc": 0.2556,
+        "halo_pct": 0.21,
+        "bw_chroma": 0.0,
+        "psnr": 23.43
+      },
+      "SeedVR2_Yiyan_v24": {
+        "char_acc": 0.2667,
+        "halo_pct": 0.23,
+        "bw_chroma": 0.0,
+        "psnr": 23.56
+      },
+      "VOSR2_Raw": {
+        "char_acc": 0.3278,
+        "halo_pct": 0.17,
+        "bw_chroma": 0.043137,
+        "psnr": 24.28
+      },
+      "VOSR2_Yiyan_v24": {
+        "char_acc": 0.3333,
+        "halo_pct": 0.27,
+        "bw_chroma": 0.0,
+        "psnr": 24.33
+      },
+      "SeedVR2_Yiyan_v24_SoftRef": {
+        "char_acc": 0.2556,
+        "halo_pct": 0.21,
+        "bw_chroma": 0.0,
+        "psnr": 23.44
+      },
+      "VOSR2_Yiyan_v24_SoftRef": {
+        "char_acc": 0.3278,
+        "halo_pct": 0.24,
+        "bw_chroma": 0.0,
+        "psnr": 24.18
+      }
+    }
+  },
+  "bootstrap_v24_vs_seedvr2_lab": {
+    "psnr": {
+      "mean_diff": 0.61398,
+      "ci95_lo": 0.27899,
+      "ci95_hi": 1.01895,
+      "p_value": 0.0
+    },
+    "ssim": {
+      "mean_diff": 0.03035,
+      "ci95_lo": 0.01427,
+      "ci95_hi": 0.05032,
+      "p_value": 0.0
+    },
+    "lpips": {
+      "mean_diff": -0.02512,
+      "ci95_lo": -0.03981,
+      "ci95_hi": -0.01196,
+      "p_value": 0.0
+    },
+    "dists": {
+      "mean_diff": -0.03304,
+      "ci95_lo": -0.04678,
+      "ci95_hi": -0.02081,
+      "p_value": 0.0
+    },
+    "halo": {
+      "mean_diff": -3.448,
+      "ci95_lo": -5.15507,
+      "ci95_hi": -1.8868,
+      "p_value": 0.0
+    },
+    "dc": {
+      "mean_diff": -0.84543,
+      "ci95_lo": -1.23707,
+      "ci95_hi": -0.49721,
+      "p_value": 0.0
+    }
+  },
+  "bootstrap_v24_vs_geoseed_v22": {
+    "psnr": {
+      "mean_diff": 0.05349,
+      "ci95_lo": -0.08242,
+      "ci95_hi": 0.23455,
+      "p_value": 0.568
+    },
+    "ssim": {
+      "mean_diff": 0.00207,
+      "ci95_lo": -0.00092,
+      "ci95_hi": 0.00555,
+      "p_value": 0.1996
+    },
+    "lpips": {
+      "mean_diff": -0.00207,
+      "ci95_lo": -0.00487,
+      "ci95_hi": 0.00058,
+      "p_value": 0.1356
+    },
+    "dists": {
+      "mean_diff": -0.00488,
+      "ci95_lo": -0.00985,
+      "ci95_hi": -0.00102,
+      "p_value": 0.0116
+    },
+    "halo": {
+      "mean_diff": 0.28893,
+      "ci95_lo": 0.12446,
+      "ci95_hi": 0.47664,
+      "p_value": 0.0
+    },
+    "dc": {
+      "mean_diff": -0.06486,
+      "ci95_lo": -0.13358,
+      "ci95_hi": -0.00935,
+      "p_value": 0.0168
+    }
+  },
+  "bootstrap_v24_vs_vosr2_raw": {
+    "psnr": {
+      "mean_diff": 2.04729,
+      "ci95_lo": 1.16841,
+      "ci95_hi": 2.9162,
+      "p_value": 0.0
+    },
+    "ssim": {
+      "mean_diff": 0.0789,
+      "ci95_lo": 0.04005,
+      "ci95_hi": 0.1203,
+      "p_value": 0.0
+    },
+    "lpips": {
+      "mean_diff": -0.06222,
+      "ci95_lo": -0.08959,
+      "ci95_hi": -0.0314,
+      "p_value": 0.0008
+    },
+    "dists": {
+      "mean_diff": -0.14555,
+      "ci95_lo": -0.17979,
+      "ci95_hi": -0.10635,
+      "p_value": 0.0
+    },
+    "halo": {
+      "mean_diff": -3.10686,
+      "ci95_lo": -6.64934,
+      "ci95_hi": 0.31618,
+      "p_value": 0.0732
+    },
+    "dc": {
+      "mean_diff": -0.26511,
+      "ci95_lo": -0.48861,
+      "ci95_hi": -0.02421,
+      "p_value": 0.0312
+    }
+  },
+  "bootstrap_vosr2_v24_vs_vosr2_raw": {
+    "psnr": {
+      "mean_diff": 0.33556,
+      "ci95_lo": 0.17933,
+      "ci95_hi": 0.54678,
+      "p_value": 0.0
+    },
+    "ssim": {
+      "mean_diff": 0.01043,
+      "ci95_lo": 0.003,
+      "ci95_hi": 0.01928,
+      "p_value": 0.0032
+    },
+    "lpips": {
+      "mean_diff": -0.00327,
+      "ci95_lo": -0.00866,
+      "ci95_hi": 0.00154,
+      "p_value": 0.1972
+    },
+    "dists": {
+      "mean_diff": -0.01267,
+      "ci95_lo": -0.02128,
+      "ci95_hi": -0.00572,
+      "p_value": 0.0
+    },
+    "halo": {
+      "mean_diff": -2.35489,
+      "ci95_lo": -4.85732,
+      "ci95_hi": -0.58625,
+      "p_value": 0.0036
+    },
+    "dc": {
+      "mean_diff": -0.18275,
+      "ci95_lo": -0.32429,
+      "ci95_hi": -0.05853,
+      "p_value": 0.0032
+    }
+  }
+}

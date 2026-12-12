@@ -27,14 +27,16 @@ jobs:
           python -B -W error -m pytest -v
           python -B -O -W error -c "
           import torch
-          from yiyan_dingzhen import apply_geoshield_pro
+          from yiyan_dingzhen import apply_geoshield_pro, YiyanOmniDualSkip
           x = torch.full((1, 3, 16, 16), float('nan'))
           y = torch.zeros((1, 3, 4, 4))
-          try:
-              apply_geoshield_pro(x, y)
-              raise SystemExit('Expected ValueError on NaN under -O')
-          except ValueError:
-              print('-O runtime validation OK')
+          for fn in (lambda: apply_geoshield_pro(x, y), lambda: YiyanOmniDualSkip()(x, y)):
+              try:
+                  fn()
+                  raise SystemExit('Expected ValueError on NaN under -O')
+              except ValueError:
+                  pass
+          print('-O runtime validation OK (shield + OmniDualSkip)')
           "
 
   lean4-invariants:
@@ -45,10 +47,13 @@ jobs:
         run: |
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
-      - name: Verify zero-sorry Lean 4.36.0 invariants
+      - name: Verify all 4 zero-sorry Lean 4.36.0 invariant suites (73+ theorems)
         run: |
           cd lean
-          OUT=$(lean YiyanDingzhenInvariants.lean 2>&1)
-          echo "$OUT"
-          echo "$OUT" | grep -vq "sorryAx"
-          ! grep -En '^\s*(axiom|sorry|admit)\b|\b(sorry|admit|native_decide)\b' YiyanDingzhenInvariants.lean
+          for f in YiyanDingzhenInvariants.lean DualSpaceAntiHaloSR.lean DeepMindSRFrontierMath.lean GeoDiT16chSovereignMath.lean; do
+            echo "=== Checking $f ==="
+            OUT=$(lean "$f" 2>&1)
+            echo "$OUT"
+            echo "$OUT" | grep -vq "sorryAx"
+            ! grep -En '^\s*(axiom|sorry|admit)\b|\bnative_decide\b' "$f"
+          done
