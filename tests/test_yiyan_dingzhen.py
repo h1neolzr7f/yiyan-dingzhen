@@ -159,7 +159,10 @@ def test_hanning_tiling_exact_partition_of_unity():
     assert float((out.max(dim=1).values - out.min(dim=1).values).max().item()) == 0.0
 
 
-def test_soft_reference_ocr_sharpen_runs_and_preserves_shape():
+def test_soft_reference_ocr_sharpen_runs_and_preserves_shape(monkeypatch, tmp_path):
+    import types
+    import yiyan_dingzhen.soft_ref as sr_mod
+
     im = Image.new("RGB", (256, 96), (250, 250, 250))
     ImageDraw.Draw(im).text((16, 28), "HELLO 4K", fill=(20, 20, 20))
     dets = [TextDetection(box=(8, 16, 200, 72), text="HELLO 4K", confidence=0.95)]
@@ -168,6 +171,36 @@ def test_soft_reference_ocr_sharpen_runs_and_preserves_shape():
     assert stats["total_detections"] == 1
     with pytest.raises(ValueError):
         detect_text_multiscale_rapidocr(im, backend="invalid_ocr_backend")
+
+    # Red-Team P0.1 Regression Guard: verify exact `rec_keys_path` + `use_cls=False` + PIL.Image RGB pass-through!
+    captured = {"init_kwargs": [], "call_types": []}
+
+    class _FakeRapidOCR:
+        def __init__(self, **kwargs):
+            captured["init_kwargs"].append(kwargs)
+
+        def __call__(self, inp):
+            captured["call_types"].append(type(inp))
+            return [([[0, 0], [50, 0], [50, 20], [0, 20]], "OK", 0.99)], 0.01
+
+    fake_rapid = types.SimpleNamespace(RapidOCR=_FakeRapidOCR)
+    fake_hf = types.SimpleNamespace(
+        hf_hub_download=lambda repo_id, filename, local_dir: str(Path(local_dir) / filename)
+    )
+    monkeypatch.setitem(sys.modules, "rapidocr_onnxruntime", fake_rapid)
+    monkeypatch.setitem(sys.modules, "huggingface_hub", fake_hf)
+    monkeypatch.setattr(sr_mod, "_RAPIDOCR_SINGLETON", None)
+    monkeypatch.setattr(sr_mod, "_PPOCRV5_SINGLETON", None)
+
+    d_v4 = sr_mod.detect_text_rapidocr(im)
+    d_v5 = sr_mod.detect_text_ppocrv5(im, cache_dir=str(tmp_path))
+    assert len(d_v4) == 1 and len(d_v5) == 1
+    assert captured["init_kwargs"][0] == {"use_cls": False}
+    assert set(captured["init_kwargs"][1].keys()) == {"det_model_path", "rec_model_path", "rec_keys_path", "use_cls"}
+    assert captured["init_kwargs"][1]["use_cls"] is False
+    assert captured["init_kwargs"][1]["rec_keys_path"].endswith("ppocrv5_dict.txt")
+    # Must pass PIL.Image (never raw RGB np.ndarray which RapidOCR treats as BGR!)
+    assert all(issubclass(t, Image.Image) for t in captured["call_types"])
 
 
 def test_omni_dualskip_v24_checkpoint_forward_tiled_and_bw_lock(tmp_path: Path):

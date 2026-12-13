@@ -38,9 +38,15 @@ def levenshtein_distance(a: str, b: str) -> int:
     return prev[-1]
 
 
-def evaluate_true_ocr_readability(img_pil: Image.Image, gt_lines: Sequence[str]) -> Dict[str, object]:
-    """Compute true independent RapidOCR Character Accuracy (`1 - CER`) & Word Recall."""
-    dets = detect_text_multiscale_rapidocr(img_pil)
+def evaluate_true_ocr_readability(
+    img_pil: Image.Image,
+    gt_lines: Sequence[str],
+    *,
+    backend: str = "rapidocr",
+    strict_backend: bool = False,
+) -> Dict[str, object]:
+    """Compute true independent OCR Character Accuracy (`1 - CER`) & Word Recall."""
+    dets = detect_text_multiscale_rapidocr(img_pil, backend=backend, strict_backend=strict_backend)
     dets_sorted = sorted(dets, key=lambda d: (d.box[1] // 14, d.box[0]))
     pred_lines = [d.text.strip() for d in dets_sorted if d.text.strip()]
     pred_full_norm = "".join("".join(pred_lines).split()).lower()

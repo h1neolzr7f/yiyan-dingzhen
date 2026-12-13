@@ -47,18 +47,31 @@
 
 ![Yiyan-OmniV3 10-Row All-Domain 4x Visual Loupe](assets/yiyan_omni_v3_10row_loupe.png)
 
-### 全 8 域 + 双 OCR 硬核实测总表（37 张严格未见图，NVIDIA L4 实测）
+### 严格同基准硬核实测总表（NVIDIA L4 实测，绝不跨测试集混比）
 
-| 模型 / 方案 | 参数量 | 7 域 PSNR ↑ | 7 域 SSIM ↑ | **7 域 LPIPS ↓** | **7 域 DISTS ↓** | **光晕 Halo ↓** | **色偏 `ΔC` ↓** | 二次元 `D1` ↓ | 实拍 `D3` ↓ | 漫画 `D5` ↓ | **真 OCR 6 场景 ↑** | **极难 9 场景 OCR ↑** | **3.5px `R7` / `D4` 数字条 ↑** |
+#### 基准组 A：原生 1024px 全 8 域 + 9 场景真字体 OCR 盲测（37 张严格未见图，完全同评测脚本）
+
+| 模型 / 方案 *(完全同一基准)* | 参数量 | 7 域 PSNR ↑ | 7 域 SSIM ↑ | **7 域 LPIPS ↓** | **7 域 DISTS ↓** | 光晕 Halo ↓ | **色偏 `ΔC` ↓** | 二次元 `D1` ↓ | 实拍 `D3` ↓ | 漫画 `D5` ↓ | **原 6 场景 OCR ↑** | **全部 9 场景 OCR ↑** | **`R7` 3.5px / `T8_D4` 2.5px ↑** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `RealESRGAN_anime_6B` *(二次元专精)* | 4.5M | 20.70 | 0.7180 | 0.2791 | 0.4099 | 9.20% | 2.01 | 0.1119 | 0.3825 ❌ | 0.4536 ❌ | 19.6% ❌ | — | — |
-| `4xNomosWebPhoto_RealPLKSR` *(实拍专精)* | 7.3M | 20.94 | 0.6701 | 0.3358 | 0.4297 | 13.37% | 2.81 | — | — | — | 27.4% ❌ | — | — |
-| `SeedVR2-3B + OmniDualSkip v2.4` *(4.9MB)* | 3.0B | 23.03 | 0.8023 | 0.1850 | 0.3017 | 3.04% | 1.92 | 0.0561 | 0.2585 | 0.2240 | 71.6%* | — | — |
 | `VOSR 2.0 (Native 1024px)` *(Apache-2.0)* | 1.4B | 23.18 | 0.8133 | 0.1671 | 0.2875 | 3.28% | 1.62 | 0.0605 | 0.2182 | 0.2765 | 96.2% | 86.5% | 92.1% / 27.0% |
 | `Yiyan-OmniV2` (`VOSR2 + OmniLoRA v2`) | 1.4B | 23.69 | 0.8227 | 0.1379 | 0.2514 | 2.73% | 1.39 | 0.0466 | 0.1917 | 0.1681 | 96.1% | 86.7% | 90.1% / 30.7% |
-| **`Yiyan-OmniV3` (`VOSR2 + PP-OCRv5 OmniLoRA v3 + Lean #54`)** | **1.4B** | **23.79 🏆** *(`p=0.002`)* | **0.8234 🏆** *(`p=0.018`)* | **0.1372 🏆** *(`p=0.0000`)* | **0.2477 🏆** *(`p=0.015` vs v2)* | **2.56% 🏆** | **1.37 🏆** *(`p=0.0000`)* | **0.0459 🏆** | **0.1870 🏆** | **0.1655 🏆** *(`ΔC=0`)* | **96.9% 🏆** | **88.9% 🏆** | **94.1% 🏆 / 46.9% 🏆** |
+| **`Yiyan-OmniV3` (`VOSR2 + PP-OCRv5 OmniLoRA v3 + Lean #54`)** | **1.4B** | **23.79 🏆** *(`p=0.002`)* | **0.8234 🏆** *(`p=0.018`)* | **0.1372 🏆** *(`p=0.0000`)* | **0.2477 🏆** *(`p=0.015` vs v2)* | **2.56%** *(`p=0.70` NS)* | **1.37 🏆** *(`p=0.0000`)* | **0.0459 🏆** | **0.1870 🏆** | **0.1655 🏆** *(`ΔC=0`)* | **96.9% 🏆** | **88.9% 🏆** | **94.1% 🏆 / 46.9% 🏆** |
 
-> 完整原始逐图 JSON 与 Paired Bootstrap 95% CI 存档见 [`benchmarks/yiyan_omni_v3_results.json`](benchmarks/yiyan_omni_v3_results.json) 与 [`benchmarks/yiyan_omni_v2_results.json`](benchmarks/yiyan_omni_v2_results.json)；更多历史 8 路大擂台放大镜图见 [`assets/omni_8domain_visual_loupe.png`](assets/omni_8domain_visual_loupe.png)。
+> **诚实透明说明（经独立红队审计核验）**：
+> - ① `OmniV3` 在 `D4` 2.5px 公式条 (`27.0%→46.9%`)、`T7` 硬模糊数字 (`83.1%→86.0%`)、`R7` 3.5px (`92.1%→94.1%`) 与全 7 域视觉上显著领先，但在 5px 20 笔生僻繁简测试 `T6_Complex_Hanzi` 上为 `85.7%`（低于 `v2` 的 `92.4%`），且 `D4_UI_Text_Hard` / `T3_Signboard_JPEG` 局部光晕偏高（`6.11%` / `11.40%`），将在下一轮 `OmniV4` 中修复；
+> - ② `v3` 跑分期间 `BaiduPPOCRv5ONNX` 因 `RapidOCR` 键名配置问题与 `RapidOCR v4` 落在了同一引擎上（已于 `v0.4.1` 在 `soft_ref.py` 修复 `rec_keys_path` / `use_cls` / `PIL.Image` RGB 传入并加单测锁死，下一轮 `OmniV4` 将输出真正互异的双 OCR 交叉成绩）。
+
+#### 基准组 B：早期市面 8 路竞品同台摸底基准（独立旧字体与默认 CLI 设定，不与基准组 A 混排）
+
+| 市面竞品 *(均按完全同一基准组 B 实测)* | 参数量 | 7 域 PSNR ↑ | 7 域 SSIM ↑ | **7 域 LPIPS ↓** | 光晕 Halo ↓ | 色偏 `ΔC` ↓ | 基准组 B 真 OCR 6 场景 ↑ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `RealESRGAN_anime_6B` *(二次元专精)* | 4.5M | 20.70 | 0.7180 | 0.2791 | 9.20% | 2.01 | 19.6% ❌ |
+| `4xNomosWebPhoto_RealPLKSR` *(实拍专精)* | 7.3M | 20.94 | 0.6701 | 0.3358 | 13.37% | 2.81 | 27.4% ❌ |
+| `SeedVR2-3B (lab 默认)` | 3.0B | 22.42 | 0.7720 | 0.2101 | 6.49% | 2.76 | 71.4% |
+| **`SeedVR2-3B + OmniDualSkip v2.4` *(4.9MB 精炼器)*** | 3.0B | **23.03** | **0.8023** | **0.1850** | **3.04%** | **1.92** | 71.6% |
+| `VOSR 2.0 (上游默认 512px CLI)` *(对照组)* | 1.4B | 20.99 | 0.7234 | 0.2472 | 6.14% | 2.18 | **75.1%** |
+
+> 完整原始逐图 JSON 与 Paired Bootstrap 95% CI 存档见 [`benchmarks/yiyan_omni_v3_results.json`](benchmarks/yiyan_omni_v3_results.json)、[`benchmarks/yiyan_omni_v2_results.json`](benchmarks/yiyan_omni_v2_results.json) 与 [`benchmarks/omni_8domain_showdown_results.json`](benchmarks/omni_8domain_showdown_results.json)。
 
 ---
 

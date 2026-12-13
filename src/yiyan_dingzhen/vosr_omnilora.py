@@ -111,12 +111,12 @@ def load_vosr2_omnilora_weights(
     *,
     lora_scale: float = 1.0,
 ) -> int:
-    """Load `yiyan_vosr2_omnilora_v2_r24_fp16.safetensors` into an injected LightningDiT model."""
+    """Load `yiyan_vosr2_omnilora_v3_r24_fp16.safetensors` (or v2/v4) into an injected LightningDiT."""
     ckpt = Path(checkpoint_path) if checkpoint_path else default_omnilora_checkpoint_path()
     if not ckpt.is_file():
         raise FileNotFoundError(
             f"Yiyan-OmniLoRA checkpoint not found at {ckpt}. "
-            "Download `yiyan_vosr2_omnilora_v2_r24_fp16.safetensors` from GitHub Releases into `weights/`."
+            "Download `yiyan_vosr2_omnilora_v3_r24_fp16.safetensors` from GitHub Releases into `weights/`."
         )
     try:
         from safetensors.torch import load_file
@@ -152,10 +152,10 @@ def load_vosr2_omnilora_weights(
 
 
 class VOSR2OmniEngine:
-    """Native full-resolution 1.4B Apache-2.0 VOSR 2.0 + Yiyan-OmniLoRA v2 + Lean #54 B&W Lock engine.
+    """Native full-resolution 1.4B Apache-2.0 VOSR 2.0 + Yiyan-OmniLoRA + Lean #54 B&W Lock engine.
 
     Bypasses the upstream CLI's 512px downscale quirk by running native `tiled_latent_inference`
-    directly at full target 4x resolution (`LPIPS 0.1380` across 7 domains + `96%–97%` True OCR!).
+    directly at full target 4x resolution (`LPIPS 0.1372` across 7 domains + `96.9%` True OCR!).
     """
 
     def __init__(
