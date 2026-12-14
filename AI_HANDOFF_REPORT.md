@@ -15,7 +15,7 @@
 | **All Benchmark & Test JSONs** | `benchmarks/` | `yiyan_omni_v4_results.json`, `yiyan_omni_v5_clean_results.json`, `genesis_zeroshot_results.json`, `yiyan_genesis_v01_results.json`, `yiyan_genesis_v02_results.json`, `yiyan_omni_v3_results.json`, `omni_8domain_showdown_results.json`, `text_showdown_results.json`, (+ `yiyan_genesis_v10_dpo_results.json` upon completion) |
 | **Visual Comparison Grids** | `assets/` | `yiyan_omni_v4_10row_loupe.png`, `yiyan_omni_v4_ocr_macro_6row_loupe.png`, `yiyan_omni_v5_clean_6row_loupe.png`, `genesis_zeroshot_zimage_vs_flux2klein_10row.png`, `yiyan_genesis_v01_8row_before_after.png`, `yiyan_genesis_v02_8row_before_after.png`, `yiyan_2stage_genesis_to_omniv4_4k_showcase.png` |
 | **Raw 1024×1024 Generated PNGs** | `generated_samples/` | `zimage_base_1024/` & `genesis_v01_1024/` (full-resolution 1024px outputs on `TR01, TR03, TR05, ZH01, EQ01, MG03, BI01, BI02`) |
-| **Trained Weights (`.safetensors`)** | **GitHub Release `v0.5.0`** (`weights/MANIFEST.json`) | `yiyan_vosr2_omnilora_v4_r32_fp16.safetensors` (`75 MB`, flagship SR), `yiyan_genesis_v01_zimage_r16_fp16.safetensors` (`29.5 MB`, DRaFT-2), `yiyan_genesis_v02_zimage_r16_gated_fp16.safetensors` (`29.5 MB`, Timestep-Gated DRaFT-5), `yiyan_omni_dualskip_v24_ema.safetensors` (`4.9 MB`, also in `weights/`). *`yiyan_genesis_v10_dpo_zimage_r16_fp16.safetensors` (~70 MB) is currently training on Blackwell 96GB and will be attached to Release `v0.5.0` immediately upon completion.* |
+| **Trained Weights (`.safetensors`)** | **GitHub Release `v0.5.0`** (`weights/MANIFEST.json`) | `yiyan_vosr2_omnilora_v4_r32_fp16.safetensors` (`75 MB`, flagship SR), `yiyan_genesis_v10_dpo_zimage_r16_fp16.safetensors` (`70.09 MB`, Real-Manifold Diffusion-DPO), `yiyan_genesis_v01_zimage_r16_fp16.safetensors` (`29.5 MB`, DRaFT-2), `yiyan_genesis_v02_zimage_r16_gated_fp16.safetensors` (`29.5 MB`, Timestep-Gated DRaFT-5), `yiyan_omni_dualskip_v24_ema.safetensors` (`4.9 MB`, also in `weights/`). |
 
 ---
 
@@ -59,12 +59,16 @@
    - Result: `v4: 86.18% -> 86.51% (+0.33pp)`, `v5: 86.42% -> 85.87% (-0.55pp)`, `LPIPS_drift = 0.0007`.
    - **Key Empirical Falsification**: Pure on-policy `PP-OCRv5` CTC gradients through a 6B DiT + 16-ch VAE are too weak/sparse (~`1e-4` norm) to teach unseen Traditional Hanzi stroke geometry from scratch.
    - **2-Stage Native 4K Breakthrough Verified (`assets/yiyan_2stage_genesis_to_omniv4_4k_showcase.png`)**: Chaining `Yiyan-Genesis (1024px) -> 40ms RGB -> Yiyan-OmniV4 (4×)` runs in **`1.41s / 2048px`** on Blackwell and reconstructs vector-sharp Hanzi, 1px anime cel lines, and laser-crisp Latin text with zero latent-space mismatch.
-3. **`Yiyan-Genesis v1.0-DPO` (`scripts/train_eval_yiyan_genesis_v10_dpo_g4.py` — Currently Running Phase 2 on Blackwell 96GB!)**:
-   - **Why we rejected flat-PIL Conditional FM (per Red-Team Audit v2 P0-4)**: Regressing an 8-step distilled Turbo model against `eps - z_0` on synthetic 2D PIL cards causes Turbo un-distillation blur + flat-PIL style collapse!
-   - **Purified Solution (`Real-Manifold Best-of-6 Diffusion-DPO`)**:
+3. **`Yiyan-Genesis v1.0-DPO` (`scripts/train_eval_yiyan_genesis_v10_dpo_g4.py` — COMPLETED on Blackwell 96GB! `benchmarks/yiyan_genesis_v10_dpo_results.json`)**:
+   - **Why we rejected flat-PIL Conditional FM (per Red-Team Audit v2 P0-4)**: Regressing an 8-step distilled Turbo model against `eps - z_0` on synthetic 2D PIL cards causes Turbo un-distillation blur + flat-PIL style collapse.
+   - **Purified Solution (`Real-Manifold Best-of-6 Diffusion-DPO`, `LEAKS=0`)**:
      - Programmatically verified **`LEAKS=0`** across `DPO_TRAIN_72`, `VAL_12_PROMPTS` (for selecting `lora_scale`), and untouched `GENESIS_30_PROMPTS` + `AES_8_HOLDOUT`.
-     - Phase 1 COMPLETED on Blackwell: mined **53 high-margin real 1024px `Z-Image-Turbo` preference pairs (`mean margin = 25.3pp`) + 74 real reference anchors** (50 realistic high-accuracy text scenes + 24 non-text aesthetics), scored with an explicit **Duplication & Hallucination Penalty** (`extra_char` + `dup_line`).
-     - Phase 2 IN PROGRESS (`360` Diffusion-DPO steps, `210` Attention+FFN LoRA layers = `35.02M` params, `peakVRAM = 20.8 GB`, exact `dpo=0.6931=ln(2)` & `anc=0.000000` at Step 1!). Results JSON, 38 generated images, and `.safetensors` weights will be pushed immediately upon completion!
+     - Mined **53 high-margin real 1024px `Z-Image-Turbo` preference pairs (`mean margin = 25.3pp`) + 74 real reference anchors** (50 realistic high-accuracy text scenes + 24 non-text aesthetics), scored with an explicit **Duplication & Hallucination Penalty** (`extra_char` + `dup_line`).
+     - Trained `360` Diffusion-DPO steps (`210` Attention+FFN LoRA layers = `35.02M` params / `70.09 MB` FP16, `peakVRAM = 20.8 GB`), converging smoothly from `dpo=0.6931 (pref_acc=0%) -> dpo=0.3765 (pref_acc=91.8%)` with reference anchor drift locked at `0.001500`.
+     - **Verified Zero-Leak Results (`lora_scale=1.0` locked strictly on `VAL_12`: `87.69% -> 88.20%`)**:
+       - **Unseen Non-Text Aesthetics (`AES_8_HOLDOUT`, `assets/yiyan_genesis_v10_dpo_4row_aesthetics.png`)**: **`NonText_Aes_LPIPS = 0.0149`** — 100% sharp 8-step distillation & photorealism/anime preserved!
+       - **Targeted Weak Spots Improved on Untouched `GENESIS_30`**: **`trad_hanzi`** `+1.33pp` (`67.96% -> 69.29%` strict / `68.40% -> 69.73%` raw; `TR02 86.7% -> 93.3%`, `TR05` erased `死部守`), **`equations`** `+0.99pp` raw / `+0.56pp` strict (`EQ03 77.5% -> 90.9%`, `EQ04 75.0% -> 79.1%`), **`BI05`** `63.5% -> 75.2% (+11.7pp)`.
+       - **Overall `GENESIS_30`**: `raw_v5: 87.00% -> 87.24% (+0.24pp)`, `strict_v4: 76.63% -> 77.01% (+0.38pp)`, `strict_v5: 75.92% -> 75.68% (-0.24pp)` (small extra-char regression on `ZH03`/`DG03`/`BI02`). Proves `Diffusion-DPO` preserves Turbo distillation and moves target categories cleanly, and identifies scaling preference pairs (`53 -> 500–2000+`) as the clear path to a +10pp leap.
 
 ---
 

@@ -1,7 +1,6 @@
 {
   "release_tag": "v0.5.0",
   "license": "Apache-2.0",
-  "note": "Yiyan-Genesis v1.0-DPO (Real-Manifold Best-of-6 Diffusion-DPO, ~70 MB) is currently completing on Blackwell 96GB and will be attached to Release v0.5.0 upon completion.",
   "checkpoints": [
     {
       "filename": "yiyan_vosr2_omnilora_v4_r32_fp16.safetensors",
@@ -16,6 +15,13 @@
       "sha256": "087e01c2f2dd39823934ae108a80956947e6f74316c4da0c62f7f62ffbb84c94",
       "release_url": "https://github.com/h1neolzr7f/yiyan-dingzhen/releases/download/v0.5.0/yiyan_omni_dualskip_v24_ema.safetensors",
       "description": "Bundled 4.9MB Universal Anti-Halo & Chroma-OT Post-Refiner (also committed in weights/)"
+    },
+    {
+      "filename": "yiyan_genesis_v10_dpo_zimage_r16_fp16.safetensors",
+      "size_mb": 70.09,
+      "sha256": "33cf0ba341ccfb1a2a2c243974ff829f1080f67413016f7d4969efacb1970a43",
+      "release_url": "https://github.com/h1neolzr7f/yiyan-dingzhen/releases/download/v0.5.0/yiyan_genesis_v10_dpo_zimage_r16_fp16.safetensors",
+      "description": "Yiyan-Genesis v1.0-DPO: Real-Manifold Best-of-6 Diffusion-DPO Rank-16 Attention+FFN LoRA for Z-Image-Turbo 6B (pref_acc 91.8%, NonText_Aes_LPIPS 0.0149, trad_hanzi +1.33pp, equations +0.99pp)"
     },
     {
       "filename": "yiyan_genesis_v01_zimage_r16_fp16.safetensors",

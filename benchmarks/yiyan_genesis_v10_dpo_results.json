@@ -1,0 +1,590 @@
+{
+  "elapsed_s": 4772.5,
+  "lora_mb_fp16": 70.09,
+  "mined_pairs": 53,
+  "val_scores": {
+    "0.0": {
+      "val_raw_v5": 0.9309,
+      "val_strict_v5": 0.8769
+    },
+    "0.5": {
+      "val_raw_v5": 0.9094,
+      "val_strict_v5": 0.8731
+    },
+    "0.75": {
+      "val_raw_v5": 0.9208,
+      "val_strict_v5": 0.8794
+    },
+    "1.0": {
+      "val_raw_v5": 0.9175,
+      "val_strict_v5": 0.882
+    }
+  },
+  "selected_lora_scale": 1.0,
+  "mean_lpips_typo": 0.0252,
+  "mean_lpips_nontext_aes": 0.0149,
+  "base_overall": {
+    "raw_v4": 0.8655,
+    "strict_v4": 0.7663,
+    "raw_v5": 0.87,
+    "strict_v5": 0.7592
+  },
+  "dpo_overall": {
+    "raw_v4": 0.8646,
+    "strict_v4": 0.7701,
+    "raw_v5": 0.8724,
+    "strict_v5": 0.7568
+  },
+  "by_category": {
+    "bilingual_ui": {
+      "base_strict_v5": 0.6643,
+      "dpo_strict_v5": 0.6594,
+      "base_raw_v5": 0.9728,
+      "dpo_raw_v5": 0.9728
+    },
+    "digits_hex": {
+      "base_strict_v5": 0.7048,
+      "dpo_strict_v5": 0.6884,
+      "base_raw_v5": 0.9765,
+      "dpo_raw_v5": 0.9765
+    },
+    "equations": {
+      "base_strict_v5": 0.6755,
+      "dpo_strict_v5": 0.6811,
+      "base_raw_v5": 0.7496,
+      "dpo_raw_v5": 0.7595
+    },
+    "manga_bubble": {
+      "base_strict_v5": 0.9034,
+      "dpo_strict_v5": 0.9034,
+      "base_raw_v5": 0.9034,
+      "dpo_raw_v5": 0.9034
+    },
+    "trad_hanzi": {
+      "base_strict_v5": 0.6796,
+      "dpo_strict_v5": 0.6929,
+      "base_raw_v5": 0.684,
+      "dpo_raw_v5": 0.6973
+    },
+    "zh_poster": {
+      "base_strict_v5": 0.9276,
+      "dpo_strict_v5": 0.9153,
+      "base_raw_v5": 0.934,
+      "dpo_raw_v5": 0.9249
+    }
+  },
+  "per_prompt_base": {
+    "ZH01": {
+      "cat": "zh_poster",
+      "raw_v4": 0.7222,
+      "strict_v4": 0.7222,
+      "raw_v5": 0.7778,
+      "strict_v5": 0.7778,
+      "pred_v5": "义眼盯真 | 4K超分引擎 | 零火星文 | 超分引擎"
+    },
+    "ZH02": {
+      "cat": "zh_poster",
+      "raw_v4": 0.9545,
+      "strict_v4": 0.9545,
+      "raw_v5": 0.9545,
+      "strict_v5": 0.9545,
+      "pred_v5": "山野手冲咖啡馆 | 营业时间08：30-21:00"
+    },
+    "ZH03": {
+      "cat": "zh_poster",
+      "raw_v4": 1.0,
+      "strict_v4": 1.0,
+      "raw_v5": 1.0,
+      "strict_v5": 1.0,
+      "pred_v5": "G1024次南站 | 南京南站 | 检票口 | 12A | 发车14:35"
+    },
+    "ZH04": {
+      "cat": "zh_poster",
+      "raw_v4": 0.9375,
+      "strict_v4": 0.9375,
+      "raw_v5": 0.9375,
+      "strict_v5": 0.9375,
+      "pred_v5": "深度学习 | 几何视觉 | 第二版2026"
+    },
+    "ZH05": {
+      "cat": "zh_poster",
+      "raw_v4": 1.0,
+      "strict_v4": 1.0,
+      "raw_v5": 1.0,
+      "strict_v5": 0.9682,
+      "pred_v5": "云南高原蓝莓 | ￥29.80 | /盒"
+    },
+    "TR01": {
+      "cat": "trad_hanzi",
+      "raw_v4": 0.5,
+      "strict_v4": 0.5,
+      "raw_v5": 0.5625,
+      "strict_v5": 0.5406,
+      "pred_v5": "繁荣昌盛 | 麒荣昌盛 | 麒麟魏峻 | 精密儀器测试数据"
+    },
+    "TR02": {
+      "cat": "trad_hanzi",
+      "raw_v4": 0.7333,
+      "strict_v4": 0.7333,
+      "raw_v5": 0.8667,
+      "strict_v5": 0.8667,
+      "pred_v5": "誠品古籍修复室 | 館藏絹目1989"
+    },
+    "TR03": {
+      "cat": "trad_hanzi",
+      "raw_v4": 0.6923,
+      "strict_v4": 0.6923,
+      "raw_v5": 0.6923,
+      "strict_v5": 0.6923,
+      "pred_v5": "青铜餐餐纹鼎 | 公元前1046年"
+    },
+    "TR04": {
+      "cat": "trad_hanzi",
+      "raw_v4": 0.5833,
+      "strict_v4": 0.5833,
+      "raw_v5": 0.6667,
+      "strict_v5": 0.6667,
+      "pred_v5": "台湾高山烏龙茶 | 净重250克"
+    },
+    "TR05": {
+      "cat": "trad_hanzi",
+      "raw_v4": 0.4737,
+      "strict_v4": 0.4737,
+      "raw_v5": 0.6316,
+      "strict_v5": 0.6316,
+      "pred_v5": "神經纲絡與 | 圓像超降剂 | 開源协讓死 部守 | 2026"
+    },
+    "DG01": {
+      "cat": "digits_hex",
+      "raw_v4": 1.0,
+      "strict_v4": 0.79,
+      "raw_v5": 1.0,
+      "strict_v5": 0.8483,
+      "pred_v5": "ORDER:2026-8849-0731 | TOTAL: | $194.50 | CODE:0123456789"
+    },
+    "DG02": {
+      "cat": "digits_hex",
+      "raw_v4": 1.0,
+      "strict_v4": 0.72,
+      "raw_v5": 1.0,
+      "strict_v5": 0.7317,
+      "pred_v5": "STATUS: OK | LATENCY: | 14.2ms | ERROR: 0x0000 | MEM: 8.4GB | PORT:8765 | PORT:"
+    },
+    "DG03": {
+      "cat": "digits_hex",
+      "raw_v4": 1.0,
+      "strict_v4": 0.6912,
+      "raw_v5": 0.8824,
+      "strict_v5": 0.6147,
+      "pred_v5": "LEDIO 0-DI | 27.85 | RED | dB | 99.87 | 00×9080 | 1B"
+    },
+    "DG04": {
+      "cat": "digits_hex",
+      "raw_v4": 1.0,
+      "strict_v4": 0.6,
+      "raw_v5": 1.0,
+      "strict_v5": 0.6,
+      "pred_v5": "TRACKING:9876543210 | WEIGHT: | 3.45 | KG | GATE:B08"
+    },
+    "DG05": {
+      "cat": "digits_hex",
+      "raw_v4": 1.0,
+      "strict_v4": 0.7295,
+      "raw_v5": 1.0,
+      "strict_v5": 0.7295,
+      "pred_v5": "Q4 | REVENUE: | 4,820.50 | GROWTH: | +38.6% | ID: 0049-8090"
+    },
+    "EQ01": {
+      "cat": "equations",
+      "raw_v4": 0.4286,
+      "strict_v4": 0.4286,
+      "raw_v5": 0.381,
+      "strict_v5": 0.381,
+      "pred_v5": "mc | PSNR | R=27.8 | dB"
+    },
+    "EQ02": {
+      "cat": "equations",
+      "raw_v4": 0.7879,
+      "strict_v4": 0.7879,
+      "raw_v5": 0.7576,
+      "strict_v5": 0.7576,
+      "pred_v5": "²+b^{2$ | sin(x)+cos(y)=/ | pt=3.14159"
+    },
+    "EQ03": {
+      "cat": "equations",
+      "raw_v4": 0.9706,
+      "strict_v4": 0.9088,
+      "raw_v5": 0.9706,
+      "strict_v5": 0.775,
+      "pred_v5": "Theorm 5.4: Zero Chroma Lock | max(R,G,B)-min[Γ,B)=0 | hionenoubaiaoo"
+    },
+    "EQ04": {
+      "cat": "equations",
+      "raw_v4": 0.9375,
+      "strict_v4": 0.8938,
+      "raw_v5": 0.75,
+      "strict_v5": 0.75,
+      "pred_v5": "m*a | = I > R | T = 300.15 K"
+    },
+    "EQ05": {
+      "cat": "equations",
+      "raw_v4": 0.8889,
+      "strict_v4": 0.4889,
+      "raw_v5": 0.8889,
+      "strict_v5": 0.7139,
+      "pred_v5": "MSE | 0.0024 | SSIM | 1.9529 | LPIPS | 1.0459"
+    },
+    "MG01": {
+      "cat": "manga_bubble",
+      "raw_v4": 1.0,
+      "strict_v4": 1.0,
+      "raw_v5": 1.0,
+      "strict_v5": 1.0,
+      "pred_v5": "终于完成了！ | 误差0.00%"
+    },
+    "MG02": {
+      "cat": "manga_bubble",
+      "raw_v4": 0.5172,
+      "strict_v4": 0.5172,
+      "raw_v5": 0.5172,
+      "strict_v5": 0.5172,
+      "pred_v5": "NO | CRISP | MORE | 4K | MARTIAN | LINES! | TEXT!"
+    },
+    "MG03": {
+      "cat": "manga_bubble",
+      "raw_v4": 1.0,
+      "strict_v4": 1.0,
+      "raw_v5": 1.0,
+      "strict_v5": 1.0,
+      "pred_v5": "第08话：终极全能引擎启动"
+    },
+    "MG04": {
+      "cat": "manga_bubble",
+      "raw_v4": 1.0,
+      "strict_v4": 1.0,
+      "raw_v5": 1.0,
+      "strict_v5": 1.0,
+      "pred_v5": "目标坐标 | 确认锁定 | 31.23N | 100%"
+    },
+    "MG05": {
+      "cat": "manga_bubble",
+      "raw_v4": 1.0,
+      "strict_v4": 1.0,
+      "raw_v5": 1.0,
+      "strict_v5": 1.0,
+      "pred_v5": "READY | FOR 4K! | EDITION | #042"
+    },
+    "BI01": {
+      "cat": "bilingual_ui",
+      "raw_v4": 0.9737,
+      "strict_v4": 0.8263,
+      "raw_v5": 1.0,
+      "strict_v5": 0.6,
+      "pred_v5": "义眼盯真 | Yiyan-Dingzhen v0.5 | v0.5 | Apache-2.0 Open Source | Source | LPIPS 0.137 | OCR 98"
+    },
+    "BI02": {
+      "cat": "bilingual_ui",
+      "raw_v4": 0.9722,
+      "strict_v4": 0.5722,
+      "raw_v5": 0.9722,
+      "strict_v5": 0.5722,
+      "pred_v5": "pet | deff | fu dare-mod): | fu | def fuse_framelet(x, y): | def | return clamb(x + y, 0.0"
+    },
+    "BI03": {
+      "cat": "bilingual_ui",
+      "raw_v4": 0.8919,
+      "strict_v4": 0.8919,
+      "raw_v5": 0.8919,
+      "strict_v5": 0.8919,
+      "pred_v5": "国际出发 | Interational Departures | 登机口 | 24B | Gate"
+    },
+    "BI04": {
+      "cat": "bilingual_ui",
+      "raw_v4": 1.0,
+      "strict_v4": 0.734,
+      "raw_v5": 1.0,
+      "strict_v5": 0.622,
+      "pred_v5": "MODEL:RTX-4090/24GBVRAM | VRAM | 显存带窜：1008GB/s | GB/s | SN:2026-A90F"
+    },
+    "BI05": {
+      "cat": "bilingual_ui",
+      "raw_v4": 1.0,
+      "strict_v4": 0.8104,
+      "raw_v5": 1.0,
+      "strict_v5": 0.6354,
+      "pred_v5": "开源视觉大会 | 2026 | SPEAKERPASS | PASS | #018 | BEIJING/SHANGHAI | BEIJING/"
+    }
+  },
+  "per_prompt_dpo": {
+    "ZH01": {
+      "cat": "zh_poster",
+      "raw_v4": 0.7222,
+      "strict_v4": 0.7222,
+      "raw_v5": 0.7778,
+      "strict_v5": 0.7778,
+      "lpips": 0.0127,
+      "pred_v5": "义眼盯真 | 4K超分引擎 | 零火星文 | 超分引擎"
+    },
+    "ZH02": {
+      "cat": "zh_poster",
+      "raw_v4": 0.9545,
+      "strict_v4": 0.9545,
+      "raw_v5": 0.9545,
+      "strict_v5": 0.9545,
+      "lpips": 0.0074,
+      "pred_v5": "山野手冲咖啡馆 | 营业时间08：30-21:00"
+    },
+    "ZH03": {
+      "cat": "zh_poster",
+      "raw_v4": 1.0,
+      "strict_v4": 1.0,
+      "raw_v5": 0.9545,
+      "strict_v5": 0.9386,
+      "lpips": 0.0976,
+      "pred_v5": "G1024次南京南站 | 南京南站 | 检票口 | 12A | 发车14：35"
+    },
+    "ZH04": {
+      "cat": "zh_poster",
+      "raw_v4": 0.9375,
+      "strict_v4": 0.9375,
+      "raw_v5": 0.9375,
+      "strict_v5": 0.9375,
+      "lpips": 0.0066,
+      "pred_v5": "深度学习 | 几何视觉 | 第二版2026"
+    },
+    "ZH05": {
+      "cat": "zh_poster",
+      "raw_v4": 1.0,
+      "strict_v4": 1.0,
+      "raw_v5": 1.0,
+      "strict_v5": 0.9682,
+      "lpips": 0.0181,
+      "pred_v5": "云南高原蓝莓 | ￥29.80 | /盒"
+    },
+    "TR01": {
+      "cat": "trad_hanzi",
+      "raw_v4": 0.5,
+      "strict_v4": 0.5,
+      "raw_v5": 0.5625,
+      "strict_v5": 0.5406,
+      "lpips": 0.0085,
+      "pred_v5": "繁荣昌盛 | 麒荣昌盛 | 麒麟魏峻 | 精密儀器测试数据"
+    },
+    "TR02": {
+      "cat": "trad_hanzi",
+      "raw_v4": 0.7333,
+      "strict_v4": 0.7333,
+      "raw_v5": 0.9333,
+      "strict_v5": 0.9333,
+      "lpips": 0.0353,
+      "pred_v5": "誠品古籍修复室 | 館藏編目1989"
+    },
+    "TR03": {
+      "cat": "trad_hanzi",
+      "raw_v4": 0.6923,
+      "strict_v4": 0.6923,
+      "raw_v5": 0.6923,
+      "strict_v5": 0.6923,
+      "lpips": 0.0127,
+      "pred_v5": "青铜餐餐纹鼎 | 公元前1046年"
+    },
+    "TR04": {
+      "cat": "trad_hanzi",
+      "raw_v4": 0.5,
+      "strict_v4": 0.5,
+      "raw_v5": 0.6667,
+      "strict_v5": 0.6667,
+      "lpips": 0.0094,
+      "pred_v5": "台湾高山烏龙茶 | 净重250克"
+    },
+    "TR05": {
+      "cat": "trad_hanzi",
+      "raw_v4": 0.5263,
+      "strict_v4": 0.5263,
+      "raw_v5": 0.6316,
+      "strict_v5": 0.6316,
+      "lpips": 0.1204,
+      "pred_v5": "神經纲絡與 | 圓像超瞬剂 | 開源协讀 | 2026"
+    },
+    "DG01": {
+      "cat": "digits_hex",
+      "raw_v4": 1.0,
+      "strict_v4": 0.79,
+      "raw_v5": 1.0,
+      "strict_v5": 0.8483,
+      "lpips": 0.0349,
+      "pred_v5": "ORDER:2026-8849-0731 | TOTAL: | $194.50 | CODE:0123456789"
+    },
+    "DG02": {
+      "cat": "digits_hex",
+      "raw_v4": 1.0,
+      "strict_v4": 0.72,
+      "raw_v5": 1.0,
+      "strict_v5": 0.7317,
+      "lpips": 0.0389,
+      "pred_v5": "STATUS: OK | LATENCY: | 14.2ms | ERROR: 0x0000 | MEM: 8.4GB | PORT: 8765 | PORT:"
+    },
+    "DG03": {
+      "cat": "digits_hex",
+      "raw_v4": 0.9412,
+      "strict_v4": 0.6324,
+      "raw_v5": 0.8824,
+      "strict_v5": 0.5324,
+      "lpips": 0.0248,
+      "pred_v5": "LEDIO O DIN | DIN | 27.85 | RED | dB | 99.87% | 8×9080 | 400"
+    },
+    "DG04": {
+      "cat": "digits_hex",
+      "raw_v4": 1.0,
+      "strict_v4": 0.6,
+      "raw_v5": 1.0,
+      "strict_v5": 0.6,
+      "lpips": 0.0149,
+      "pred_v5": "TRACKING:9876543210 | WEIGHT: 3.45 | KG | GATE:B08"
+    },
+    "DG05": {
+      "cat": "digits_hex",
+      "raw_v4": 1.0,
+      "strict_v4": 0.7295,
+      "raw_v5": 1.0,
+      "strict_v5": 0.7295,
+      "lpips": 0.0035,
+      "pred_v5": "Q4 | REVENUE: | 4,820.50 | GROWTH: | +38.6% | ID: 0049-8090"
+    },
+    "EQ01": {
+      "cat": "equations",
+      "raw_v4": 0.5238,
+      "strict_v4": 0.5238,
+      "raw_v5": 0.4286,
+      "strict_v5": 0.2952,
+      "lpips": 0.0293,
+      "pred_v5": "$x^{2}+y}$ | mc | PSNR = 27.8 | PSNR | 27.8dB | dB"
+    },
+    "EQ02": {
+      "cat": "equations",
+      "raw_v4": 0.8182,
+      "strict_v4": 0.8182,
+      "raw_v5": 0.697,
+      "strict_v5": 0.697,
+      "lpips": 0.0431,
+      "pred_v5": "sin(x)+cos(y)=/ | pT=3.14159"
+    },
+    "EQ03": {
+      "cat": "equations",
+      "raw_v4": 0.9706,
+      "strict_v4": 0.9088,
+      "raw_v5": 0.9706,
+      "strict_v5": 0.9088,
+      "lpips": 0.0052,
+      "pred_v5": "Theorm 5.4: Zero Chroma Lock | max(R,G,B)−min[,Γ,B)= 0"
+    },
+    "EQ04": {
+      "cat": "equations",
+      "raw_v4": 0.875,
+      "strict_v4": 0.875,
+      "raw_v5": 0.8125,
+      "strict_v5": 0.7906,
+      "lpips": 0.004,
+      "pred_v5": "F=m*a | m*a | I>R | T = 300.15 K"
+    },
+    "EQ05": {
+      "cat": "equations",
+      "raw_v4": 0.8889,
+      "strict_v4": 0.4889,
+      "raw_v5": 0.8889,
+      "strict_v5": 0.7139,
+      "lpips": 0.0017,
+      "pred_v5": "MSE | 0.0024 | SSIM | 1.9529 | LPIPS | 1.0459"
+    },
+    "MG01": {
+      "cat": "manga_bubble",
+      "raw_v4": 1.0,
+      "strict_v4": 1.0,
+      "raw_v5": 1.0,
+      "strict_v5": 1.0,
+      "lpips": 0.0078,
+      "pred_v5": "终于完成了！ | 误差0.00%"
+    },
+    "MG02": {
+      "cat": "manga_bubble",
+      "raw_v4": 0.5172,
+      "strict_v4": 0.5172,
+      "raw_v5": 0.5172,
+      "strict_v5": 0.5172,
+      "lpips": 0.0222,
+      "pred_v5": "NO | CRISP | MORE | 4K | MARTIAN | LINES! | TEXT!"
+    },
+    "MG03": {
+      "cat": "manga_bubble",
+      "raw_v4": 1.0,
+      "strict_v4": 1.0,
+      "raw_v5": 1.0,
+      "strict_v5": 1.0,
+      "lpips": 0.0497,
+      "pred_v5": "第08话：终极全能引擎启动"
+    },
+    "MG04": {
+      "cat": "manga_bubble",
+      "raw_v4": 1.0,
+      "strict_v4": 1.0,
+      "raw_v5": 1.0,
+      "strict_v5": 1.0,
+      "lpips": 0.044,
+      "pred_v5": "目标坐标 | 确认锁定 | 31.23N | 100%"
+    },
+    "MG05": {
+      "cat": "manga_bubble",
+      "raw_v4": 1.0,
+      "strict_v4": 1.0,
+      "raw_v5": 1.0,
+      "strict_v5": 1.0,
+      "lpips": 0.0112,
+      "pred_v5": "READY | FOR 4K! | EDITION | #042"
+    },
+    "BI01": {
+      "cat": "bilingual_ui",
+      "raw_v4": 0.9737,
+      "strict_v4": 0.8171,
+      "raw_v5": 1.0,
+      "strict_v5": 0.6,
+      "lpips": 0.0015,
+      "pred_v5": "义眼盯真 | Yiyan-Dingzhen v0.5 | v0.5 | Apache-2.0 Open Source | Source | LPIPS 0.137 | OCR 98"
+    },
+    "BI02": {
+      "cat": "bilingual_ui",
+      "raw_v4": 0.9722,
+      "strict_v4": 0.6806,
+      "raw_v5": 0.9722,
+      "strict_v5": 0.4528,
+      "lpips": 0.0453,
+      "pred_v5": "pet | def | fs | fs dark | mods | def | fuse_framelet(x, y): | return clamb(x + y, 0.0, 1."
+    },
+    "BI03": {
+      "cat": "bilingual_ui",
+      "raw_v4": 0.8919,
+      "strict_v4": 0.8919,
+      "raw_v5": 0.8919,
+      "strict_v5": 0.8919,
+      "lpips": 0.0211,
+      "pred_v5": "国际出发 | Interational Departures | 登机口 | 24B | Gate"
+    },
+    "BI04": {
+      "cat": "bilingual_ui",
+      "raw_v4": 1.0,
+      "strict_v4": 0.734,
+      "raw_v5": 1.0,
+      "strict_v5": 0.6,
+      "lpips": 0.0046,
+      "pred_v5": "MODEL:RTX-4090/24GBVRAM | VRAM | 显存带：1008GB/s | GB/s | SN:2026-A90F | SN:2"
+    },
+    "BI05": {
+      "cat": "bilingual_ui",
+      "raw_v4": 1.0,
+      "strict_v4": 0.8104,
+      "raw_v5": 1.0,
+      "strict_v5": 0.7521,
+      "lpips": 0.0197,
+      "pred_v5": "开源视觉大会 | 2026 | SPEAKER PASS | PASS | #018 | /SHANGHAI | BEIJING"
+    }
+  }
+}
