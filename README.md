@@ -16,7 +16,10 @@
 ### 1. 生成底盘实测：`Z-Image-Turbo (6B)` 零样本碾压 `FLUX.2-klein-4B`（+27.1pp）+ 两阶段原生 4K 串联
 
 - **30-Prompt 高难度排版盲测 (`benchmarks/genesis_zeroshot_results.json`)**：`Tongyi-MAI/Z-Image-Turbo` (**`85.9%`** 总分 / 简体 `92.5%` / 繁体 `68.4%` / 数字十六进制 `96.5%` / 双语代码 `96.2%`) 全面碾压 `FLUX.2-klein-4B` (**`58.8%`** / 简体 `35.1%` / 繁体 `22.2%`)。
-- **两阶段原生 4K 串联 (`Yiyan-Genesis 1024px -> 40ms RGB -> Yiyan-OmniV4 4×`, `1.41s/2048px`)**：彻底绕开异构 VAE 潜空间不匹配，4× 显微放大下将模糊汉字、二次元发丝线稿与英文字母重构至印刷级矢量锐度。
+- **两阶段原生 4K 串联（均已在 Blackwell 96GB 真机实测）**：
+  - `512px` 局部特写放大展示 (`assets/yiyan_2stage_genesis_to_omniv4_4k_showcase.png`)：`1.41s / 2048×2048`；
+  - **整图 `1024×1024 → 4096×4096`（1,677 万像素）全尺寸端到端实测 (`assets/arena3_true4k_1to1_crop.png`)**：Stage 1 生图 `2.831s` (`23.28 GB`) + Stage 2 全图 4K 超分 `7.624s` (`40.87 GB`) = **总计 `10.455s` 真 4K 出图**，1:1 像素零振铃伪影！
+- **与 PR #1 (`412K` 潜变量局部分支头) 实机 3 擂台对决 (`benchmarks/showdown_codex_vs_yiyan_results.json`)**：我们在本地选择性吸收了 PR #1 优秀的工程底座（`vosr_omnilora.py` `torch.hub.set_dir` 时序修复、`[dev]` PyYAML 依赖、[`src/yiyan_dingzhen/roi.py`](src/yiyan_dingzhen/roi.py) 的局部瓦片解码 `decode_vae_roi` / 框外零漂移护盾 / 像素哈希防泄漏校验），同时实测淘汰了模糊/零识别率的 `412K` 潜变量残差头（中英文招牌改字 `PP-OCRv5`：**`Yiyan-Genesis v1.0-DPO Inpaint 48.1%` vs `412K DetailHead 0.0%`**）。
 - **诚实实验记录**：`Yiyan-Genesis v0.1` (`DRaFT-2`) 擦除了 `TR05` 底部 `死部守` 火星文，但 `v0.1`/`v0.2` (`DRaFT-5`) 实证纯稀疏 CTC 梯度不足以重写繁体偏旁；按独立红队二审要求，已放弃平涂 PIL 流匹配，正在 Blackwell 96GB 上训练 **100% 真流形 Best-of-6 `Diffusion-DPO` (`Yiyan-Genesis v1.0-DPO`, `LEAKS=0`, 53 对 `25.3pp` 平均落差真流形胜负对 + `VAL_12` 独立选参)**，训练完毕立即追加至本仓库与 Release `v0.5.0`。
 
 ![Z-Image-Turbo vs FLUX.2-klein Zero-Shot Typography](assets/genesis_zeroshot_zimage_vs_flux2klein_10row.png)

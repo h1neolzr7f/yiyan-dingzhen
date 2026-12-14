@@ -370,3 +370,62 @@ def test_cli_inspect_shield_and_bench(tmp_path: Path, capsys):
     assert bench_json["T2_Manga_Bubble_BW"]["bicubic_plus_geoshield"]["bw_chroma_err"] == 0.0
     assert levenshtein_distance("VOSR", "VOSR") == 0
     assert levenshtein_distance("4B", "48") == 1
+
+
+def test_roi_partial_decode_zero_drift_and_pixel_hygiene():
+    from yiyan_dingzhen.roi import (
+        crop_inpaint_context,
+        decode_vae_roi,
+        measure_outside_drift,
+        protect_outside_box,
+        verify_split_pixel_hygiene,
+    )
+
+    # 1. Exact outside-box zero-drift compositing + context crop
+    base = Image.new("RGB", (512, 512), (40, 80, 120))
+    edited = Image.new("RGB", (512, 512), (200, 30, 30))
+    box = (128, 160, 320, 288)
+    comp = protect_outside_box(base, edited, box)
+    drift = measure_outside_drift(base, comp, box)
+    assert drift["outside_max_u8"] == 0
+    assert drift["outside_mae_u8"] == 0.0
+    ctx = crop_inpaint_context((4096, 4096), (1200, 1400, 1648, 1592), max_side=1024)
+    assert ctx[2] - ctx[0] == 1024 and ctx[3] - ctx[1] == 1024
+
+    # 2. Partial-tile ROI VAE decoding produces identical result inside `box` while skipping untouched tiles!
+    lat = torch.randn((1, 4, 8, 8))  # 64x64 pixels with stride=8
+    w_tile = torch.ones((1, 1, 32, 32))
+    called_tiles = []
+
+    def _dec(tile_lat: torch.Tensor) -> torch.Tensor:
+        called_tiles.append(tuple(tile_lat.shape))
+        return torch.nn.functional.interpolate(tile_lat[:, :3], scale_factor=8, mode="nearest")
+
+    roi_out = decode_vae_roi(
+        lat,
+        (4, 4, 24, 24),
+        tile_px=32,
+        overlap_px=8,
+        tile_stride=8,
+        decode_tile_fn=_dec,
+        gaussian_weights=w_tile,
+        starts_y=(0, 3, 4),
+        starts_x=(0, 3, 4),
+    )
+    assert roi_out.shape == (1, 3, 20, 20)
+    # Only the top-left 32x32 tile covers [4:24, 4:24] -> skipped 8 of 9 tiles!
+    assert len(called_tiles) == 1
+
+    # 3. Pixel-SHA256 cross-split leak guard
+    im1 = Image.new("RGB", (32, 32), (10, 20, 30))
+    im2 = Image.new("RGB", (32, 32), (11, 20, 30))
+    digest = verify_split_pixel_hygiene([
+        {"split": "train", "group": "g1", "images": [im1]},
+        {"split": "test", "group": "g2", "images": [im2]},
+    ])
+    assert len(digest) == 64
+    with pytest.raises(ValueError, match="Cross-split leakage"):
+        verify_split_pixel_hygiene([
+            {"split": "train", "group": "g1", "images": [im1]},
+            {"split": "test", "group": "g2", "images": [im1]},
+        ])

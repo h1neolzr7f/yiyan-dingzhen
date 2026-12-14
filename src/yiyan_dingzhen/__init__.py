@@ -19,6 +19,15 @@ from .omni_refiner import (
     load_yiyan_omni_refiner,
     recursive_frb_shock_step,
 )
+from .roi import (
+    check_roi_box,
+    crop_inpaint_context,
+    decode_vae_roi,
+    image_pixel_sha256,
+    measure_outside_drift,
+    protect_outside_box,
+    verify_split_pixel_hygiene,
+)
 from .shield import (
     ImagePhysicsReport,
     analyze_image_physics,
@@ -69,8 +78,15 @@ __all__ = [
     "analyze_image_physics",
     "apply_geoshield_pro",
     "apply_ifcsr_slider",
+    "check_roi_box",
     "compute_psnr_halo_chroma",
+    "crop_inpaint_context",
+    "decode_vae_roi",
     "default_omni_checkpoint_path",
+    "image_pixel_sha256",
+    "measure_outside_drift",
+    "protect_outside_box",
+    "verify_split_pixel_hygiene",
     "detect_text_multiscale_rapidocr",
     "detect_text_ppocrv5",
     "detect_text_rapidocr",

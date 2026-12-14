@@ -1,0 +1,215 @@
+{
+  "elapsed_s": 417.8,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "arenas": {
+    "arena1_color_material": {
+      "codex_train_s": 28.1,
+      "codex_latency": {
+        "prepare_1pass_ms": 403.4,
+        "single_roi_edit_ms": 180.3,
+        "first_plus_5_edits_ms": 1304.7
+      },
+      "our_inpaint_single_edit_ms": 2967.7,
+      "our_inpaint_first_plus_5_edits_ms": 15242.0,
+      "codex_official_eval_summary": {
+        "pairs": 8,
+        "groups": 8,
+        "methods": {
+          "base": {
+            "both": 0.0,
+            "hits": 0.0,
+            "roi_mae": 86.24373626708984
+          },
+          "detail": {
+            "both": 0.0,
+            "hits": 0.5,
+            "roi_mae": 52.83045983314514
+          },
+          "muted": {
+            "both": 0.0,
+            "hits": 0.25,
+            "roi_mae": 79.5869369506836
+          },
+          "swapped": {
+            "both": 0.0,
+            "hits": 0.0,
+            "roi_mae": 101.09462833404541
+          },
+          "inpaint": {
+            "both": 0.0,
+            "hits": 0.0,
+            "roi_mae": 87.2220983505249
+          }
+        },
+        "vs": {
+          "base": {
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "muted": {
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "swapped": {
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "inpaint": {
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "raw_outside_mae": 0.17404238382975262,
+        "final_outside_max": 0,
+        "gate": "hold",
+        "reasons": [
+          "requires V4 on real held-out test data",
+          "fewer than 100 independent groups",
+          "not all images reach 2K on the short edge",
+          "missing external PiD or inpainting control",
+          "missing separately trained raw VOSR2 ablation",
+          "pair gain below 20 pp or interval includes zero against a control"
+        ],
+        "timing_ms": {
+          "prepare_ms": [
+            403.5836240000208,
+            404.26737334855716
+          ],
+          "base_decode_ms": [
+            176.14191800385015,
+            176.17091599895502
+          ],
+          "two_edits_ms": [
+            360.43838949262863,
+            363.4106455014262
+          ]
+        }
+      },
+      "ppocrv5_typography_acc": null
+    },
+    "arena2_typography_signs": {
+      "codex_train_s": 20.3,
+      "codex_latency": {
+        "prepare_1pass_ms": 403.6,
+        "single_roi_edit_ms": 181.0,
+        "first_plus_5_edits_ms": 1307.9
+      },
+      "our_inpaint_single_edit_ms": 2968.2,
+      "our_inpaint_first_plus_5_edits_ms": 15244.8,
+      "codex_official_eval_summary": {
+        "pairs": 8,
+        "groups": 8,
+        "methods": {
+          "base": {
+            "both": 0.0,
+            "hits": 0.0625,
+            "roi_mae": 88.47100377082825
+          },
+          "detail": {
+            "both": 0.25,
+            "hits": 0.4375,
+            "roi_mae": 52.47413909435272
+          },
+          "muted": {
+            "both": 0.0,
+            "hits": 0.25,
+            "roi_mae": 74.7284984588623
+          },
+          "swapped": {
+            "both": 0.0,
+            "hits": 0.0625,
+            "roi_mae": 95.31347703933716
+          },
+          "inpaint": {
+            "both": 0.0,
+            "hits": 0.1875,
+            "roi_mae": 80.87816548347473
+          }
+        },
+        "vs": {
+          "base": {
+            "gain_pp": 25.0,
+            "ci95_pp": [
+              0.0,
+              62.5
+            ]
+          },
+          "muted": {
+            "gain_pp": 25.0,
+            "ci95_pp": [
+              0.0,
+              62.5
+            ]
+          },
+          "swapped": {
+            "gain_pp": 25.0,
+            "ci95_pp": [
+              0.0,
+              62.5
+            ]
+          },
+          "inpaint": {
+            "gain_pp": 25.0,
+            "ci95_pp": [
+              0.0,
+              62.5
+            ]
+          }
+        },
+        "raw_outside_mae": 0.10769257241107047,
+        "final_outside_max": 0,
+        "gate": "hold",
+        "reasons": [
+          "requires V4 on real held-out test data",
+          "fewer than 100 independent groups",
+          "not all images reach 2K on the short edge",
+          "missing external PiD or inpainting control",
+          "missing separately trained raw VOSR2 ablation",
+          "pair gain below 20 pp or interval includes zero against a control"
+        ],
+        "timing_ms": {
+          "prepare_ms": [
+            403.66788350365823,
+            404.208528498566
+          ],
+          "base_decode_ms": [
+            176.13442700530868,
+            176.20088165058405
+          ],
+          "two_edits_ms": [
+            359.8400699920603,
+            363.7921225068567
+          ]
+        }
+      },
+      "ppocrv5_typography_acc": {
+        "codex_detail": 0.0,
+        "our_zimage_dpo_inpaint": 0.4807,
+        "gt_upper_bound": 1.0
+      }
+    }
+  },
+  "arena3_true_fullframe_4k": {
+    "stage1_1024_gen_s": 2.831,
+    "stage1_peak_vram_gb": 23.28,
+    "stage2_fullframe_4096x4096_sr_s": 7.624,
+    "stage2_peak_vram_gb": 40.87,
+    "total_true_4k_s": 10.455,
+    "output_size": [
+      4096,
+      4096
+    ]
+  }
+}

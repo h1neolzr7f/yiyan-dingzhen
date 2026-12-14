@@ -39,7 +39,7 @@
 
 ---
 
-## 3. Track 2 — Typography-Aligned Image Generation (`Yiyan-Genesis`) & 2-Stage Native 4K
+## 3. Track 2 — Typography-Aligned Image Generation (`Yiyan-Genesis`) & 2-Stage 4K Pipeline
 
 ### 3.1 Empirical Zero-Shot Base Showdown (`benchmarks/genesis_zeroshot_results.json`)
 30 hard typography prompts (`GENESIS_30_PROMPTS`: Simplified posters, Traditional high-stroke Hanzi, Digits/Hex, Equations, Manga bubbles, Bilingual UI/Code) at native `1024×1024`:
@@ -58,7 +58,8 @@
 2. **`Yiyan-Genesis v0.2` (`Timestep-Gated DRaFT-5`, `sigma <= 0.85`, 100% train/eval parity — `benchmarks/yiyan_genesis_v02_results.json`)**:
    - Result: `v4: 86.18% -> 86.51% (+0.33pp)`, `v5: 86.42% -> 85.87% (-0.55pp)`, `LPIPS_drift = 0.0007`.
    - **Key Empirical Falsification**: Pure on-policy `PP-OCRv5` CTC gradients through a 6B DiT + 16-ch VAE are too weak/sparse (~`1e-4` norm) to teach unseen Traditional Hanzi stroke geometry from scratch.
-   - **2-Stage Native 4K Breakthrough Verified (`assets/yiyan_2stage_genesis_to_omniv4_4k_showcase.png`)**: Chaining `Yiyan-Genesis (1024px) -> 40ms RGB -> Yiyan-OmniV4 (4×)` runs in **`1.41s / 2048px`** on Blackwell and reconstructs vector-sharp Hanzi, 1px anime cel lines, and laser-crisp Latin text with zero latent-space mismatch.
+   - **2-Stage 512px Crop Demo (`assets/yiyan_2stage_genesis_to_omniv4_4k_showcase.png`)**: Crops `512×512` from a `1024×1024` generation, runs 4× `OmniV4` SR (`1.41s` to `2048×2048` on Blackwell), and zooms a crisp `512×512` macro region cleanly with zero latent mismatch.
+   - **TRUE Full-Frame `1024×1024 → 4096×4096` (16.7 MP) Measured End-to-End (`benchmarks/showdown_codex_vs_yiyan_results.json`, `assets/arena3_true4k_1to1_crop.png`)**: Stage 1 `Z-Image-Turbo + Genesis v1.0-DPO` (`2.831s`, `23.28 GB` peak) → 40ms RGB → Stage 2 full-frame 4K `Yiyan-OmniV4` (`7.624s`, `40.87 GB` peak) = **`10.455s` total native 4K** with razor-sharp 1:1 edges and zero artifacts.
 3. **`Yiyan-Genesis v1.0-DPO` (`scripts/train_eval_yiyan_genesis_v10_dpo_g4.py` — COMPLETED on Blackwell 96GB! `benchmarks/yiyan_genesis_v10_dpo_results.json`)**:
    - **Why we rejected flat-PIL Conditional FM (per Red-Team Audit v2 P0-4)**: Regressing an 8-step distilled Turbo model against `eps - z_0` on synthetic 2D PIL cards causes Turbo un-distillation blur + flat-PIL style collapse.
    - **Purified Solution (`Real-Manifold Best-of-6 Diffusion-DPO`, `LEAKS=0`)**:
