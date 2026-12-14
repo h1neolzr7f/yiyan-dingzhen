@@ -39,7 +39,7 @@
 
 ---
 
-## 3. Track 2 — Typography-Aligned Image Generation (`Yiyan-Genesis`) & 2-Stage Native 4K
+## 3. Track 2 — Typography-Aligned Image Generation (`Yiyan-Genesis`) & 2-Stage Crop Study
 
 ### 3.1 Empirical Zero-Shot Base Showdown (`benchmarks/genesis_zeroshot_results.json`)
 30 hard typography prompts (`GENESIS_30_PROMPTS`: Simplified posters, Traditional high-stroke Hanzi, Digits/Hex, Equations, Manga bubbles, Bilingual UI/Code) at native `1024×1024`:
@@ -51,14 +51,14 @@
 
 **Conclusion**: `Z-Image-Turbo` crushed `FLUX.2-klein-4B` by **+27.1pp** overall (and **+46.2pp** on Traditional Chinese, **+57.4pp** on Simplified Chinese), exposing its exact surgical weak spots: high-stroke Traditional Hanzi (`68.4%`), equations (`72.8%`), occasional duplicate lines (`ZH01`), and code typos (`BI02`: `clamp -> clamb`).
 
-### 3.2 Honest Ablation History (`v0.1` -> `v0.2` -> `v1.0-DPO` In Progress)
+### 3.2 Honest Ablation History (`v0.1` -> `v0.2` -> `v1.0-DPO` Completed)
 1. **`Yiyan-Genesis v0.1` (`DRaFT-2`, last 2 steps differentiable, `29.5 MB` LoRA — `benchmarks/yiyan_genesis_v01_results.json`)**:
    - Result: `v4: 86.18% -> 86.31% (+0.13pp)`, `v5: 86.42% -> 86.26% (-0.16pp)`, `LPIPS_drift = 0.0217`.
    - Visually erased the garbled `死部守` hallucination on `TR05` (`開源協議死部守 2026 -> 開源協議 2026`, see `assets/yiyan_genesis_v01_8row_before_after.png`), but **failed to rewrite macro Traditional Hanzi radicals** because Steps 0..5 were outside the differentiable graph (and suffered train/eval step mismatch).
 2. **`Yiyan-Genesis v0.2` (`Timestep-Gated DRaFT-5`, `sigma <= 0.85`, 100% train/eval parity — `benchmarks/yiyan_genesis_v02_results.json`)**:
    - Result: `v4: 86.18% -> 86.51% (+0.33pp)`, `v5: 86.42% -> 85.87% (-0.55pp)`, `LPIPS_drift = 0.0007`.
    - **Key Empirical Falsification**: Pure on-policy `PP-OCRv5` CTC gradients through a 6B DiT + 16-ch VAE are too weak/sparse (~`1e-4` norm) to teach unseen Traditional Hanzi stroke geometry from scratch.
-   - **2-Stage Native 4K Breakthrough Verified (`assets/yiyan_2stage_genesis_to_omniv4_4k_showcase.png`)**: Chaining `Yiyan-Genesis (1024px) -> 40ms RGB -> Yiyan-OmniV4 (4×)` runs in **`1.41s / 2048px`** on Blackwell and reconstructs vector-sharp Hanzi, 1px anime cel lines, and laser-crisp Latin text with zero latent-space mismatch.
+   - **Scope of the 2-stage demonstration**  The [v0.2 example](scripts/train_eval_yiyan_genesis_v02_zimage_g4.py) crops 512×512 pixels from a 1024×1024 image, runs 4× SR on the crop and displays a 512×512 detail. The reported 1.41 s covers the crop-to-2048 SR call only. Full-frame 4K timing remains unverified.
 3. **`Yiyan-Genesis v1.0-DPO` (`scripts/train_eval_yiyan_genesis_v10_dpo_g4.py` — COMPLETED on Blackwell 96GB! `benchmarks/yiyan_genesis_v10_dpo_results.json`)**:
    - **Why we rejected flat-PIL Conditional FM (per Red-Team Audit v2 P0-4)**: Regressing an 8-step distilled Turbo model against `eps - z_0` on synthetic 2D PIL cards causes Turbo un-distillation blur + flat-PIL style collapse.
    - **Purified Solution (`Real-Manifold Best-of-6 Diffusion-DPO`, `LEAKS=0`)**:
@@ -68,9 +68,13 @@
      - **Verified Zero-Leak Results (`lora_scale=1.0` locked strictly on `VAL_12`: `87.69% -> 88.20%`)**:
        - **Unseen Non-Text Aesthetics (`AES_8_HOLDOUT`, `assets/yiyan_genesis_v10_dpo_4row_aesthetics.png`)**: **`NonText_Aes_LPIPS = 0.0149`** — 100% sharp 8-step distillation & photorealism/anime preserved!
        - **Targeted Weak Spots Improved on Untouched `GENESIS_30`**: **`trad_hanzi`** `+1.33pp` (`67.96% -> 69.29%` strict / `68.40% -> 69.73%` raw; `TR02 86.7% -> 93.3%`, `TR05` erased `死部守`), **`equations`** `+0.99pp` raw / `+0.56pp` strict (`EQ03 77.5% -> 90.9%`, `EQ04 75.0% -> 79.1%`), **`BI05`** `63.5% -> 75.2% (+11.7pp)`.
-       - **Overall `GENESIS_30`**: `raw_v5: 87.00% -> 87.24% (+0.24pp)`, `strict_v4: 76.63% -> 77.01% (+0.38pp)`, `strict_v5: 75.92% -> 75.68% (-0.24pp)` (small extra-char regression on `ZH03`/`DG03`/`BI02`). Proves `Diffusion-DPO` preserves Turbo distillation and moves target categories cleanly, and identifies scaling preference pairs (`53 -> 500–2000+`) as the clear path to a +10pp leap.
+       - **Overall `GENESIS_30`**: `raw_v5: 87.00% -> 87.24% (+0.24pp)`, `strict_v4: 76.63% -> 77.01% (+0.38pp)`, `strict_v5: 75.92% -> 75.68% (-0.24pp)` (small extra-char regression on `ZH03`/`DG03`/`BI02`). Larger preference sets remain an untested hypothesis.
 
 ---
+
+### 3.3 Experimental regional detail generation
+
+See [training, evaluation and stop criteria](docs/detail-generation.md) and [CPU probes](benchmarks/detail_cpu_minilm.json). The experiment uses an explicit V4 release hash, a separate language-conditioned head and a shared draft. The released Genesis and OmniV4 weights remain unchanged. The CPU probes use synthetic discs and a toy visual backend. No full-scale adapter or GPU comparison is claimed.
 
 ## 4. Independent Red-Team Audits Completed
 - **Audit v1 (`1a932094`)**: Caught `rapidocr-onnxruntime` silent fallback to 6,625-vocab v3 (`P0.1`, fixed via direct det/rec swap + BGR ndarray), VAE-Dec LoRA `conv_out` instability (`P0.2`, dropped), and mixed benchmark table framing (`P0.3`, separated).

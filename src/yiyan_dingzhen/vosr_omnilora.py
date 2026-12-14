@@ -191,11 +191,13 @@ class VOSR2OmniEngine:
             return
         if str(self.vosr_repo) not in sys.path:
             sys.path.insert(0, str(self.vosr_repo))
-        torch.hub.set_dir(str(self.vosr_repo / "preset" / "ckpts" / "torch_cache"))
 
         from models.lightningdit import LightningDiT
         from models.qwenimage_vae2d import AutoencoderKLQwenImage2D
         from inference_vosr_onestep import load_dinov2
+
+        # Upstream sets a CWD-relative hub cache at import time. Restore this checkout.
+        torch.hub.set_dir(str(self.vosr_repo / "preset" / "ckpts" / "torch_cache"))
 
         ckpt_dir = self.vosr_repo / "preset" / "ckpts" / "VOSR2"
         cfg = json.loads((ckpt_dir / "args.json").read_text(encoding="utf-8"))

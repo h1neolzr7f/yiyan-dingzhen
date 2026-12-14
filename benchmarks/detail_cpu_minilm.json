@@ -1,0 +1,72 @@
+{
+  "scope": "CPU synthetic 96px two-color discs only. No VOSR, Z-Image or GPU claims.",
+  "torch": "2.8.0+cpu",
+  "data_sha256": "281229f1de7147f8a9781f70ece2fa082405f32c44a1d25dfdda2f913b3b4355",
+  "text": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "parameters": 41924,
+  "best_step": 100,
+  "history": [
+    {
+      "step": 0,
+      "validation_loss": 0.48837658762931824,
+      "train_loss": null
+    },
+    {
+      "step": 20,
+      "validation_loss": 0.254254013299942,
+      "train_loss": 0.29445531964302063
+    },
+    {
+      "step": 40,
+      "validation_loss": 0.18811263144016266,
+      "train_loss": 0.2048034369945526
+    },
+    {
+      "step": 60,
+      "validation_loss": 0.11807569116353989,
+      "train_loss": 0.14153775572776794
+    },
+    {
+      "step": 80,
+      "validation_loss": 0.09248145669698715,
+      "train_loss": 0.07772281765937805
+    },
+    {
+      "step": 100,
+      "validation_loss": 0.07360916584730148,
+      "train_loss": 0.09562171250581741
+    }
+  ],
+  "test_pairs": 6,
+  "methods": {
+    "base": {
+      "both": 0.0,
+      "hits": 0.0,
+      "roi_mae": 38.090911547342934
+    },
+    "detail": {
+      "both": 1.0,
+      "hits": 1.0,
+      "roi_mae": 7.90493381023407
+    },
+    "muted": {
+      "both": 0.0,
+      "hits": 0.0,
+      "roi_mae": 36.96676699320475
+    },
+    "swapped": {
+      "both": 0.0,
+      "hits": 0.0,
+      "roi_mae": 58.99966526031494
+    }
+  },
+  "gate": "hold",
+  "raw_outside_mae": 0.0033231498871951763,
+  "final_outside_max": 0,
+  "wording_probes": {
+    "a red circle / a blue circle": 6,
+    "红色圆盘 / 蓝色圆盘": 6,
+    "蓝色以外的红色圆形 / 红色以外的蓝色圆形": 0
+  }
+}
