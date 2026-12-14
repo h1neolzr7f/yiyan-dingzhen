@@ -394,8 +394,8 @@ class YiyanOmniDualSkip(nn.Module):
         cr_final = cr_dit + ot_gain * smooth_ch_shift[:, 1:2] + dcr
         rgb_out = _ycbcr_to_rgb(y_final, cb_final, cr_final).clamp(0.0, 1.0)
 
-        lr_sat = (lr_f.max(dim=1, keepdim=True).values - lr_f.min(dim=1, keepdim=True).values).mean(dim=(2, 3), keepdim=True)
-        is_bw = (lr_sat < 0.02).float()
+        lr_sat = (lr_f.max(dim=1, keepdim=True).values - lr_f.min(dim=1, keepdim=True).values).amax(dim=(2, 3), keepdim=True)
+        is_bw = (lr_sat < 0.025).float()
         y_gray = (0.299 * rgb_out[:, 0:1] + 0.587 * rgb_out[:, 1:2] + 0.114 * rgb_out[:, 2:3]).repeat(1, 3, 1, 1)
         rgb_out = (rgb_out * (1.0 - is_bw) + y_gray * is_bw).clamp(0.0, 1.0)
 

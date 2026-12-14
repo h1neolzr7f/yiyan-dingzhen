@@ -338,13 +338,20 @@ class YiyanEngine:
                         lora_scale=self.lora_scale,
                         device=self.device,
                     )
-                out_pil = self._vosr_omni.upscale(lr_img, scale=scale, lock_bw_chroma=True)
+                out_pil = self._vosr_omni.upscale(lr_img, scale=scale, lock_bw_chroma=True, lock_neutral_bg=False)
+                ocr_boxes_used = 0
+                if enable_soft_ref:
+                    out_t = pil_to_tensor(out_pil, self.device)
+                    out_t, ocr_boxes_used = soft_reference_ocr_sharpen(out_t, lr_t)
+                    out_pil = tensor_to_pil(out_t)
                 if fidelity_alpha < 0.9999:
                     bic_t = torch.nn.functional.interpolate(lr_t, size=(out_pil.height, out_pil.width), mode="bicubic", align_corners=False).clamp(0.0, 1.0)
                     out_pil = tensor_to_pil(apply_ifcsr_slider(bic_t, pil_to_tensor(out_pil, self.device), alpha=fidelity_alpha, lr_rgb=lr_t))
+                ckpt_tag = self.omnilora_path.stem if self.omnilora_path.is_file() else "vosr2_1.4b_native"
                 return out_pil, {
-                    "backend_used": "vosr2_1.4b_yiyan_omnilora_v2" if self.omnilora_path.is_file() else "vosr2_1.4b_native",
+                    "backend_used": f"vosr2_1.4b_{ckpt_tag}" if self.omnilora_path.is_file() else "vosr2_1.4b_native",
                     "lora_scale": self.lora_scale,
+                    "ocr_boxes_used": ocr_boxes_used,
                     "mode": mode,
                     "physics": phys.to_dict(),
                 }

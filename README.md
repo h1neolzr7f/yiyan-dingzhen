@@ -1,13 +1,38 @@
-# 义眼盯真 · Yiyan-Dingzhen 👁️⚡
+# 义眼盯真 · Yiyan-Dingzhen & Yiyan-Genesis 👁️⚡
 
-> **单模型 1.4B 全能 4K 超分引擎（一份权重通杀实拍摄影 · 二次元插画/线稿 · 黑白漫画 1px 网点 · 极端动糊高噪 · 重度 JPEG · 中英文/暗黑/3.5px 极限小字零“火星文”）**
+> **v0.5.0 双擎纯 Apache-2.0 视觉开源项目：全能 4K 超分引擎 (`Yiyan-OmniV4`, 1.4B) + 排版对齐图像生成引擎 (`Yiyan-Genesis`, 6B `Z-Image-Turbo`) + 原生 4K 两阶段 RGB 串联管线 (`1.41s/2048px`) + 73+ 条零 `sorry` Lean 4.36 定理**
 >
-> **Single-Model 1.4B Apache-2.0 Unified All-Domain 4K Super-Resolution Engine** — *Baidu `PP-OCRv5`-Supervised `Yiyan-OmniLoRA v3` (56 MB) + Bundled `Yiyan-OmniDualSkip v2.4` (4.9 MB) + 73+ Zero-`sorry` Lean 4.36 Theorems*
+> **🤖 给其他 AI / 审稿人的全量总览入口：[`AI_HANDOFF_REPORT.md`](AI_HANDOFF_REPORT.md)** — 完整索引全部训练/评测脚本 ([`scripts/`](scripts/))、全部 JSON 测试数据 ([`benchmarks/`](benchmarks/))、全部对比大图 ([`assets/`](assets/))、原始 1024×1024 生成样本 ([`generated_samples/`](generated_samples/))、两次独立红队审计与修复记录，以及 GitHub Release `v0.5.0` 中的全部 `.safetensors` 权重清单 ([`weights/MANIFEST.json`](weights/MANIFEST.json))。
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean_4.36.0-73+_Zero_Sorry_Theorems-success.svg)](lean/)
 [![ComfyUI Ready](https://img.shields.io/badge/ComfyUI-4_Custom_Nodes-orange.svg)](comfyui_node/nodes.py)
-[![Single-Model 1.4B](https://img.shields.io/badge/Single--Model-1.4B_Apache--2.0_All--Domain-blueviolet.svg)](src/yiyan_dingzhen/vosr_omnilora.py)
+[![Single-Model 1.4B + 6B](https://img.shields.io/badge/Apache--2.0-OmniV4_1.4B_+_Genesis_6B-blueviolet.svg)](AI_HANDOFF_REPORT.md)
+
+---
+
+## v0.5.0 最新实测突破（NVIDIA RTX PRO 6000 Blackwell 96GB · 真实双独立 OCR `RapidOCR-v4 6625` vs `Baidu PP-OCRv5 18385`）
+
+### 1. 生成底盘实测：`Z-Image-Turbo (6B)` 零样本碾压 `FLUX.2-klein-4B`（+27.1pp）+ 两阶段原生 4K 串联
+
+- **30-Prompt 高难度排版盲测 (`benchmarks/genesis_zeroshot_results.json`)**：`Tongyi-MAI/Z-Image-Turbo` (**`85.9%`** 总分 / 简体 `92.5%` / 繁体 `68.4%` / 数字十六进制 `96.5%` / 双语代码 `96.2%`) 全面碾压 `FLUX.2-klein-4B` (**`58.8%`** / 简体 `35.1%` / 繁体 `22.2%`)。
+- **两阶段原生 4K 串联 (`Yiyan-Genesis 1024px -> 40ms RGB -> Yiyan-OmniV4 4×`, `1.41s/2048px`)**：彻底绕开异构 VAE 潜空间不匹配，4× 显微放大下将模糊汉字、二次元发丝线稿与英文字母重构至印刷级矢量锐度。
+- **诚实实验记录**：`Yiyan-Genesis v0.1` (`DRaFT-2`) 擦除了 `TR05` 底部 `死部守` 火星文，但 `v0.1`/`v0.2` (`DRaFT-5`) 实证纯稀疏 CTC 梯度不足以重写繁体偏旁；按独立红队二审要求，已放弃平涂 PIL 流匹配，正在 Blackwell 96GB 上训练 **100% 真流形 Best-of-6 `Diffusion-DPO` (`Yiyan-Genesis v1.0-DPO`, `LEAKS=0`, 53 对 `25.3pp` 平均落差真流形胜负对 + `VAL_12` 独立选参)**，训练完毕立即追加至本仓库与 Release `v0.5.0`。
+
+![Z-Image-Turbo vs FLUX.2-klein Zero-Shot Typography](assets/genesis_zeroshot_zimage_vs_flux2klein_10row.png)
+
+![2-Stage Native 4K Showcase](assets/yiyan_2stage_genesis_to_omniv4_4k_showcase.png)
+
+### 2. 全能超分主力冠军：`Yiyan-OmniV4`（纯 DiT Rank-32, 75 MB, 真实双独立 OCR 验证）
+
+| 模型（Blackwell 96GB 同脚本 + 确定性 `T8` 真值） | 7 域 PSNR ↑ | 7 域 SSIM ↑ | 7 域 LPIPS ↓ | 7 域 DISTS ↓ | 7 域 Halo ↓ | Orig6 (v4/v5) ↑ | All10 (v4/v5) ↑ | T6 繁难汉字 (v5) | T8 2.5px 条 (v5) | T9 跨字体 OOD (v5) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `VOSR2_Raw` (1.4B) | 23.18 | 0.8133 | 0.1677 | 0.2884 | 3.70% | 96.4% / 97.5% | 81.0% / 82.1% | 86.7% | 20.5% | 42.9% |
+| **`Yiyan-OmniV4` (单步 1×, 75 MB)** | **23.81** | **0.8235** | **0.1376 (-18.0%)** | **0.2489** | **2.53%** | **97.2% / 98.6%** | **85.2% / 87.8%** | **92.4%** *(94.3% w/ neutral)* | **54.4% (2.65×)** | **49.4% (+6.5pp)** |
+| **`Yiyan-OmniV4_Anti2`** | **24.01** | **0.8281** | **0.1349 (-19.6%)** | **0.2462** | **2.32%** | **97.4% / 98.5%** | **85.7% / 87.9%** | 93.3% | 55.6% | **50.0%** |
+| `Yiyan-OmniV5-Clean` *(零泄漏从零对照)* | 23.54 | 0.8165 | 0.1578 | 0.2834 | 2.88% | 96.8% / 98.1% | 84.0% / 85.4% | 88.6% | 47.5% | 40.5% |
+
+![Yiyan-OmniV4 OCR Macro 6-Row Loupe](assets/yiyan_omni_v4_ocr_macro_6row_loupe.png)
 
 ---
 

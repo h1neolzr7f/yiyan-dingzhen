@@ -1,0 +1,782 @@
+{
+  "elapsed_s": 445.0,
+  "lora_mb_fp16": 77.91,
+  "overall_7dom": {
+    "VOSR2_Raw": {
+      "psnr": 23.1757,
+      "ssim": 0.8133,
+      "lpips": 0.1677,
+      "dists": 0.2884,
+      "halo": 3.6985,
+      "dc": 1.6189
+    },
+    "Yiyan_OmniV3": {
+      "psnr": 23.7492,
+      "ssim": 0.8226,
+      "lpips": 0.1382,
+      "dists": 0.2482,
+      "halo": 2.597,
+      "dc": 1.3744
+    },
+    "Yiyan_OmniV4": {
+      "psnr": 23.8069,
+      "ssim": 0.8235,
+      "lpips": 0.1377,
+      "dists": 0.2489,
+      "halo": 2.5331,
+      "dc": 1.3841
+    },
+    "Yiyan_OmniV4_Anti2": {
+      "psnr": 24.0088,
+      "ssim": 0.8281,
+      "lpips": 0.1349,
+      "dists": 0.2462,
+      "halo": 2.3159,
+      "dc": 1.3554
+    }
+  },
+  "per_domain_7dom": {
+    "Hostile_MBlur_ISO": {
+      "VOSR2_Raw": {
+        "psnr": 25.0179,
+        "ssim": 0.6891,
+        "lpips": 0.2952,
+        "dists": 0.3921,
+        "halo": 7.5593,
+        "dc": 2.8185
+      },
+      "Yiyan_OmniV3": {
+        "psnr": 25.4373,
+        "ssim": 0.7169,
+        "lpips": 0.2767,
+        "dists": 0.375,
+        "halo": 4.14,
+        "dc": 2.5765
+      },
+      "Yiyan_OmniV4": {
+        "psnr": 25.4493,
+        "ssim": 0.7191,
+        "lpips": 0.2741,
+        "dists": 0.3748,
+        "halo": 4.0762,
+        "dc": 2.584
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "psnr": 25.5725,
+        "ssim": 0.7242,
+        "lpips": 0.2692,
+        "dists": 0.3733,
+        "halo": 3.7245,
+        "dc": 2.554
+      }
+    },
+    "D10_Hard_Real": {
+      "VOSR2_Raw": {
+        "psnr": 22.5822,
+        "ssim": 0.9573,
+        "lpips": 0.0475,
+        "dists": 0.159,
+        "halo": 10.221,
+        "dc": 0.8422
+      },
+      "Yiyan_OmniV3": {
+        "psnr": 23.4861,
+        "ssim": 0.9724,
+        "lpips": 0.0222,
+        "dists": 0.1127,
+        "halo": 0.6275,
+        "dc": 0.945
+      },
+      "Yiyan_OmniV4": {
+        "psnr": 23.7464,
+        "ssim": 0.973,
+        "lpips": 0.0224,
+        "dists": 0.1135,
+        "halo": 0.5292,
+        "dc": 1.0155
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "psnr": 24.0557,
+        "ssim": 0.9742,
+        "lpips": 0.0223,
+        "dists": 0.1128,
+        "halo": 0.501,
+        "dc": 1.02
+      }
+    },
+    "D7_JPEG_Noisy": {
+      "VOSR2_Raw": {
+        "psnr": 24.6975,
+        "ssim": 0.7816,
+        "lpips": 0.2267,
+        "dists": 0.3393,
+        "halo": 2.5845,
+        "dc": 2.5
+      },
+      "Yiyan_OmniV3": {
+        "psnr": 24.9363,
+        "ssim": 0.7815,
+        "lpips": 0.2164,
+        "dists": 0.3219,
+        "halo": 3.0125,
+        "dc": 2.395
+      },
+      "Yiyan_OmniV4": {
+        "psnr": 24.9955,
+        "ssim": 0.7828,
+        "lpips": 0.2152,
+        "dists": 0.3217,
+        "halo": 2.941,
+        "dc": 2.3998
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "psnr": 25.1421,
+        "ssim": 0.7876,
+        "lpips": 0.2128,
+        "dists": 0.3214,
+        "halo": 2.566,
+        "dc": 2.3497
+      }
+    },
+    "D4_UI_Text_Hard": {
+      "VOSR2_Raw": {
+        "psnr": 19.2194,
+        "ssim": 0.8522,
+        "lpips": 0.0495,
+        "dists": 0.2389,
+        "halo": 2.0415,
+        "dc": 1.2455
+      },
+      "Yiyan_OmniV3": {
+        "psnr": 19.1265,
+        "ssim": 0.8409,
+        "lpips": 0.0488,
+        "dists": 0.1964,
+        "halo": 6.3032,
+        "dc": 1.303
+      },
+      "Yiyan_OmniV4": {
+        "psnr": 19.0733,
+        "ssim": 0.8393,
+        "lpips": 0.0509,
+        "dists": 0.203,
+        "halo": 6.0877,
+        "dc": 1.2995
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "psnr": 19.2499,
+        "ssim": 0.8431,
+        "lpips": 0.0507,
+        "dists": 0.1976,
+        "halo": 5.924,
+        "dc": 1.2685
+      }
+    },
+    "D1_Anime_Clean": {
+      "VOSR2_Raw": {
+        "psnr": 26.8681,
+        "ssim": 0.9398,
+        "lpips": 0.0603,
+        "dists": 0.1705,
+        "halo": 0.8357,
+        "dc": 1.1705
+      },
+      "Yiyan_OmniV3": {
+        "psnr": 27.9629,
+        "ssim": 0.9523,
+        "lpips": 0.0462,
+        "dists": 0.1409,
+        "halo": 0.813,
+        "dc": 0.8128
+      },
+      "Yiyan_OmniV4": {
+        "psnr": 28.041,
+        "ssim": 0.9522,
+        "lpips": 0.0468,
+        "dists": 0.1422,
+        "halo": 0.7715,
+        "dc": 0.802
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "psnr": 28.214,
+        "ssim": 0.9544,
+        "lpips": 0.0456,
+        "dists": 0.1386,
+        "halo": 0.72,
+        "dc": 0.7735
+      }
+    },
+    "D3_Kodak_Clean": {
+      "VOSR2_Raw": {
+        "psnr": 29.724,
+        "ssim": 0.822,
+        "lpips": 0.2195,
+        "dists": 0.2985,
+        "halo": 1.2053,
+        "dc": 1.9785
+      },
+      "Yiyan_OmniV3": {
+        "psnr": 30.0139,
+        "ssim": 0.831,
+        "lpips": 0.1887,
+        "dists": 0.26,
+        "halo": 1.886,
+        "dc": 1.5885
+      },
+      "Yiyan_OmniV4": {
+        "psnr": 29.9971,
+        "ssim": 0.8289,
+        "lpips": 0.1921,
+        "dists": 0.2618,
+        "halo": 1.9225,
+        "dc": 1.5877
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "psnr": 30.3011,
+        "ssim": 0.84,
+        "lpips": 0.1807,
+        "dists": 0.2576,
+        "halo": 1.4765,
+        "dc": 1.522
+      }
+    },
+    "D5_Manga_Halftone": {
+      "VOSR2_Raw": {
+        "psnr": 14.1211,
+        "ssim": 0.6512,
+        "lpips": 0.2749,
+        "dists": 0.4203,
+        "halo": 1.442,
+        "dc": 0.7767
+      },
+      "Yiyan_OmniV3": {
+        "psnr": 15.2816,
+        "ssim": 0.663,
+        "lpips": 0.1685,
+        "dists": 0.3303,
+        "halo": 1.397,
+        "dc": 0.0
+      },
+      "Yiyan_OmniV4": {
+        "psnr": 15.3455,
+        "ssim": 0.6694,
+        "lpips": 0.1623,
+        "dists": 0.3251,
+        "halo": 1.4035,
+        "dc": 0.0
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "psnr": 15.5265,
+        "ssim": 0.6731,
+        "lpips": 0.1631,
+        "dists": 0.3224,
+        "halo": 1.299,
+        "dc": 0.0
+      }
+    }
+  },
+  "ocr_summary": {
+    "VOSR2_Raw": {
+      "orig6_v4": 0.9644,
+      "orig6_v5": 0.9747,
+      "all10_v4": 0.8107,
+      "all10_v5": 0.8214,
+      "t6_hanzi_v5": 0.8667,
+      "t7_digits_v5": 0.8603,
+      "t8_d4_v5": 0.2106,
+      "t9_ood_v5": 0.4286,
+      "r7_tiny_v5": 0.9276
+    },
+    "Yiyan_OmniV3": {
+      "orig6_v4": 0.9703,
+      "orig6_v5": 0.9865,
+      "all10_v4": 0.8468,
+      "all10_v5": 0.8755,
+      "t6_hanzi_v5": 0.8667,
+      "t7_digits_v5": 0.8897,
+      "t8_d4_v5": 0.5797,
+      "t9_ood_v5": 0.5,
+      "r7_tiny_v5": 0.9605
+    },
+    "Yiyan_OmniV4": {
+      "orig6_v4": 0.9721,
+      "orig6_v5": 0.986,
+      "all10_v4": 0.8471,
+      "all10_v5": 0.8824,
+      "t6_hanzi_v5": 0.9429,
+      "t7_digits_v5": 0.9044,
+      "t8_d4_v5": 0.5671,
+      "t9_ood_v5": 0.494,
+      "r7_tiny_v5": 0.9474
+    },
+    "Yiyan_OmniV4_Anti2": {
+      "orig6_v4": 0.9735,
+      "orig6_v5": 0.9854,
+      "all10_v4": 0.8566,
+      "all10_v5": 0.8792,
+      "t6_hanzi_v5": 0.9333,
+      "t7_digits_v5": 0.8971,
+      "t8_d4_v5": 0.5488,
+      "t9_ood_v5": 0.5,
+      "r7_tiny_v5": 0.9539
+    }
+  },
+  "ocr_per_scenario": {
+    "T1_CodeUI_18px": {
+      "VOSR2_Raw": {
+        "rapidocr_v4_acc": 0.9493,
+        "ppocr_v5_acc": 0.971,
+        "psnr": 27.15,
+        "halo_pct": 0.37,
+        "bw_chroma": 0.09375,
+        "pred_v4_sample": "Yiyan-Dingzhen 4K Super-Resolution | def mayer_fuse(u, V, alpha): | out = u + alpha | return chroma_",
+        "pred_v5_sample": "Yiyan-Dingzhen 4K Super-Resolution | def mayer_fuse(u,v, alpha): | out =u + alpha * v | return chrom"
+      },
+      "Yiyan_OmniV3": {
+        "rapidocr_v4_acc": 0.971,
+        "ppocr_v5_acc": 0.9855,
+        "psnr": 28.73,
+        "halo_pct": 0.63,
+        "bw_chroma": 0.115234,
+        "pred_v4_sample": "Yiyan-Dingzhen4KSuper-Resolution | def meyer_fuse(u, V, alpha): | out = u + alpha * v | return chrom",
+        "pred_v5_sample": "Yiyan-Dingzhen 4K Super-Resolution | def meyer_fuse(u,v,alpha): | out =u + alpha * v | return chroma"
+      },
+      "Yiyan_OmniV4": {
+        "rapidocr_v4_acc": 0.9638,
+        "ppocr_v5_acc": 0.9855,
+        "psnr": 29.27,
+        "halo_pct": 0.53,
+        "bw_chroma": 0.120117,
+        "pred_v4_sample": "Yiyan-Dingzhen4KSuper-Resolution | def mayer_fuse(u, V, alpha): | out = u + alpha * v | return chrom",
+        "pred_v5_sample": "Yiyan-Dingzhen 4K Super-Resolution | def mayer_fuse(u,v,alpha): | out = u + alpha *v | return chroma"
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "rapidocr_v4_acc": 0.9783,
+        "ppocr_v5_acc": 0.9855,
+        "psnr": 29.36,
+        "halo_pct": 0.49,
+        "bw_chroma": 0.114258,
+        "pred_v4_sample": "Yiyan-Dingzhen4KSuper-Resolution | def mayer_fuse(u, V, alpha): | out = u + alpha * v | return chrom",
+        "pred_v5_sample": "Yiyan-Dingzhen 4K Super-Resolution | def mayer_fuse(u,v,alpha): | out =u + alpha  *v | return chroma"
+      }
+    },
+    "T2_Manga_Bubble_BW": {
+      "VOSR2_Raw": {
+        "rapidocr_v4_acc": 1.0,
+        "ppocr_v5_acc": 1.0,
+        "psnr": 19.34,
+        "halo_pct": 3.82,
+        "bw_chroma": 0.03418,
+        "pred_v4_sample": "NO MORE MARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!",
+        "pred_v5_sample": "NO MORE MARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!"
+      },
+      "Yiyan_OmniV3": {
+        "rapidocr_v4_acc": 1.0,
+        "ppocr_v5_acc": 1.0,
+        "psnr": 19.88,
+        "halo_pct": 1.62,
+        "bw_chroma": 0.0,
+        "pred_v4_sample": "NO MORE MARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!",
+        "pred_v5_sample": "NO MORE MARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!"
+      },
+      "Yiyan_OmniV4": {
+        "rapidocr_v4_acc": 1.0,
+        "ppocr_v5_acc": 1.0,
+        "psnr": 19.52,
+        "halo_pct": 1.6,
+        "bw_chroma": 0.0,
+        "pred_v4_sample": "NO MORE MARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!",
+        "pred_v5_sample": "NO MORE MARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!"
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "rapidocr_v4_acc": 1.0,
+        "ppocr_v5_acc": 1.0,
+        "psnr": 19.72,
+        "halo_pct": 1.56,
+        "bw_chroma": 0.0,
+        "pred_v4_sample": "NO MORE MARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!",
+        "pred_v5_sample": "NO MORE MARTIAN | TEXT IN 4K MANGA! | CRISP LINES & DOTS | ZERO COLOR TINT!"
+      }
+    },
+    "T3_Signboard_JPEG": {
+      "VOSR2_Raw": {
+        "rapidocr_v4_acc": 0.9831,
+        "ppocr_v5_acc": 0.9831,
+        "psnr": 28.52,
+        "halo_pct": 3.36,
+        "bw_chroma": 0.769531,
+        "pred_v4_sample": "CENTRAL STATION | PLATFORM4BEXPRESS | NEXT TRAIN: 20-45 | EXITNORTHGATE",
+        "pred_v5_sample": "CENTRALSTATION | PLATFORM 4B EXPRESS | NEXT TRAIN: 20-45 | EXIT NORTH GATE"
+      },
+      "Yiyan_OmniV3": {
+        "rapidocr_v4_acc": 0.9831,
+        "ppocr_v5_acc": 0.9831,
+        "psnr": 28.48,
+        "halo_pct": 11.38,
+        "bw_chroma": 0.767578,
+        "pred_v4_sample": "CENTRAL STATION | PLATFORM4BEXPRESS | NEXT TRAIN: 20-45 | EXITNORTHGATE",
+        "pred_v5_sample": "CENTRALSTATION | PLATFORM 4B EXPRESS | NEXT TRAIN:20-45 | EXIT NORTH GATE"
+      },
+      "Yiyan_OmniV4": {
+        "rapidocr_v4_acc": 0.9831,
+        "ppocr_v5_acc": 0.9831,
+        "psnr": 28.56,
+        "halo_pct": 11.23,
+        "bw_chroma": 0.751953,
+        "pred_v4_sample": "CENTRAL STATION | PLATFORM4BEXPRESS | NEXT TRAIN: 20-45 | EXITNORTHGATE",
+        "pred_v5_sample": "CENTRAL STATION | PLATFORM 4B EXPRESS | NEXTTRAIN:20-45 | EXIT NORTH GATE"
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "rapidocr_v4_acc": 0.9831,
+        "ppocr_v5_acc": 0.9831,
+        "psnr": 28.66,
+        "halo_pct": 11.55,
+        "bw_chroma": 0.738281,
+        "pred_v4_sample": "CENTRAL STATION | PLATFORM4BEXPRESS | NEXT TRAIN: 20-45 | EXITNORTHGATE",
+        "pred_v5_sample": "CENTRALSTATION | PLATFORM 4B EXPRESS | NEXTTRAIN: 20-45 | EXIT NORTH GATE"
+      }
+    },
+    "T4_Mixed_CJK_Doc": {
+      "VOSR2_Raw": {
+        "rapidocr_v4_acc": 0.9762,
+        "ppocr_v5_acc": 0.9762,
+        "psnr": 21.66,
+        "halo_pct": 0.45,
+        "bw_chroma": 0.055664,
+        "pred_v4_sample": "义眼町真4K全能超分引擎 | 实拍二次元浸画文字零火星文 | Lean4.36定理保证黑白零色偏 | VOSR2OmniLoRA联合实测 | PSNR=29.5dBHalo=1.99%PASS",
+        "pred_v5_sample": "义眼叮真4K全能超分引擎 | 实拍 二次元 浸画 文字 零火星文 | Lean 4.36定理保证黑白零色偏 | VOSR2 OmniLoRA联合实测 | PSNR=29.5dB Halo=1.99% "
+      },
+      "Yiyan_OmniV3": {
+        "rapidocr_v4_acc": 0.9762,
+        "ppocr_v5_acc": 1.0,
+        "psnr": 25.72,
+        "halo_pct": 0.42,
+        "bw_chroma": 0.041154,
+        "pred_v4_sample": "义眼町真4K全能超分引擎 | 实拍二次元漫画文宇零火星文 | Lean4.36定理保证黑白零色偏 | VOSR2OmniLoRA联合实测 | PSNR=29.5dBHalo=1.99%PASS",
+        "pred_v5_sample": "义眼盯真4K全能超分引擎 | 实拍 二次元 漫画 文字 零火星文 | Lean 4.36定理保证黑白零色偏 | VOSR2 OmniLoRA联合实测 | PSNR=29.5dB Halo=1.99% "
+      },
+      "Yiyan_OmniV4": {
+        "rapidocr_v4_acc": 0.9881,
+        "ppocr_v5_acc": 1.0,
+        "psnr": 26.38,
+        "halo_pct": 0.15,
+        "bw_chroma": 0.057587,
+        "pred_v4_sample": "义眼町真4K全能超分引擎 | 实拍二次元漫画文字零火星文 | Lean4.36定理保证黑白零色偏 | VOSR2OmniLoRA联合实测 | PSNR=29.5dBHalo=1.99%PASS",
+        "pred_v5_sample": "义眼盯真4K全能超分引擎 | 实拍 二次元 漫画 文字 零火星文 | Lean 4.36定理保证黑白零色偏 | VOSR2 OmniLoRA联合实测 | PSNR=29.5dB Halo=1.99% "
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "rapidocr_v4_acc": 0.9881,
+        "ppocr_v5_acc": 1.0,
+        "psnr": 26.54,
+        "halo_pct": 0.17,
+        "bw_chroma": 0.051697,
+        "pred_v4_sample": "义眼町真4K全能超分引擎 | 实拍二次元漫画文字零火星文 | Lean4.36定理保证黑白零色偏 | VOSR2OmniLoRA联合实测 | PSNR=29.5dBHalo=1.99%PASS",
+        "pred_v5_sample": "义眼盯真4K全能超分引擎 | 实拍 二次元 漫画 文字 零火星文 | Lean 4.36定理保证黑白零色偏 | VOSR2 OmniLoRA联合实测 | PSNR=29.5dB Halo=1.99% "
+      }
+    },
+    "T5_DarkMode_UI": {
+      "VOSR2_Raw": {
+        "rapidocr_v4_acc": 0.9505,
+        "ppocr_v5_acc": 0.9901,
+        "psnr": 29.63,
+        "halo_pct": 1.17,
+        "bw_chroma": 0.091797,
+        "pred_v4_sample": "[SYSTEM] | YIYAN OMNI v2.5 | YIYAN | OMNI | v2.5 | NVIDIA",
+        "pred_v5_sample": "[SYSTEM] YIYAN OMNI v2.5 | GPU:NVIDIA L4 | VRAM:4.8GB | ANIME:OK| PHOTO:OK | HALO:1.85% | CHR0MA:0.0"
+      },
+      "Yiyan_OmniV3": {
+        "rapidocr_v4_acc": 0.9505,
+        "ppocr_v5_acc": 0.9901,
+        "psnr": 31.86,
+        "halo_pct": 0.98,
+        "bw_chroma": 0.113281,
+        "pred_v4_sample": "[SYSTEM] | YIYAN OMNI v2.5 | YIYAN | OMNI | v2.5 | GPU: NVIDIA L4 1 VRAM: 4.8GB",
+        "pred_v5_sample": "[SYSTEM] YIYAN OMNI 2.5 | GPU:NVIDIA L4 | VRAM:4.8GB | ANIME:OK| PHOTO:OK | HALO: 1.85% | CHROMA:0.0"
+      },
+      "Yiyan_OmniV4": {
+        "rapidocr_v4_acc": 0.9505,
+        "ppocr_v5_acc": 1.0,
+        "psnr": 31.84,
+        "halo_pct": 0.97,
+        "bw_chroma": 0.122559,
+        "pred_v4_sample": "[SYSTEM] | YIYAN OMNI v2.5 | YIYAN | OMNI | v2.5 | GPU: NVIDIA L4 1 VRAM: 4.8GB",
+        "pred_v5_sample": "[SYSTEM] YIYAN OMNI v2.5 | GPU:NVIDIA L4 | VRAM: 4.8GB | ANIME:OK|PHOTO:OK | HALO: 1.85% | CHROMA: 0"
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "rapidocr_v4_acc": 0.9505,
+        "ppocr_v5_acc": 0.9901,
+        "psnr": 31.99,
+        "halo_pct": 0.91,
+        "bw_chroma": 0.109253,
+        "pred_v4_sample": "[SYSTEM] | YIYAN OMNI v2.5 | YIYAN | OMNI | v2.5 | GPU: NVIDIA L4 1 VRAM: 4.8GB",
+        "pred_v5_sample": "[SYSTEM] YIYAN OMNI v2.5 | GPU:NVIDIA L4 | VRAM: 4.8GB | ANIME:OK| PHOTO:OK | HALO: 1.85% | CHR0MA: "
+      }
+    },
+    "R7_TinyUI_3.5px": {
+      "VOSR2_Raw": {
+        "rapidocr_v4_acc": 0.9276,
+        "ppocr_v5_acc": 0.9276,
+        "psnr": 28.73,
+        "halo_pct": 0.24,
+        "bw_chroma": 0.037109,
+        "pred_v4_sample": "STATUS:OKLATENCY:14.2mS | STATUS: OK | KERNEL:YOYAN-OANE | NAL0: 1.S9% | ERNOR:0X0000 | CHRONA: 0.00",
+        "pred_v5_sample": "STATUS:OK LATENCY:14.2mS | KERNEL:YOYAN-OANE NALO:1.S9% | NALO:1.S9% | ERNOR:0×0000 | CHRONA:0.0000 "
+      },
+      "Yiyan_OmniV3": {
+        "rapidocr_v4_acc": 0.9408,
+        "ppocr_v5_acc": 0.9605,
+        "psnr": 29.62,
+        "halo_pct": 0.67,
+        "bw_chroma": 0.047138,
+        "pred_v4_sample": "STATUS:OKLATENCY:14.2mS | STATUS: OK | KERNEL:YIYAN-OMNE | HAL0: 1.99% | ERROR:0x0000 | CHR0MA: 0.00",
+        "pred_v5_sample": "STATUS:OK LATENCY:14.2mS | KERNEL:YIYAN-OMNE HALO:1.99% | HALO:1.99% | ERROR:0x0000 CHROMA:0.0000 | "
+      },
+      "Yiyan_OmniV4": {
+        "rapidocr_v4_acc": 0.9474,
+        "ppocr_v5_acc": 0.9474,
+        "psnr": 30.02,
+        "halo_pct": 0.66,
+        "bw_chroma": 0.058594,
+        "pred_v4_sample": "STATUS:OKLATENCY:14.2mS | KERNEL: YIYAN-OMNE | HAL0: 1.99% | ERNOR:0x0000 | CHROMA: 0.0000 | ROUTE:P",
+        "pred_v5_sample": "STATUS:OK LATENCY: 14.2ms | KERNEL: YIYAN-OMNE HALO: 1.99% | HALO:1.99% | ERNOR: 0X0000 CHR0MA:0.000"
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "rapidocr_v4_acc": 0.9408,
+        "ppocr_v5_acc": 0.9539,
+        "psnr": 30.17,
+        "halo_pct": 0.63,
+        "bw_chroma": 0.057617,
+        "pred_v4_sample": "STATUS:OKLATENCY:14.2mS | STATUS: OK | KERNEL: YIYAN-OMNE | HAL0:1.99% | ERNOR: 0x0000 | CHROMA:0.00",
+        "pred_v5_sample": "STATUS:OK LATENCY:14.2mS | KERNEL:YIYAN-OMNE HALO: 1.99% | HALO:1.99% | ERNOR:0x0000 | CHROMA:0.0000"
+      }
+    },
+    "T6_Complex_Hanzi": {
+      "VOSR2_Raw": {
+        "rapidocr_v4_acc": 0.8952,
+        "ppocr_v5_acc": 0.8667,
+        "psnr": 20.32,
+        "halo_pct": 0.57,
+        "bw_chroma": 0.072266,
+        "pred_v4_sample": "麒麟无崎樊支精微边缘锐利无伪影 | 数字校准0123456789精度99.85% | 百度飞梁汉字笔画拓扑识别联合监督 | 深层残差融合3.1415026延迟8.4ms | 笑体简體混合测試清晰还原每",
+        "pred_v5_sample": "麒膜樊支精微边缘锐利无伪影 | 数字校准0123456789精度99.85% | 百度飞梁汉字笔画拓扑识别联合监督 | 深层残差融合3.1415026延迟8.4ms | 獒体筒混合测试清晰还原每一笔 "
+      },
+      "Yiyan_OmniV3": {
+        "rapidocr_v4_acc": 0.8571,
+        "ppocr_v5_acc": 0.8667,
+        "psnr": 21.87,
+        "halo_pct": 0.66,
+        "bw_chroma": 0.078125,
+        "pred_v4_sample": "麒麟曬喷馨支精微边绿锐利无伪影 | 数字校准0123456789稿度99.85% | 百度飞梁汉宇笔画拓扑识别联合监誉 | 深层残差融合3.1415926延迟8.4ms | 蜜体腊混合测試清晰还原每一",
+        "pred_v5_sample": "麒麟舰攀支稿微边缘锐利无伪影 | 数字校准0123456789稿度99.85% | 百度飞梁汉字笔画拓扑识别联合监誉 | 深层残差融合3.1415926延迟8.4ms | 蛰体腊混合测试清晰还原每一笔"
+      },
+      "Yiyan_OmniV4": {
+        "rapidocr_v4_acc": 0.9238,
+        "ppocr_v5_acc": 0.9429,
+        "psnr": 22.88,
+        "halo_pct": 0.36,
+        "bw_chroma": 0.075195,
+        "pred_v4_sample": "麒麟巍慢馨复稍微边缘锐利无伪影 | 数字校准0123456789精度99.85% | 百度飞梁汉字笔画拓扑识别联合监督 | 深层残差融合3.1415026延迟8.4ms | 篱体简體混合测試清晰还原每",
+        "pred_v5_sample": "麒麟巍复稍微边缘锐利无伪影 | 数字校准0123456789精度99.85% | 百度飞梁汉字笔画拓扑识别联合监督 | 深层残差融合3.1415026延迟8.4ms | κ体簡體混合測試 清晰还原每一"
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "rapidocr_v4_acc": 0.9524,
+        "ppocr_v5_acc": 0.9333,
+        "psnr": 23.11,
+        "halo_pct": 0.35,
+        "bw_chroma": 0.07666,
+        "pred_v4_sample": "麒麟巍峨營复精微边缘锐利无伪影 | 数字校准0123456789精度99.85% | 百度飞梁汉字笔画拓扑识别联合监督 | 深层残差融合3.1415926延迟8.4ms | 警体简體混合测試清晰还原每",
+        "pred_v5_sample": "麒麟巍复稍微边缘锐利无伪影 | 数字校准0123456789精度99.85% | 百度飞梁汉字笔画拓扑识别联合监督 | 深层残差融合3.1415926延迟8.4ms | 体简體混合測试清晰还原每一笔 "
+      }
+    },
+    "T7_Hard_Digits_Eq": {
+      "VOSR2_Raw": {
+        "rapidocr_v4_acc": 0.8309,
+        "ppocr_v5_acc": 0.8603,
+        "psnr": 27.24,
+        "halo_pct": 0.25,
+        "bw_chroma": 0.038574,
+        "pred_v4_sample": "P5NRm27.0dB1×^2+y^20^2 | DIGZT5: 0123456709 967654 | HEX: 0x8000 x9000 0xABCD | RATE:14.25mS199.87%0",
+        "pred_v5_sample": "P5NRm27.0dB|x^2+y^20^2 | DIGZT5:0123456709 967654 | HEX:0×80000x9000 0xABCD | RATE: 14.25ms | 99.87%"
+      },
+      "Yiyan_OmniV3": {
+        "rapidocr_v4_acc": 0.8603,
+        "ppocr_v5_acc": 0.8897,
+        "psnr": 28.43,
+        "halo_pct": 0.32,
+        "bw_chroma": 0.053711,
+        "pred_v4_sample": "P5BR=27.dB1×^2+y^2=B^2 | DIGIT5:0123456709987654 | HEX: 0x8000 0x9000 0xABCD | RATE: 14.25ms 1 99.87",
+        "pred_v5_sample": "PSBR=27.θdB |x^2+y^2=B^2 | DIGIT5:0123456709 987654 | HEX: 0x8000 0x9000 0xABCD | RATE:14.25ms | 99."
+      },
+      "Yiyan_OmniV4": {
+        "rapidocr_v4_acc": 0.8235,
+        "ppocr_v5_acc": 0.9044,
+        "psnr": 28.74,
+        "halo_pct": 0.29,
+        "bw_chroma": 0.054688,
+        "pred_v4_sample": "PSNRm27.dB1×^~2+y~2mB~2 | DIGIT5:0123456709987654 | HEX: 0x8000 0x9080 0xABC0 | RATE: 14.25ms 1 99.8",
+        "pred_v5_sample": "PSNRm27.0dB |x^2+y^2mB^2 | DIGIT5:0123456709 987654 | HEX: 0x8000 0x9080 0xABCO | RATE: 14.25ms | 99"
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "rapidocr_v4_acc": 0.8235,
+        "ppocr_v5_acc": 0.8971,
+        "psnr": 28.71,
+        "halo_pct": 0.29,
+        "bw_chroma": 0.0625,
+        "pred_v4_sample": "PSNRm27.dB×~2+y~2mB~2 | DIGIT5:0123456709987654 | HEX: 0x8000 0x9080 0xABC0 | RATE: 14.25ms 1 99.87%",
+        "pred_v5_sample": "PSNRm27.0dB |x^2+y^2mB^2 | DIGIT5:0123456709 987654 | HEX: 0x8000 0x9080 0xABCO | RATE: 14.25ms | 99"
+      }
+    },
+    "T8_D4_RealStrip": {
+      "VOSR2_Raw": {
+        "rapidocr_v4_acc": 0.201,
+        "ppocr_v5_acc": 0.2106,
+        "psnr": 15.03,
+        "halo_pct": 3.23,
+        "bw_chroma": 0.114258,
+        "pred_v4_sample": "E6.inplet Cemla-16)—B0 /9 13 5o|PBAI82P013: | *2+y*2-B*2 | 68123M074 | ES tglzt Cralz-1 G|3-3 | PBAI",
+        "pred_v5_sample": "E6.inplstCeh-16]—B0|D9135oPBA18-2A03 | 091350 | PBA18-2PA03g2+y2-B*2 | 88123M0070 | ES tglat Cralz-I"
+      },
+      "Yiyan_OmniV3": {
+        "rapidocr_v4_acc": 0.4705,
+        "ppocr_v5_acc": 0.5797,
+        "psnr": 15.34,
+        "halo_pct": 6.24,
+        "bw_chroma": 0.248535,
+        "pred_v4_sample": "[Eiplf-Cudr-IB)==86|99(331PBAR=2TddBs^2+y^2=B^2/0320D07E | [Eiμlf-Cndr-1]=Q1/99(i36PKAR=27-AdBg^2+y2",
+        "pred_v5_sample": "[Eiph-Cudx-Iθ]==0θ|99(336|PBAR=27ddB|s^2+y^2=B^2|03200676 | [Eiht-Cndr-1)==01|99（336|PKAR=27AdB|g^2+"
+      },
+      "Yiyan_OmniV4": {
+        "rapidocr_v4_acc": 0.3971,
+        "ppocr_v5_acc": 0.5671,
+        "psnr": 15.37,
+        "halo_pct": 6.3,
+        "bw_chroma": 0.196289,
+        "pred_v4_sample": "[Eilif-fudr58]=0109(3%1PIAR=T.ddB/~2+y~2=B^203206670 | [Eight-fndr-SB] =Q1/95%1PAR=1TddB/~2+y~2=B~2|",
+        "pred_v5_sample": "[Eil-fud-S8]=0θ|09（39|PISAR=7ddB|^2+y^2=B^2|03206070 | [Eight-fudr-SB]x=Q1|99（5%|PAR=17ddB|a^2+y^2=B"
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "rapidocr_v4_acc": 0.4435,
+        "ppocr_v5_acc": 0.5488,
+        "psnr": 15.44,
+        "halo_pct": 6.11,
+        "bw_chroma": 0.217773,
+        "pred_v4_sample": "IEilf{ud-58) =06109 (3%1PAR=YTdclB/~2+y~2=B^2 | 10320607 | [EighI-fndr-S] x=41 /9 (5%PKAR=1TddB /u~2",
+        "pred_v5_sample": "[Eiplt-uxd-58]r=00|09（3%|PAR=TddB|s^2+y^2=B^2|03206070 | [Eight-fndx-S]x=41|09(5%|PKAR=17ddB|u^2+y^2"
+      }
+    },
+    "T9_OOD_MultiFont": {
+      "VOSR2_Raw": {
+        "rapidocr_v4_acc": 0.3929,
+        "ppocr_v5_acc": 0.4286,
+        "psnr": 19.77,
+        "halo_pct": 2.1,
+        "bw_chroma": 0.220703,
+        "pred_v4_sample": "可财务与工程质量豪筷配台 | 、摘心结构：存社量KAQ6mg/s，经过17min | 二、开编号5.0-3606-8860-0718交30-856.66 | 三、用于右官件：Linus/Windows",
+        "pred_v5_sample": "可统财务与工程质量素核配合 | 一、心结构：存化量KAQ6mg/s，经过17min | 二、开银编号50-3606-8860-0718交60-856.66 | 三、用于石官性：Linus/Window"
+      },
+      "Yiyan_OmniV3": {
+        "rapidocr_v4_acc": 0.4583,
+        "ppocr_v5_acc": 0.5,
+        "psnr": 20.63,
+        "halo_pct": 1.31,
+        "bw_chroma": 0.228516,
+        "pred_v4_sample": "可优财与工程质量复桢配售 | 一、核心拘梳：存忙量4.B20mg/s，经过17min | 二、开锁轴号5D.2606-8860-973交换420-856.60 | 三、于君官性：LimuB/Windo",
+        "pred_v5_sample": "可优财务与工程质量复核配告 | 一、核心拘标：存忙量4.820mg/s，经过17min | 二、开锁轴号SD-2606-8860-973交换428-856.60 | 三、陶于石官性：LmuB/Wind"
+      },
+      "Yiyan_OmniV4": {
+        "rapidocr_v4_acc": 0.494,
+        "ppocr_v5_acc": 0.494,
+        "psnr": 20.86,
+        "halo_pct": 1.62,
+        "bw_chroma": 0.219727,
+        "pred_v4_sample": "可饶财务与工程质量复配告 | 一、核心指标：存收量6.520mgls，超过15mm | 二、奖镜编号ND.2836-8969-973元签409-866.60 | 三、跨子右兼容性：LimuB/Wind",
+        "pred_v5_sample": "可规财务与工程质量复核配告 | 一、核心指标：存收量6.900mg/s，超过15mm | 二、奖链编号ND:2636-8969-973439-866.60 | 三、跨子右兼容性：LmuB/Window"
+      },
+      "Yiyan_OmniV4_Anti2": {
+        "rapidocr_v4_acc": 0.506,
+        "ppocr_v5_acc": 0.5,
+        "psnr": 20.87,
+        "halo_pct": 1.71,
+        "bw_chroma": 0.241211,
+        "pred_v4_sample": "可镜财劵与工程质量复配告 | 一、核心指标：存忙量6.g20mg/s，短过1了mim | 二、类锁编号NO.2636-8969-973毛金409-866.60 | 三、跨子右兼容性：LimuB/Win",
+        "pred_v5_sample": "可铣财务与工程质量复配告 | 一、核心指标：存量6.20mg/s，过17mim | 二、奖链编号N0.2636-8969-977金橡439-866.60 | 三、跨子右兼容性：LmuB/Windows"
+      }
+    }
+  },
+  "bootstrap_v4_vs_raw": {
+    "psnr": {
+      "mean_diff": 0.63115,
+      "ci95_lo": 0.19852,
+      "ci95_hi": 1.08884,
+      "p_value": 0.0036
+    },
+    "ssim": {
+      "mean_diff": 0.01022,
+      "ci95_lo": 0.0001,
+      "ci95_hi": 0.0201,
+      "p_value": 0.0488
+    },
+    "lpips": {
+      "mean_diff": -0.02997,
+      "ci95_lo": -0.04773,
+      "ci95_hi": -0.01571,
+      "p_value": 0.0
+    },
+    "dists": {
+      "mean_diff": -0.0395,
+      "ci95_lo": -0.05182,
+      "ci95_hi": -0.02791,
+      "p_value": 0.0
+    },
+    "halo": {
+      "mean_diff": -1.16536,
+      "ci95_lo": -4.65283,
+      "ci95_hi": 1.14286,
+      "p_value": 0.512
+    },
+    "dc": {
+      "mean_diff": -0.23479,
+      "ci95_lo": -0.35589,
+      "ci95_hi": -0.11559,
+      "p_value": 0.0
+    }
+  },
+  "bootstrap_v4_vs_v3": {
+    "psnr": {
+      "mean_diff": 0.05765,
+      "ci95_lo": 0.00173,
+      "ci95_hi": 0.12304,
+      "p_value": 0.044
+    },
+    "ssim": {
+      "mean_diff": 0.00096,
+      "ci95_lo": -0.00048,
+      "ci95_hi": 0.00286,
+      "p_value": 0.2564
+    },
+    "lpips": {
+      "mean_diff": -0.00053,
+      "ci95_lo": -0.00295,
+      "ci95_hi": 0.00127,
+      "p_value": 0.72
+    },
+    "dists": {
+      "mean_diff": 0.00072,
+      "ci95_lo": -0.00128,
+      "ci95_hi": 0.00231,
+      "p_value": 0.4228
+    },
+    "halo": {
+      "mean_diff": -0.06393,
+      "ci95_lo": -0.15232,
+      "ci95_hi": -0.00264,
+      "p_value": 0.0372
+    },
+    "dc": {
+      "mean_diff": 0.00968,
+      "ci95_lo": -0.01057,
+      "ci95_hi": 0.03057,
+      "p_value": 0.3536
+    }
+  }
+}

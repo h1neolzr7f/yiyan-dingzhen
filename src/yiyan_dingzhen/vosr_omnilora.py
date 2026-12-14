@@ -71,9 +71,11 @@ class ZeroInitLoRALinear(nn.Module):
 
 
 def default_omnilora_checkpoint_path() -> Path:
-    """Locate latest `yiyan_vosr2_omnilora_v3_r24_fp16.safetensors` (fallback v2) relative to repo/package."""
+    """Locate latest verified Yiyan-OmniLoRA checkpoint relative to repo/package."""
     here = Path(__file__).resolve()
     names = (
+        "yiyan_vosr2_omnilora_v5_clean_r32_fp16.safetensors",
+        "yiyan_vosr2_omnilora_v4_r32_fp16.safetensors",
         "yiyan_vosr2_omnilora_v3_r24_fp16.safetensors",
         "yiyan_vosr2_omnilora_v2_r24_fp16.safetensors",
     )
@@ -82,7 +84,7 @@ def default_omnilora_checkpoint_path() -> Path:
             cand = base / "weights" / fname
             if cand.is_file():
                 return cand
-    return here.parent.parent.parent / "weights" / "yiyan_vosr2_omnilora_v3_r24_fp16.safetensors"
+    return here.parent.parent.parent / "weights" / "yiyan_vosr2_omnilora_v4_r32_fp16.safetensors"
 
 
 def inject_vosr2_omnilora(
@@ -130,9 +132,15 @@ def load_vosr2_omnilora_weights(
         raise ValueError(f"Checkpoint {ckpt} does not contain any '.lora_A' tensors")
     rank = int(first_a.shape[0])
 
-    # Inject if not already injected
-    has_lora = any(isinstance(m, ZeroInitLoRALinear) for m in dit_model.modules())
-    if not has_lora:
+    # Re-inject cleanly if not yet injected or if existing LoRA rank differs from checkpoint rank
+    existing_loras = [m for m in dit_model.modules() if isinstance(m, ZeroInitLoRALinear)]
+    if existing_loras and any(m.rank != rank for m in existing_loras):
+        for name, mod in list(dit_model.named_modules()):
+            if isinstance(mod, ZeroInitLoRALinear):
+                parent_name, attr = name.rsplit(".", 1)
+                setattr(dit_model.get_submodule(parent_name), attr, mod.base)
+        existing_loras = []
+    if not existing_loras:
         inject_vosr2_omnilora(dit_model, rank=rank, alpha=float(rank), lora_scale=lora_scale)
 
     loaded = 0
@@ -247,6 +255,7 @@ class VOSR2OmniEngine:
         scale: int = 4,
         seed: int = 42,
         lock_bw_chroma: bool = True,
+        lock_neutral_bg: bool = False,
     ) -> Image.Image:
         """Full-resolution 4x unified all-domain upscaling with exact Lean #54 B&W Chroma-Lock."""
         self._ensure_loaded()
@@ -270,6 +279,6 @@ class VOSR2OmniEngine:
         if out01.shape[-2:] != (target_h, target_w):
             out01 = F.interpolate(out01, size=(target_h, target_w), mode="bicubic", align_corners=False).clamp(0.0, 1.0)
         if lock_bw_chroma:
-            out01 = exact_lean54_bw_chroma_lock(lr_t, out01, sat_thresh=0.025, lock_neutral_bg=True)
+            out01 = exact_lean54_bw_chroma_lock(lr_t, out01, sat_thresh=0.025, lock_neutral_bg=lock_neutral_bg)
         arr = (out01[0].permute(1, 2, 0).cpu().numpy() * 255.0 + 0.5).astype(np.uint8)
         return Image.fromarray(arr)

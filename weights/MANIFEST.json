@@ -1,0 +1,35 @@
+{
+  "release_tag": "v0.5.0",
+  "license": "Apache-2.0",
+  "note": "Yiyan-Genesis v1.0-DPO (Real-Manifold Best-of-6 Diffusion-DPO, ~70 MB) is currently completing on Blackwell 96GB and will be attached to Release v0.5.0 upon completion.",
+  "checkpoints": [
+    {
+      "filename": "yiyan_vosr2_omnilora_v4_r32_fp16.safetensors",
+      "size_mb": 77.91,
+      "sha256": "1cab7b35e23dd3fd59962dffb1866d27d2f34b87ef412d1cc587a88be7eabb4e",
+      "release_url": "https://github.com/h1neolzr7f/yiyan-dingzhen/releases/download/v0.5.0/yiyan_vosr2_omnilora_v4_r32_fp16.safetensors",
+      "description": "Flagship Unified 4K SR: Pure DiT Rank-32 LoRA for Apache-2.0 VOSR 2.0 (7-dom LPIPS 0.1376, All10 OCR 87.8%, T8 54.4%, T9 OOD 49.4%)"
+    },
+    {
+      "filename": "yiyan_omni_dualskip_v24_ema.safetensors",
+      "size_mb": 5.1,
+      "sha256": "087e01c2f2dd39823934ae108a80956947e6f74316c4da0c62f7f62ffbb84c94",
+      "release_url": "https://github.com/h1neolzr7f/yiyan-dingzhen/releases/download/v0.5.0/yiyan_omni_dualskip_v24_ema.safetensors",
+      "description": "Bundled 4.9MB Universal Anti-Halo & Chroma-OT Post-Refiner (also committed in weights/)"
+    },
+    {
+      "filename": "yiyan_genesis_v01_zimage_r16_fp16.safetensors",
+      "size_mb": 29.52,
+      "sha256": "244cb7bbb969ecb28b9131641251c43c6b108a81369cde5f68357dc223d1c053",
+      "release_url": "https://github.com/h1neolzr7f/yiyan-dingzhen/releases/download/v0.5.0/yiyan_genesis_v01_zimage_r16_fp16.safetensors",
+      "description": "Yiyan-Genesis v0.1: DRaFT-2 Rank-16 Attention LoRA for Z-Image-Turbo 6B (erased TR05 hallucination)"
+    },
+    {
+      "filename": "yiyan_genesis_v02_zimage_r16_gated_fp16.safetensors",
+      "size_mb": 29.52,
+      "sha256": "e338c091dcba6ea2f72f938df70c8e2b39755699fdfdfdc104c05fa3f7faca99",
+      "release_url": "https://github.com/h1neolzr7f/yiyan-dingzhen/releases/download/v0.5.0/yiyan_genesis_v02_zimage_r16_gated_fp16.safetensors",
+      "description": "Yiyan-Genesis v0.2: Timestep-Gated DRaFT-5 (steps>=3, sigma<=0.85) Rank-16 Attention LoRA for Z-Image-Turbo 6B"
+    }
+  ]
+}

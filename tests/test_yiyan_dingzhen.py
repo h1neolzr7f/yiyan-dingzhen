@@ -185,6 +185,9 @@ def test_soft_reference_ocr_sharpen_runs_and_preserves_shape(monkeypatch, tmp_pa
         def __init__(self, cfg=None):
             if cfg is not None:
                 captured["rec_cfgs"].append(cfg)
+                self.postprocess_op = types.SimpleNamespace(character=["a"] * 18385)
+            else:
+                self.postprocess_op = types.SimpleNamespace(character=["a"] * 6625)
 
     class _FakeRapidOCR:
         def __init__(self, **kwargs):
@@ -307,6 +310,7 @@ def test_vosr2_omnilora_zero_init_and_real_checkpoint_parity():
 
     ckpt = default_omnilora_checkpoint_path()
     if ckpt.is_file():
+        # Must cleanly auto-adapt rank even when pre-injected with a different rank (e.g., 24 -> 32)
         n_loaded = load_vosr2_omnilora_weights(mock_dit, ckpt, lora_scale=1.0)
         assert n_loaded == 7
         # Non-zero trained LoRA B weights after loading!

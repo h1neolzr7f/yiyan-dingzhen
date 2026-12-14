@@ -234,6 +234,10 @@ def detect_text_ppocrv5(
         eng = RapidOCR(use_angle_cls=False)
         eng.text_detector = type(eng.text_detector)(det_cfg)
         eng.text_recognizer = type(eng.text_recognizer)(rec_cfg)
+        post_op = getattr(eng.text_recognizer, "postprocess_op", None)
+        v5_chars = getattr(post_op, "character", []) if post_op is not None else []
+        if len(v5_chars) < 18000:
+            raise RuntimeError(f"PP-OCRv5 recognizer failed to load 18k dictionary (got {len(v5_chars)})")
         _PPOCRV5_SINGLETON = eng
     bgr = np.asarray(img_pil.convert("RGB"), dtype=np.uint8)[:, :, ::-1].copy()
     res, _ = _PPOCRV5_SINGLETON(bgr)

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yiyan-dingzhen"
-version = "0.4.0"
-description = "义眼盯真 (Yiyan-Dingzhen): Single-Model 1.4B Apache-2.0 Unified All-Domain 4K Super-Resolution Engine (Baidu PP-OCRv5 Supervised OmniLoRA v3 + 4.9MB OmniDualSkip v2.4 + 73+ Lean 4.36 Invariants)."
+version = "0.5.0"
+description = "义眼盯真 (Yiyan-Dingzhen) & Yiyan-Genesis: Apache-2.0 Unified All-Domain 4K Super-Resolution Engine (OmniLoRA v4) + Typography-Aligned Image Generator (Z-Image-Turbo 6B) + 73+ Lean 4.36 Invariants."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
@@ -46,6 +46,8 @@ dependencies = [
 [project.optional-dependencies]
 ocr = [
   "rapidocr-onnxruntime>=1.3.20",
+  "huggingface-hub>=0.24.0",
+  "pyyaml>=6.0",
 ]
 backends = [
   "spandrel>=0.4.0",
@@ -57,6 +59,7 @@ bench = [
   "lpips>=0.1.4",
   "spandrel>=0.4.0",
   "huggingface-hub>=0.24.0",
+  "pyyaml>=6.0",
 ]
 all = [
   "rapidocr-onnxruntime>=1.3.20",
@@ -64,6 +67,7 @@ all = [
   "huggingface-hub>=0.24.0",
   "safetensors>=0.4.3",
   "lpips>=0.1.4",
+  "pyyaml>=6.0",
 ]
 dev = [
   "pytest>=8.0",
