@@ -172,18 +172,37 @@ def test_soft_reference_ocr_sharpen_runs_and_preserves_shape(monkeypatch, tmp_pa
     with pytest.raises(ValueError):
         detect_text_multiscale_rapidocr(im, backend="invalid_ocr_backend")
 
-    # Red-Team P0.1 Regression Guard: verify exact `rec_keys_path` + `use_cls=False` + PIL.Image RGB pass-through!
-    captured = {"init_kwargs": [], "call_types": []}
+    # Red-Team P0.1 + Live-Runtime Regression Guard:
+    # Verify exact direct detector/recognizer swap with `keys_path` & contiguous BGR ndarray input!
+    captured = {"init_kwargs": [], "det_cfgs": [], "rec_cfgs": [], "call_shapes": [], "call_is_bgr": []}
+
+    class _FakeDet:
+        def __init__(self, cfg=None):
+            if cfg is not None:
+                captured["det_cfgs"].append(cfg)
+
+    class _FakeRec:
+        def __init__(self, cfg=None):
+            if cfg is not None:
+                captured["rec_cfgs"].append(cfg)
 
     class _FakeRapidOCR:
         def __init__(self, **kwargs):
             captured["init_kwargs"].append(kwargs)
+            self.text_detector = _FakeDet()
+            self.text_recognizer = _FakeRec()
 
         def __call__(self, inp):
-            captured["call_types"].append(type(inp))
+            assert isinstance(inp, np.ndarray) and inp.ndim == 3 and inp.shape[2] == 3
+            captured["call_shapes"].append(inp.shape)
+            # Check pixel (0,0) RGB=(10,20,30) became BGR=(30,20,10)!
+            captured["call_is_bgr"].append(tuple(int(v) for v in inp[0, 0]))
             return [([[0, 0], [50, 0], [50, 20], [0, 20]], "OK", 0.99)], 0.01
 
-    fake_rapid = types.SimpleNamespace(RapidOCR=_FakeRapidOCR)
+    fake_cfg_dir = tmp_path / "fake_rapidocr"
+    fake_cfg_dir.mkdir(parents=True, exist_ok=True)
+    (fake_cfg_dir / "config.yaml").write_text("Det:\n  thresh: 0.3\nRec:\n  rec_batch_num: 6\n", encoding="utf-8")
+    fake_rapid = types.SimpleNamespace(RapidOCR=_FakeRapidOCR, __file__=str(fake_cfg_dir / "__init__.py"))
     fake_hf = types.SimpleNamespace(
         hf_hub_download=lambda repo_id, filename, local_dir: str(Path(local_dir) / filename)
     )
@@ -192,15 +211,15 @@ def test_soft_reference_ocr_sharpen_runs_and_preserves_shape(monkeypatch, tmp_pa
     monkeypatch.setattr(sr_mod, "_RAPIDOCR_SINGLETON", None)
     monkeypatch.setattr(sr_mod, "_PPOCRV5_SINGLETON", None)
 
-    d_v4 = sr_mod.detect_text_rapidocr(im)
-    d_v5 = sr_mod.detect_text_ppocrv5(im, cache_dir=str(tmp_path))
+    im_rgb = Image.new("RGB", (64, 32), (10, 20, 30))
+    d_v4 = sr_mod.detect_text_rapidocr(im_rgb)
+    d_v5 = sr_mod.detect_text_ppocrv5(im_rgb, cache_dir=str(tmp_path))
     assert len(d_v4) == 1 and len(d_v5) == 1
-    assert captured["init_kwargs"][0] == {"use_cls": False}
-    assert set(captured["init_kwargs"][1].keys()) == {"det_model_path", "rec_model_path", "rec_keys_path", "use_cls"}
-    assert captured["init_kwargs"][1]["use_cls"] is False
-    assert captured["init_kwargs"][1]["rec_keys_path"].endswith("ppocrv5_dict.txt")
-    # Must pass PIL.Image (never raw RGB np.ndarray which RapidOCR treats as BGR!)
-    assert all(issubclass(t, Image.Image) for t in captured["call_types"])
+    assert captured["init_kwargs"] == [{"use_angle_cls": False}, {"use_angle_cls": False}]
+    assert captured["det_cfgs"][0]["model_path"].endswith("PP-OCRv5_server_det_infer.onnx")
+    assert captured["rec_cfgs"][0]["model_path"].endswith("PP-OCRv5_server_rec_infer.onnx")
+    assert captured["rec_cfgs"][0]["keys_path"].endswith("ppocrv5_dict.txt")
+    assert captured["call_is_bgr"] == [(30, 20, 10), (30, 20, 10)]
 
 
 def test_omni_dualskip_v24_checkpoint_forward_tiled_and_bw_lock(tmp_path: Path):

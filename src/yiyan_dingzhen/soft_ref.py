@@ -170,16 +170,17 @@ def align_mask_ncc(
 
 
 def detect_text_rapidocr(img_pil: Image.Image) -> List[TextDetection]:
-    """Run lightweight RapidOCR (ONNX PP-OCRv4, Apache-2.0) if installed.
+    """Run lightweight RapidOCR (ONNX PP-OCRv3/v4, Apache-2.0) if installed.
 
-    Passes `PIL.Image` directly (NOT raw RGB `np.ndarray`) so RapidOCR's `LoadImage` performs
-    exact RGB->BGR conversion instead of silently treating RGB arrays as BGR.
+    Converts PIL RGB to contiguous BGR `np.ndarray` because `rapidocr_onnxruntime` `LoadImage`
+    expects BGR arrays (and rejects raw `PIL.Image` objects on v1.3/v1.4).
     """
     global _RAPIDOCR_SINGLETON
     if _RAPIDOCR_SINGLETON is None:
         from rapidocr_onnxruntime import RapidOCR
-        _RAPIDOCR_SINGLETON = RapidOCR(use_cls=False)
-    res, _ = _RAPIDOCR_SINGLETON(img_pil.convert("RGB"))
+        _RAPIDOCR_SINGLETON = RapidOCR(use_angle_cls=False)
+    bgr = np.asarray(img_pil.convert("RGB"), dtype=np.uint8)[:, :, ::-1].copy()
+    res, _ = _RAPIDOCR_SINGLETON(bgr)
     dets: List[TextDetection] = []
     if not res:
         return dets
@@ -202,29 +203,40 @@ def detect_text_ppocrv5(
     cache_dir: Optional[str] = None,
     repo_id: str = "bluecopa/paddleocr-v5-onnx",
 ) -> List[TextDetection]:
-    """Run Baidu PP-OCRv5 Server ONNX (18,383-char CJK/Digit/Latin/JA, Apache-2.0) via RapidOCR.
+    """Run Baidu PP-OCRv5 Server ONNX (18,385-char CJK/Digit/Latin/JA, Apache-2.0) via RapidOCR.
 
-    Uses the verified `rapidocr-onnxruntime>=1.4` constructor kwargs (`det_model_path`,
-    `rec_model_path`, `rec_keys_path`, `use_cls=False`) and passes `PIL.Image` directly to avoid
-    RGB/BGR channel inversion.
+    Directly swaps `text_detector` and `text_recognizer` with explicit `keys_path` & `rec_img_shape`
+    (working around `rapidocr_onnxruntime`'s `UpdateParameters` bug that silently ignores `config_path`
+    and fails to strip `rec_` from `rec_keys_path`), and passes contiguous BGR uint8 arrays.
     """
     global _PPOCRV5_SINGLETON
     if _PPOCRV5_SINGLETON is None:
         from huggingface_hub import hf_hub_download
+        import rapidocr_onnxruntime
         from rapidocr_onnxruntime import RapidOCR
+        import yaml
 
         cdir = cache_dir or str(Path.home() / ".cache" / "yiyan_dingzhen" / "ppocrv5_onnx")
         Path(cdir).mkdir(parents=True, exist_ok=True)
         det_p = hf_hub_download(repo_id=repo_id, filename="PP-OCRv5_server_det_infer.onnx", local_dir=cdir)
         rec_p = hf_hub_download(repo_id=repo_id, filename="PP-OCRv5_server_rec_infer.onnx", local_dir=cdir)
         dict_p = hf_hub_download(repo_id=repo_id, filename="ppocrv5_dict.txt", local_dir=cdir)
-        _PPOCRV5_SINGLETON = RapidOCR(
-            det_model_path=str(det_p),
-            rec_model_path=str(rec_p),
-            rec_keys_path=str(dict_p),
-            use_cls=False,
+
+        root = Path(rapidocr_onnxruntime.__file__).resolve().parent
+        base_cfg = yaml.safe_load((root / "config.yaml").read_text(encoding="utf-8"))
+        det_cfg = dict(base_cfg["Det"], model_path=str(det_p))
+        rec_cfg = dict(
+            base_cfg["Rec"],
+            model_path=str(rec_p),
+            keys_path=str(dict_p),
+            rec_img_shape=[3, 48, 320],
         )
-    res, _ = _PPOCRV5_SINGLETON(img_pil.convert("RGB"))
+        eng = RapidOCR(use_angle_cls=False)
+        eng.text_detector = type(eng.text_detector)(det_cfg)
+        eng.text_recognizer = type(eng.text_recognizer)(rec_cfg)
+        _PPOCRV5_SINGLETON = eng
+    bgr = np.asarray(img_pil.convert("RGB"), dtype=np.uint8)[:, :, ::-1].copy()
+    res, _ = _PPOCRV5_SINGLETON(bgr)
     dets: List[TextDetection] = []
     if not res:
         return dets
