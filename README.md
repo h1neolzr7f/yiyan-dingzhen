@@ -1,6 +1,6 @@
 # 义眼盯真 · Yiyan-Dingzhen & Yiyan-Genesis 👁️⚡
 
-> **v0.5.0 双擎纯 Apache-2.0 视觉开源项目：全能 4K 超分引擎 (`Yiyan-OmniV4`, 1.4B) + 排版对齐图像生成引擎 (`Yiyan-Genesis`, 6B `Z-Image-Turbo`) + 原生 4K 两阶段 RGB 串联管线 (`1.41s/2048px`) + 73+ 条零 `sorry` Lean 4.36 定理**
+> **v0.5.0 双擎纯 Apache-2.0 视觉开源项目：全能 4K 超分引擎 (`Yiyan-OmniV4`, 1.4B) + 排版对齐图像生成引擎 (`Yiyan-Genesis`, 6B `Z-Image-Turbo`) + 两阶段 RGB 局部放大实验 (`512 → 2048`) + 73+ 条零 `sorry` Lean 4.36 定理**
 >
 > **🤖 给其他 AI / 审稿人的全量总览入口：[`AI_HANDOFF_REPORT.md`](AI_HANDOFF_REPORT.md)** — 完整索引全部训练/评测脚本 ([`scripts/`](scripts/))、全部 JSON 测试数据 ([`benchmarks/`](benchmarks/))、全部对比大图 ([`assets/`](assets/))、原始 1024×1024 生成样本 ([`generated_samples/`](generated_samples/))、两次独立红队审计与修复记录，以及 GitHub Release `v0.5.0` 中的全部 `.safetensors` 权重清单 ([`weights/MANIFEST.json`](weights/MANIFEST.json))。
 
@@ -11,17 +11,31 @@
 
 ---
 
+## 实验分支 · 按文字生成指定区域的细节
+
+[方案、复现命令与验收标准](docs/detail-generation.md) · [代码](src/yiyan_dingzhen/detail/) · [CPU 合成对照结果](benchmarks/detail_cpu_minilm.json)
+
+在一张冻结的草图上指定输出区域和两条不同指令，复用 OmniV4 的末层特征、底图与噪声，训练局部交叉注意力。可从 Z-Image-Turbo 文生图开始，也可直接读草图。只保存新增适配器，旧的超分 CLI 与 ComfyUI 接口保持兼容。
+
+```bash
+python -m pip install -e ".[dev]"
+python scripts/detail_smoke.py --out work/first-run
+python -B -W error -m pytest -v
+```
+
+当前通过 CPU 合成任务和上游小模型接口验证。未发布训练好的真实细节权重，尚无整图 2K/4K 画质、速度或竞品领先结论。
+
 ## v0.5.0 最新实测突破（NVIDIA RTX PRO 6000 Blackwell 96GB · 真实双独立 OCR `RapidOCR-v4 6625` vs `Baidu PP-OCRv5 18385`）
 
-### 1. 生成底盘实测：`Z-Image-Turbo (6B)` 零样本碾压 `FLUX.2-klein-4B`（+27.1pp）+ 两阶段原生 4K 串联
+### 1. 生成底盘实测：`Z-Image-Turbo (6B)` 零样本碾压 `FLUX.2-klein-4B`（+27.1pp）+ 两阶段局部放大
 
 - **30-Prompt 高难度排版盲测 (`benchmarks/genesis_zeroshot_results.json`)**：`Tongyi-MAI/Z-Image-Turbo` (**`85.9%`** 总分 / 简体 `92.5%` / 繁体 `68.4%` / 数字十六进制 `96.5%` / 双语代码 `96.2%`) 全面碾压 `FLUX.2-klein-4B` (**`58.8%`** / 简体 `35.1%` / 繁体 `22.2%`)。
-- **两阶段原生 4K 串联 (`Yiyan-Genesis 1024px -> 40ms RGB -> Yiyan-OmniV4 4×`, `1.41s/2048px`)**：彻底绕开异构 VAE 潜空间不匹配，4× 显微放大下将模糊汉字、二次元发丝线稿与英文字母重构至印刷级矢量锐度。
-- **诚实实验记录**：`Yiyan-Genesis v0.1` (`DRaFT-2`) 擦除了 `TR05` 底部 `死部守` 火星文，但 `v0.1`/`v0.2` (`DRaFT-5`) 实证纯稀疏 CTC 梯度不足以重写繁体偏旁；按独立红队二审要求，已放弃平涂 PIL 流匹配，正在 Blackwell 96GB 上训练 **100% 真流形 Best-of-6 `Diffusion-DPO` (`Yiyan-Genesis v1.0-DPO`, `LEAKS=0`, 53 对 `25.3pp` 平均落差真流形胜负对 + `VAL_12` 独立选参)**，训练完毕立即追加至本仓库与 Release `v0.5.0`。
+- **两阶段局部放大** 　[演示脚本](scripts/train_eval_yiyan_genesis_v02_zimage_g4.py) 从 1024×1024 成图裁取中央 512×512，放大到 2048×2048，再展示中央局部。原记录的 1.41 秒只对应这次局部放大，尚未计时完整 4K 流程。
+- **后训练对照** 　[Genesis v1.0 DPO 最终结果](benchmarks/yiyan_genesis_v10_dpo_results.json) 已入库。53 对偏好训练数据，验证集选定系数 1.0 后，30 条测试指令的 raw v5 从 87.00% 到 87.24%，strict v5 从 75.92% 到 75.68%。新实验单独考核同图换指令的局部控制。
 
 ![Z-Image-Turbo vs FLUX.2-klein Zero-Shot Typography](assets/genesis_zeroshot_zimage_vs_flux2klein_10row.png)
 
-![2-Stage Native 4K Showcase](assets/yiyan_2stage_genesis_to_omniv4_4k_showcase.png)
+![2-Stage 512 to 2048 Crop Showcase](assets/yiyan_2stage_genesis_to_omniv4_4k_showcase.png)
 
 ### 2. 全能超分主力冠军：`Yiyan-OmniV4`（纯 DiT Rank-32, 75 MB, 真实双独立 OCR 验证）
 
