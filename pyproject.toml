@@ -83,6 +83,7 @@ all = [
 ]
 dev = [
   "pytest>=8.0",
+  "pyyaml>=6.0",
 ]
 
 [project.scripts]
