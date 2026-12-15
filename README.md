@@ -19,8 +19,8 @@
 - **两阶段原生 4K 串联（均已在 Blackwell 96GB 真机实测）**：
   - `512px` 局部特写放大展示 (`assets/yiyan_2stage_genesis_to_omniv4_4k_showcase.png`)：`1.41s / 2048×2048`；
   - **整图 `1024×1024 → 4096×4096`（1,677 万像素）全尺寸端到端实测 (`assets/arena3_true4k_1to1_crop.png`)**：Stage 1 生图 `2.831s` (`23.28 GB`) + Stage 2 全图 4K 超分 `7.624s` (`40.87 GB`) = **总计 `10.455s` 真 4K 出图**，1:1 像素零振铃伪影！
-- **与 PR #1 (`412K` 潜变量局部分支头) 实机 3 擂台对决 (`benchmarks/showdown_codex_vs_yiyan_results.json`)**：我们在本地选择性吸收了 PR #1 优秀的工程底座（`vosr_omnilora.py` `torch.hub.set_dir` 时序修复、`[dev]` PyYAML 依赖、[`src/yiyan_dingzhen/roi.py`](src/yiyan_dingzhen/roi.py) 的局部瓦片解码 `decode_vae_roi` / 框外零漂移护盾 / 像素哈希防泄漏校验），同时实测淘汰了模糊/零识别率的 `412K` 潜变量残差头（中英文招牌改字 `PP-OCRv5`：**`Yiyan-Genesis v1.0-DPO Inpaint 48.1%` vs `412K DetailHead 0.0%`**）。
-- **诚实实验记录**：`Yiyan-Genesis v0.1` (`DRaFT-2`) 擦除了 `TR05` 底部 `死部守` 火星文，但 `v0.1`/`v0.2` (`DRaFT-5`) 实证纯稀疏 CTC 梯度不足以重写繁体偏旁；按独立红队二审要求，已放弃平涂 PIL 流匹配，正在 Blackwell 96GB 上训练 **100% 真流形 Best-of-6 `Diffusion-DPO` (`Yiyan-Genesis v1.0-DPO`, `LEAKS=0`, 53 对 `25.3pp` 平均落差真流形胜负对 + `VAL_12` 独立选参)**，训练完毕立即追加至本仓库与 Release `v0.5.0`。
+- **与 PR #1 (`412K` 潜变量局部分支头) 实机 3 擂台对决 (`benchmarks/showdown_codex_vs_yiyan_results.json`)**：我们在本地选择性吸收了 PR #1 优秀的工程底座（`vosr_omnilora.py` `torch.hub.set_dir` 时序修复、`[dev]` PyYAML 依赖、[`src/yiyan_dingzhen/roi.py`](src/yiyan_dingzhen/roi.py) 的局部瓦片解码 `decode_vae_roi` / 框外零漂移护盾 / 像素哈希防泄漏校验），同时实测淘汰了模糊/零识别率的 `412K` 潜变量残差头（中英文招牌改字 `PP-OCRv5`：**`Yiyan-Genesis v1.0-DPO Inpaint 48.1%` vs `412K DetailHead 0.0%`**）。注：Arena 1 与 Arena 2 的 `codex_official_eval_summary` 均显式标记为 **`"gate": "hold"`**（`pairs=8`, `groups=8`，各对照组 95% CI 均包含 0）。
+- **诚实实验记录（`Yiyan-Genesis` 系列）**：`Yiyan-Genesis v0.1` (`DRaFT-2`) 擦除了 `TR05` 底部 `死部守` 火星文，但 `v0.1`/`v0.2` (`DRaFT-5`) 实证纯稀疏 CTC 梯度不足以重写繁体偏旁；随后在 Blackwell 96GB 上完成的 **100% 真流形 Best-of-6 `Diffusion-DPO` (`Yiyan-Genesis v1.0-DPO`, `LEAKS=0`, 53 对胜负对 + `VAL_12` 选参，权重与评测均已归档于 `8579392` / [`benchmarks/yiyan_genesis_v10_dpo_results.json`](benchmarks/yiyan_genesis_v10_dpo_results.json) / [`weights/MANIFEST.json`](weights/MANIFEST.json))** 在 30-Prompt 盲测上全部 4 项 OCR 指标均评级 **`INCONCLUSIVE`**（95% Paired Bootstrap CI 均跨 0：`strict_v5` **`-0.25pp`**，`p=0.84`，CI `[-1.90pp, +1.62pp]`；`raw_v5` **`+0.24pp`**，`p=0.53`，CI `[-0.57pp, +1.10pp]`；`strict_v4` `+0.39pp`，`p=0.54`；`raw_v4` `-0.09pp`，`p=0.87`），仅在个别类别（`trad_hanzi` `+1.33pp`、`equations` `+0.99pp`）出现小幅正向波动且保持低画质漂移（`NonText_Aes_LPIPS = 0.0149`），尚未达成全局显著提升。
 
 ![Z-Image-Turbo vs FLUX.2-klein Zero-Shot Typography](assets/genesis_zeroshot_zimage_vs_flux2klein_10row.png)
 
@@ -35,6 +35,10 @@
 | **`Yiyan-OmniV4_Anti2`** | **24.01** | **0.8281** | **0.1349 (-19.6%)** | **0.2462** | **2.32%** | **97.4% / 98.5%** | **85.7% / 87.9%** | 93.3% | 55.6% | **50.0%** |
 | `Yiyan-OmniV5-Clean` *(零泄漏从零对照)* | 23.54 | 0.8165 | 0.1578 | 0.2834 | 2.88% | 96.8% / 98.1% | 84.0% / 85.4% | 88.6% | 47.5% | 40.5% |
 
+> **统计审计说明（[`benchmarks/yiyan_omni_v4_results.json`](benchmarks/yiyan_omni_v4_results.json)）**：
+> - **`Yiyan-OmniV4` vs `VOSR2_Raw` 全 10 场景 OCR 评级 `PROMOTED`**：百度 `PP-OCRv5` **`+6.10pp`**（`82.1% → 88.2%`，`n=10`，95% CI `[+1.66pp, +13.14pp]`，`p=0.001`），独立 `RapidOCR-v4` **`+3.65pp`**（`n=10`，95% CI `[+0.60pp, +7.98pp]`，`p=0.002`）；7 域 `PSNR` / `SSIM` / `LPIPS` / `DISTS` / `ΔC` 均显著优于 `VOSR2_Raw`（`p ≤ 0.049`）。
+> - **诚实边界**：7 域 `Halo` 相对 `VOSR2_Raw` 的 95% CI 跨 0（`-1.17pp`，CI `[-4.65, +1.14]`，`p=0.512`，`INCONCLUSIVE`）；且 `Yiyan-OmniV4` 相对 `Yiyan-OmniV3` 的多数 7 域感知指标 95% CI 跨 0（`SSIM` `p=0.256`、`LPIPS` `p=0.720`、`DISTS` `p=0.423`、`ΔC` `p=0.354`，仅 `PSNR` `p=0.044` 与 `Halo` `p=0.037` 显著），`v4` 的主要提升集中在真双 OCR 稳定性与 `T6` 繁难汉字修复。
+
 ![Yiyan-OmniV4 OCR Macro 6-Row Loupe](assets/yiyan_omni_v4_ocr_macro_6row_loupe.png)
 
 ---
@@ -47,15 +51,15 @@
 - **3B 扩散模型 (`SeedVR2-3B`)**：画质强但体积 3B、中文小字易偏旁漂移（如把「义眼盯真」画成「义明盯真」）；
 - **原版 `VOSR 2.0 (1.4B)`**：文字超强，但黑白漫画 1px 网点发虚发灰（`0.2765`，色偏 `0.76`）、硬实拍光晕高达 `9.37%`、二次元与极端动糊仍留改进空间。
 
-**「义眼盯真」v0.4.0** 用 **73+ 条零 `sorry` Lean 4.36.0 定理** + **冻结可微百度 `PP-OCRv5_server_rec`（18,385 类中英日/数字/公式 `PPHGNetV2_B4 + SVTR + CTC`，纯 Apache-2.0）笔画拓扑感知 + 软 CTC 蒸馏 + 精确 GT CTC 监督** + **7 大视觉域防退化保真训练**，打造出两把纯 Apache-2.0 核武器：
-1. **👑 核心全能引擎：`VOSR 2.0 (1.4B)` + `Yiyan-OmniLoRA v3` (`56 MB`) + Lean #54 黑白锁**（原生全分辨率推理，彻底绕过上游 CLI `512px` 降采样陷阱）：
+**「义眼盯真」v0.5.0** 用 **73+ 条零 `sorry` Lean 4.36.0 定理** + **冻结可微百度 `PP-OCRv5_server_rec`（18,385 类中英日/数字/公式 `PPHGNetV2_B4 + SVTR + CTC`，纯 Apache-2.0）笔画拓扑感知 + 软 CTC 蒸馏 + 精确 GT CTC 监督** + **7 大视觉域防退化保真训练**，打造出两把纯 Apache-2.0 核武器：
+1. **👑 核心全能引擎：`VOSR 2.0 (1.4B)` + `Yiyan-OmniV4` (`Rank-32, 75 MB`，继承并升级自 `OmniV3`) + Lean #54 黑白锁**（原生全分辨率推理，彻底绕过上游 CLI `512px` 降采样陷阱）：
    - **单模型、无需切换模式、体积仅为 `SeedVR2-3B` 一半（1.4B vs 3.0B）**；
-   - **37 张严格未见全 8 域 + 双 OCR（独立 RapidOCR v4 + 百度 PP-OCRv5 Server）盲测全面刷新全纪录**：
-     - **7 域均值全部超越原版 `VOSR 2.0` 与上一代 `OmniV2`**：
-       - **`PSNR = 23.79 dB` (`+0.61 dB, p = 0.002`) · `SSIM = 0.8234` (`p = 0.018`) · `LPIPS = 0.1372` (`-17.9%` vs Raw, `p = 0.0000`; `-25.8%` vs `SeedVR2-3B+v2.4`) · `DISTS = 0.2477` (`p = 0.0000` vs Raw, `p = 0.0148` 显著压制 v2！) · 光晕 `2.56%` · 色偏 `ΔC = 1.37` (`p = 0.0000`)**
+   - **主力 `Yiyan-OmniV4`（见上文第 2 节）在真双独立 OCR 10 场景上实现 `PROMOTED` 显著提升（`PP-OCRv5 +6.10pp`, `n=10`, 95% CI `[+1.66pp, +13.14pp]`, `p=0.001`）**；其前代 `Yiyan-OmniV3`（`56 MB`）在 37 张严格未见全 8 域盲测中的历史对照明细如下：
+     - **7 域均值超越原版 `VOSR 2.0` 与上一代 `OmniV2`**：
+       - **`PSNR = 23.79 dB` (`+0.61 dB, p = 0.002`) · `SSIM = 0.8234` (`p = 0.018`) · `LPIPS = 0.1372` (`-17.9%` vs Raw, `p = 0.0000`; `-25.8%` vs `SeedVR2-3B+v2.4`) · `DISTS = 0.2477` (`p = 0.0000` vs Raw, `p = 0.0148` 显著压制 v2) · 光晕 `2.56%` (`p = 0.70`, NS) · 色偏 `ΔC = 1.37` (`p = 0.0000`)**
      - **全 7 视觉域零退化、多域创新高**：二次元 `D1 = 0.0459`（碾压 `Anime-6B` 2.44×）、实拍 `D3 Kodak = 0.1870` (`30.04 dB`, 光晕 `1.85%`)、黑白漫画 `D5 = 0.1655` (`ΔC = 0.0000`)、硬 UI `D4 = 0.0484`（反超原版）、硬实拍 `D10 = 0.0221`（光晕 `0.63%`, `-93%`）、JPEG `0.2159`、极端动糊 `0.2754`；
-     - **百度 `PP-OCRv5` 注入后数字、公式与中英小字全面突破**：
-       - **原 6 场景独立 RapidOCR v4：`96.9%`（全场第 1！）** / **全部 9 场景（含极难模糊数字+繁复汉字）PP-OCRv5：`88.9%`（+2.4pp vs Raw, +2.2pp vs v2）**
+     - **`OmniV3` 历史 9 场景 OCR 明细（总体评级 `INCONCLUSIVE`，`+2.4pp` vs Raw，`n=9`，95% CI `[-0.72pp, +7.16pp]`，`p=0.25`；已在 `OmniV4` 中突破为 `PROMOTED`）**：
+       - **原 6 场景 RapidOCR v4：`96.9%`** / **全部 9 场景均值：`88.9%`（`+2.4pp` vs Raw，`INCONCLUSIVE`，`p=0.25`）**
        - **极难 2.5px 硬模糊公式数字条 `T8_D4_RealStrip` (`PSNR=27.8dB | x^2+y^2=R^2 | 012345678`)**：`27.0% (Raw) → 30.7% (v2) →` **`46.9%`（相对暴涨 +74%！）**
        - **硬模糊数字/公式 `T7_Hard_Digits_Eq`**：`83.1% → 80.9% (v2) →` **`86.0%` (`+1.22 dB`)**，`0123456789 987654` 全部 16 位数字及 `PSNR=` / `x^2+y^2=R^2` 肉眼 100% 清晰还原！
        - **3.5px 极限小字 `R7_TinyUI_3.5px`**：`92.1% → 90.1% (v2) →` **`94.1%`（+4.0pp vs v2）**，彻底治好 `0x9000 → 0x0000` 与 `YOYAN-OPNE → YIYAN-OMNE`！
@@ -83,11 +87,11 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `VOSR 2.0 (Native 1024px)` *(Apache-2.0)* | 1.4B | 23.18 | 0.8133 | 0.1671 | 0.2875 | 3.28% | 1.62 | 0.0605 | 0.2182 | 0.2765 | 96.2% | 86.5% | 92.1% / 27.0% |
 | `Yiyan-OmniV2` (`VOSR2 + OmniLoRA v2`) | 1.4B | 23.69 | 0.8227 | 0.1379 | 0.2514 | 2.73% | 1.39 | 0.0466 | 0.1917 | 0.1681 | 96.1% | 86.7% | 90.1% / 30.7% |
-| **`Yiyan-OmniV3` (`VOSR2 + PP-OCRv5 OmniLoRA v3 + Lean #54`)** | **1.4B** | **23.79 🏆** *(`p=0.002`)* | **0.8234 🏆** *(`p=0.018`)* | **0.1372 🏆** *(`p=0.0000`)* | **0.2477 🏆** *(`p=0.015` vs v2)* | **2.56%** *(`p=0.70` NS)* | **1.37 🏆** *(`p=0.0000`)* | **0.0459 🏆** | **0.1870 🏆** | **0.1655 🏆** *(`ΔC=0`)* | **96.9% 🏆** | **88.9% 🏆** | **94.1% 🏆 / 46.9% 🏆** |
+| **`Yiyan-OmniV3` (`VOSR2 + PP-OCRv5 OmniLoRA v3 + Lean #54`)** | **1.4B** | **23.79 🏆** *(`p=0.002`)* | **0.8234 🏆** *(`p=0.018`)* | **0.1372 🏆** *(`p=0.0000`)* | **0.2477 🏆** *(`p=0.015` vs v2)* | **2.56%** *(`p=0.70` NS)* | **1.37 🏆** *(`p=0.0000`)* | **0.0459** | **0.1870** | **0.1655** *(`ΔC=0`)* | **96.9%** | **88.9%** *(`+2.4pp`, `INCONCLUSIVE`, `n=9`, CI `[-0.72, +7.16]pp`, `p=0.25`)* | **94.1% / 46.9%** |
 
 > **诚实透明说明（经独立红队审计核验）**：
-> - ① `OmniV3` 在 `D4` 2.5px 公式条 (`27.0%→46.9%`)、`T7` 硬模糊数字 (`83.1%→86.0%`)、`R7` 3.5px (`92.1%→94.1%`) 与全 7 域视觉上显著领先，但在 5px 20 笔生僻繁简测试 `T6_Complex_Hanzi` 上为 `85.7%`（低于 `v2` 的 `92.4%`），且 `D4_UI_Text_Hard` / `T3_Signboard_JPEG` 局部光晕偏高（`6.11%` / `11.40%`），将在下一轮 `OmniV4` 中修复；
-> - ② `v3` 跑分期间 `BaiduPPOCRv5ONNX` 因 `RapidOCR` 键名配置问题与 `RapidOCR v4` 落在了同一引擎上（已于 `v0.4.1` 在 `soft_ref.py` 修复 `rec_keys_path` / `use_cls` / `PIL.Image` RGB 传入并加单测锁死，下一轮 `OmniV4` 将输出真正互异的双 OCR 交叉成绩）。
+> - ① `OmniV3` 在 `D4` 2.5px 公式条 (`27.0%→46.9%`)、`T7` 硬模糊数字 (`83.1%→86.0%`)、`R7` 3.5px (`92.1%→94.1%`) 与全 7 域视觉上表现优异，但 9 场景整体 OCR 增益 (`+2.4pp`) 的 95% CI 为 `[-0.72pp, +7.16pp]` (`p=0.25`)，评级 **`INCONCLUSIVE`**；此外 5px 20 笔生僻繁简测试 `T6_Complex_Hanzi` 为 `85.7%`（低于 `v2` 的 `92.4%`），且 `D4_UI_Text_Hard` / `T3_Signboard_JPEG` 局部光晕偏高（`6.11%` / `11.40%`）——上述问题已在 **`Yiyan-OmniV4` (`v0.5.0`)** 中修复（`T6` 升至 `92.4%` / `94.3%`，All-10 `PP-OCRv5` `+6.10pp` 评级 **`PROMOTED`**）；
+> - ② `v3` 跑分期间 `BaiduPPOCRv5ONNX` 因 `RapidOCR` 键名配置问题与 `RapidOCR v4` 落在了同一引擎上（已于 `v0.4.1` 在 `soft_ref.py` 修复 `rec_keys_path` / `use_cls` / `PIL.Image` RGB 传入并加单测锁死，并在 `v0.5.0` `Yiyan-OmniV4` 中输出真正互异的双 OCR 交叉成绩）。
 
 #### 基准组 B：早期市面 8 路竞品同台摸底基准（独立旧字体与默认 CLI 设定，不与基准组 A 混排）
 
@@ -118,16 +122,16 @@ pip install -e .
 pip install -e ".[all]"
 ```
 
-### 2. 开启 1.4B 全能旗舰 (`VOSR 2.0 + Yiyan-OmniLoRA v3`)
+### 2. 开启 v0.5.0 1.4B 全能旗舰 (`VOSR 2.0 + Yiyan-OmniV4`)
 
 ```bash
 # 1. 拉取 Apache-2.0 VOSR 2.0 底座与权重
 git clone --depth 1 https://github.com/cswry/VOSR.git ./VOSR
 # 下载 CSWRY/VOSR (VOSR2 + Qwen-Image-vae-2d + torch_cache) 到 ./VOSR/preset/ckpts/
 
-# 2. 将 Releases 中的 `yiyan_vosr2_omnilora_v3_r24_fp16.safetensors` (56 MB) 放入 ./weights/
+# 2. 将 Release v0.5.0 中的 `yiyan_vosr2_omnilora_v4_r32_fp16.safetensors` (75 MB, Rank-32) 放入 ./weights/
 
-# 3. 一行命令全能 4× 放大（自动原生全分辨率分块 + Lean #54 黑白零色偏锁，无需切模式！）
+# 3. 一行命令全能 4× 放大（自动加载默认 OmniV4 + 原生全分辨率分块 + Lean #54 黑白零色偏锁，无需切模式！）
 yiyan upscale input.png -o output_4k.png --mode omni --vosr-dir ./VOSR --lora-scale 1.0
 ```
 
@@ -169,5 +173,5 @@ python3 -B -W error -m pytest -v
 
 ## 开源协议与透明声明
 
-* 本项目全部源码、`Yiyan-OmniLoRA v3`（`56 MB`）与内置 `Yiyan-OmniDualSkip v2.4`（`4.9 MB`）权重、ComfyUI 节点、Lean 4.36 证明与评测基准均采用 **[Apache License 2.0](LICENSE)** 开源。
+* 本项目全部源码、`Yiyan-OmniV4`（`75 MB`, `Rank-32`）、`Yiyan-Genesis v1.0-DPO`（`70.09 MB`）与内置 `Yiyan-OmniDualSkip v2.4`（`4.9 MB`）权重、ComfyUI 节点、Lean 4.36 证明与评测基准均采用 **[Apache License 2.0](LICENSE)** 开源。
 * 仓库内不含任何 `CC BY-NC` 非商代码或权重；第三方底座许可证详见 **[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)**。

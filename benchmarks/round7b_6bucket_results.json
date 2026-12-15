@@ -4334,7 +4334,18 @@
       "ci95_lo": -0.0059,
       "ci95_hi": 0.0039,
       "p_value": 0.6675,
-      "improved": true
+      "improved": false,
+      "verdict": "INCONCLUSIVE",
+      "raw_n44_pseudoreplicated": true,
+      "raw_n44_ci_crosses_zero": true,
+      "cluster_n12_verdict": "INCONCLUSIVE",
+      "cluster_n12_raw_delta": -0.002313,
+      "cluster_n12_ci95_raw_delta": [
+        -0.006047,
+        0.002305
+      ],
+      "cluster_n12_p_value": 0.262869,
+      "audit_note": "Remediated false improved=true: both raw n=44 CI [-0.0059, 0.0039] (p=0.6675) and cluster-by-image n=12 CI [-0.006047, 0.002305] (p=0.262869) cross 0 -> INCONCLUSIVE."
     },
     "GeoFusion-v16.1-XiXing_vs_RealESRGAN_x4": {
       "n": 44,
@@ -4344,7 +4355,18 @@
       "ci95_lo": -0.0619,
       "ci95_hi": 0.0003,
       "p_value": 0.07675,
-      "improved": true
+      "improved": true,
+      "verdict": "PROMOTED",
+      "raw_n44_pseudoreplicated": true,
+      "raw_n44_ci_crosses_zero": true,
+      "cluster_n12_verdict": "PROMOTED",
+      "cluster_n12_raw_delta": -0.110778,
+      "cluster_n12_ci95_raw_delta": [
+        -0.211503,
+        -0.022452
+      ],
+      "cluster_n12_p_value": 0.014993,
+      "audit_note": "Raw n=44 pseudoreplicated CI [-0.0619, 0.0003] (p=0.07675) marginally crosses 0 due to 5x overweighting of 8 DIV2K source scenes vs 4 B5 scenes; valid cluster-by-image (n=12) paired bootstrap is PROMOTED (delta=-0.110778, 95% CI [-0.211503, -0.022452], p=0.014993)."
     },
     "GeoFusion-v16.1-XiXing_vs_4xNomosWebPhoto_RealPLKSR": {
       "n": 44,
@@ -4354,7 +4376,17 @@
       "ci95_lo": -0.1394,
       "ci95_hi": -0.0394,
       "p_value": 0.00075,
-      "improved": true
+      "improved": true,
+      "verdict": "PROMOTED",
+      "raw_n44_pseudoreplicated": true,
+      "raw_n44_ci_crosses_zero": false,
+      "cluster_n12_verdict": "PROMOTED",
+      "cluster_n12_raw_delta": -0.134703,
+      "cluster_n12_ci95_raw_delta": [
+        -0.21443,
+        -0.068817
+      ],
+      "cluster_n12_p_value": 0.001
     },
     "GeoFusion-v16.1-XiXing_vs_GeoSpec-v14-Compact": {
       "n": 44,
@@ -4364,7 +4396,17 @@
       "ci95_lo": -0.0432,
       "ci95_hi": -0.0247,
       "p_value": 0.00025,
-      "improved": true
+      "improved": true,
+      "verdict": "PROMOTED",
+      "raw_n44_pseudoreplicated": true,
+      "raw_n44_ci_crosses_zero": false,
+      "cluster_n12_verdict": "PROMOTED",
+      "cluster_n12_raw_delta": -0.024392,
+      "cluster_n12_ci95_raw_delta": [
+        -0.038893,
+        -0.011155
+      ],
+      "cluster_n12_p_value": 0.001
     },
     "GeoFusion-v16.1-FastExit_vs_GeoFusion-v15-OracleRouter": {
       "n": 44,
@@ -4374,7 +4416,18 @@
       "ci95_lo": -0.006,
       "ci95_hi": 0.0039,
       "p_value": 0.641,
-      "improved": true
+      "improved": false,
+      "verdict": "INCONCLUSIVE",
+      "raw_n44_pseudoreplicated": true,
+      "raw_n44_ci_crosses_zero": true,
+      "cluster_n12_verdict": "INCONCLUSIVE",
+      "cluster_n12_raw_delta": -0.00268,
+      "cluster_n12_ci95_raw_delta": [
+        -0.006778,
+        0.00209
+      ],
+      "cluster_n12_p_value": 0.21989,
+      "audit_note": "Remediated false improved=true: both raw n=44 CI [-0.006, 0.0039] (p=0.641) and cluster-by-image n=12 CI [-0.006778, 0.00209] (p=0.21989) cross 0 -> INCONCLUSIVE."
     },
     "GeoFusion-v16.1-FastExit_vs_RealESRGAN_x4": {
       "n": 44,
@@ -4384,7 +4437,18 @@
       "ci95_lo": -0.0619,
       "ci95_hi": 0.0002,
       "p_value": 0.07625,
-      "improved": true
+      "improved": true,
+      "verdict": "PROMOTED",
+      "raw_n44_pseudoreplicated": true,
+      "raw_n44_ci_crosses_zero": true,
+      "cluster_n12_verdict": "PROMOTED",
+      "cluster_n12_raw_delta": -0.111145,
+      "cluster_n12_ci95_raw_delta": [
+        -0.211528,
+        -0.02281
+      ],
+      "cluster_n12_p_value": 0.014993,
+      "audit_note": "Raw n=44 pseudoreplicated CI [-0.0619, 0.0002] (p=0.07625) marginally crosses 0 due to 5x overweighting of 8 DIV2K source scenes vs 4 B5 scenes; valid cluster-by-image (n=12) paired bootstrap is PROMOTED (delta=-0.111145, 95% CI [-0.211528, -0.02281], p=0.014993)."
     },
     "GeoFusion-v16.1-FastExit_vs_4xNomosWebPhoto_RealPLKSR": {
       "n": 44,
@@ -4394,7 +4458,17 @@
       "ci95_lo": -0.1394,
       "ci95_hi": -0.0394,
       "p_value": 0.00075,
-      "improved": true
+      "improved": true,
+      "verdict": "PROMOTED",
+      "raw_n44_pseudoreplicated": true,
+      "raw_n44_ci_crosses_zero": false,
+      "cluster_n12_verdict": "PROMOTED",
+      "cluster_n12_raw_delta": -0.13507,
+      "cluster_n12_ci95_raw_delta": [
+        -0.214805,
+        -0.069175
+      ],
+      "cluster_n12_p_value": 0.001
     },
     "GeoFusion-v16.1-FastExit_vs_GeoSpec-v14-Compact": {
       "n": 44,
@@ -4404,7 +4478,17 @@
       "ci95_lo": -0.0433,
       "ci95_hi": -0.0249,
       "p_value": 0.00025,
-      "improved": true
+      "improved": true,
+      "verdict": "PROMOTED",
+      "raw_n44_pseudoreplicated": true,
+      "raw_n44_ci_crosses_zero": false,
+      "cluster_n12_verdict": "PROMOTED",
+      "cluster_n12_raw_delta": -0.024758,
+      "cluster_n12_ci95_raw_delta": [
+        -0.039107,
+        -0.01165
+      ],
+      "cluster_n12_p_value": 0.001
     }
   },
   "anti_goodhart_vetoes": {
@@ -4499,6 +4583,241 @@
       "min_ms_2048": 2593.05,
       "out_h": 2048,
       "out_w": 2048
+    }
+  },
+  "v2_audit_remediation": {
+    "summary": "Audit remediation for pseudoreplication and false improved=true flags in legacy paired_bootstrap. Raw per_image measurements in generations are preserved unmodified.",
+    "pseudoreplication_disclosure": {
+      "raw": 44,
+      "unique_source_images": 12,
+      "repeated_slices": 32,
+      "composition": "B0..B4 (8 unique DIV2K source images x 5 degradation buckets = 40 slices) + B5 (4 unique UI/manga images x 1 = 4 slices) = 44 total slices from 12 unique source images.",
+      "unique_image_ids": [
+        "bw_manga_0",
+        "bw_manga_1",
+        "div2k_0801",
+        "div2k_0802",
+        "div2k_0803",
+        "div2k_0804",
+        "div2k_0805",
+        "div2k_0806",
+        "div2k_0807",
+        "div2k_0808",
+        "ui_text_0",
+        "ui_text_1"
+      ],
+      "research_harness_raw_n44_gate": "SPEC_DEFECT (DUPLICATE_SAMPLE_IDS: raw_n=44 vs unique_n=12, duplicates=32)"
+    },
+    "remediated_flags": {
+      "flipped_to_false_inconclusive": [
+        "GeoFusion-v16.1-XiXing_vs_GeoFusion-v15-OracleRouter",
+        "GeoFusion-v16.1-FastExit_vs_GeoFusion-v15-OracleRouter"
+      ],
+      "confirmed_promoted_cluster_n12": [
+        "GeoFusion-v16.1-XiXing_vs_RealESRGAN_x4",
+        "GeoFusion-v16.1-XiXing_vs_4xNomosWebPhoto_RealPLKSR",
+        "GeoFusion-v16.1-XiXing_vs_GeoSpec-v14-Compact",
+        "GeoFusion-v16.1-FastExit_vs_RealESRGAN_x4",
+        "GeoFusion-v16.1-FastExit_vs_4xNomosWebPhoto_RealPLKSR",
+        "GeoFusion-v16.1-FastExit_vs_GeoSpec-v14-Compact"
+      ]
+    },
+    "cluster_by_image_n12_bootstrap": {
+      "method": "research_harness.stats.grade_experiment (paired_bootstrap_ci, cluster-mean LPIPS per unique source image, n=12, n_resamples=2000, alpha=0.05, seed=42, higher_is_better=False)",
+      "comparisons": {
+        "GeoFusion-v16.1-XiXing_vs_GeoFusion-v15-OracleRouter": {
+          "n_unique_images": 12,
+          "n_resamples": 2000,
+          "alpha": 0.05,
+          "seed": 42,
+          "metric": "lpips",
+          "higher_is_better": false,
+          "cand_cluster_mean": 0.207018,
+          "ref_cluster_mean": 0.209332,
+          "raw_delta_cand_minus_ref": -0.002313,
+          "ci95_raw_delta": [
+            -0.006047,
+            0.002305
+          ],
+          "mean_improvement": 0.002313,
+          "ci95_improvement": [
+            -0.002305,
+            0.006047
+          ],
+          "p_value": 0.262869,
+          "classification": "INCONCLUSIVE",
+          "verdict": "INCONCLUSIVE",
+          "raw_n44_duplicate_guard_verdict": "SPEC_DEFECT"
+        },
+        "GeoFusion-v16.1-XiXing_vs_RealESRGAN_x4": {
+          "n_unique_images": 12,
+          "n_resamples": 2000,
+          "alpha": 0.05,
+          "seed": 42,
+          "metric": "lpips",
+          "higher_is_better": false,
+          "cand_cluster_mean": 0.207018,
+          "ref_cluster_mean": 0.317797,
+          "raw_delta_cand_minus_ref": -0.110778,
+          "ci95_raw_delta": [
+            -0.211503,
+            -0.022452
+          ],
+          "mean_improvement": 0.110778,
+          "ci95_improvement": [
+            0.022452,
+            0.211503
+          ],
+          "p_value": 0.014993,
+          "classification": "SIGNIFICANT_WIN",
+          "verdict": "PROMOTED",
+          "raw_n44_duplicate_guard_verdict": "SPEC_DEFECT"
+        },
+        "GeoFusion-v16.1-XiXing_vs_4xNomosWebPhoto_RealPLKSR": {
+          "n_unique_images": 12,
+          "n_resamples": 2000,
+          "alpha": 0.05,
+          "seed": 42,
+          "metric": "lpips",
+          "higher_is_better": false,
+          "cand_cluster_mean": 0.207018,
+          "ref_cluster_mean": 0.341722,
+          "raw_delta_cand_minus_ref": -0.134703,
+          "ci95_raw_delta": [
+            -0.21443,
+            -0.068817
+          ],
+          "mean_improvement": 0.134703,
+          "ci95_improvement": [
+            0.068817,
+            0.21443
+          ],
+          "p_value": 0.001,
+          "classification": "SIGNIFICANT_WIN",
+          "verdict": "PROMOTED",
+          "raw_n44_duplicate_guard_verdict": "SPEC_DEFECT"
+        },
+        "GeoFusion-v16.1-XiXing_vs_GeoSpec-v14-Compact": {
+          "n_unique_images": 12,
+          "n_resamples": 2000,
+          "alpha": 0.05,
+          "seed": 42,
+          "metric": "lpips",
+          "higher_is_better": false,
+          "cand_cluster_mean": 0.207018,
+          "ref_cluster_mean": 0.23141,
+          "raw_delta_cand_minus_ref": -0.024392,
+          "ci95_raw_delta": [
+            -0.038893,
+            -0.011155
+          ],
+          "mean_improvement": 0.024392,
+          "ci95_improvement": [
+            0.011155,
+            0.038893
+          ],
+          "p_value": 0.001,
+          "classification": "SIGNIFICANT_WIN",
+          "verdict": "PROMOTED",
+          "raw_n44_duplicate_guard_verdict": "SPEC_DEFECT"
+        },
+        "GeoFusion-v16.1-FastExit_vs_GeoFusion-v15-OracleRouter": {
+          "n_unique_images": 12,
+          "n_resamples": 2000,
+          "alpha": 0.05,
+          "seed": 42,
+          "metric": "lpips",
+          "higher_is_better": false,
+          "cand_cluster_mean": 0.206652,
+          "ref_cluster_mean": 0.209332,
+          "raw_delta_cand_minus_ref": -0.00268,
+          "ci95_raw_delta": [
+            -0.006778,
+            0.00209
+          ],
+          "mean_improvement": 0.00268,
+          "ci95_improvement": [
+            -0.00209,
+            0.006778
+          ],
+          "p_value": 0.21989,
+          "classification": "INCONCLUSIVE",
+          "verdict": "INCONCLUSIVE",
+          "raw_n44_duplicate_guard_verdict": "SPEC_DEFECT"
+        },
+        "GeoFusion-v16.1-FastExit_vs_RealESRGAN_x4": {
+          "n_unique_images": 12,
+          "n_resamples": 2000,
+          "alpha": 0.05,
+          "seed": 42,
+          "metric": "lpips",
+          "higher_is_better": false,
+          "cand_cluster_mean": 0.206652,
+          "ref_cluster_mean": 0.317797,
+          "raw_delta_cand_minus_ref": -0.111145,
+          "ci95_raw_delta": [
+            -0.211528,
+            -0.02281
+          ],
+          "mean_improvement": 0.111145,
+          "ci95_improvement": [
+            0.02281,
+            0.211528
+          ],
+          "p_value": 0.014993,
+          "classification": "SIGNIFICANT_WIN",
+          "verdict": "PROMOTED",
+          "raw_n44_duplicate_guard_verdict": "SPEC_DEFECT"
+        },
+        "GeoFusion-v16.1-FastExit_vs_4xNomosWebPhoto_RealPLKSR": {
+          "n_unique_images": 12,
+          "n_resamples": 2000,
+          "alpha": 0.05,
+          "seed": 42,
+          "metric": "lpips",
+          "higher_is_better": false,
+          "cand_cluster_mean": 0.206652,
+          "ref_cluster_mean": 0.341722,
+          "raw_delta_cand_minus_ref": -0.13507,
+          "ci95_raw_delta": [
+            -0.214805,
+            -0.069175
+          ],
+          "mean_improvement": 0.13507,
+          "ci95_improvement": [
+            0.069175,
+            0.214805
+          ],
+          "p_value": 0.001,
+          "classification": "SIGNIFICANT_WIN",
+          "verdict": "PROMOTED",
+          "raw_n44_duplicate_guard_verdict": "SPEC_DEFECT"
+        },
+        "GeoFusion-v16.1-FastExit_vs_GeoSpec-v14-Compact": {
+          "n_unique_images": 12,
+          "n_resamples": 2000,
+          "alpha": 0.05,
+          "seed": 42,
+          "metric": "lpips",
+          "higher_is_better": false,
+          "cand_cluster_mean": 0.206652,
+          "ref_cluster_mean": 0.23141,
+          "raw_delta_cand_minus_ref": -0.024758,
+          "ci95_raw_delta": [
+            -0.039107,
+            -0.01165
+          ],
+          "mean_improvement": 0.024758,
+          "ci95_improvement": [
+            0.01165,
+            0.039107
+          ],
+          "p_value": 0.001,
+          "classification": "SIGNIFICANT_WIN",
+          "verdict": "PROMOTED",
+          "raw_n44_duplicate_guard_verdict": "SPEC_DEFECT"
+        }
+      }
     }
   }
 }
