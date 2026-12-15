@@ -13,9 +13,9 @@
 
 ## v0.5.0 最新实测突破（NVIDIA RTX PRO 6000 Blackwell 96GB · 真实双独立 OCR `RapidOCR-v4 6625` vs `Baidu PP-OCRv5 18385`）
 
-### 1. 生成底盘实测：`Z-Image-Turbo (6B)` 零样本碾压 `FLUX.2-klein-4B`（+27.1pp）+ 两阶段原生 4K 串联
+### 1. 生成底盘实测：`Z-Image-Turbo (6B)` 零样本领先 `FLUX.2-klein-4B`（+27.1pp）+ 两阶段原生 4K 串联
 
-- **30-Prompt 高难度排版盲测 (`benchmarks/genesis_zeroshot_results.json`)**：`Tongyi-MAI/Z-Image-Turbo` (**`85.9%`** 总分 / 简体 `92.5%` / 繁体 `68.4%` / 数字十六进制 `96.5%` / 双语代码 `96.2%`) 全面碾压 `FLUX.2-klein-4B` (**`58.8%`** / 简体 `35.1%` / 繁体 `22.2%`)。
+- **30-Prompt 高难度排版盲测 (`benchmarks/genesis_zeroshot_results.json`)**：`Tongyi-MAI/Z-Image-Turbo` (**`85.9%`** 总分 / 简体 `92.5%` / 繁体 `68.4%` / 数字十六进制 `96.5%` / 双语代码 `96.2%`) 高于 `FLUX.2-klein-4B` (**`58.8%`** / 简体 `35.1%` / 繁体 `22.2%`)（本地对比归档 `local_comparison`，未做人工盲转录）。
 - **两阶段原生 4K 串联（均已在 Blackwell 96GB 真机实测）**：
   - `512px` 局部特写放大展示 (`assets/yiyan_2stage_genesis_to_omniv4_4k_showcase.png`)：`1.41s / 2048×2048`；
   - **整图 `1024×1024 → 4096×4096`（1,677 万像素）全尺寸端到端实测 (`assets/arena3_true4k_1to1_crop.png`)**：Stage 1 生图 `2.831s` (`23.28 GB`) + Stage 2 全图 4K 超分 `7.624s` (`40.87 GB`) = **总计 `10.455s` 真 4K 出图**，1:1 像素零振铃伪影！
@@ -35,9 +35,9 @@
 | **`Yiyan-OmniV4_Anti2`** | **24.01** | **0.8281** | **0.1349 (-19.6%)** | **0.2462** | **2.32%** | **97.4% / 98.5%** | **85.7% / 87.9%** | 93.3% | 55.6% | **50.0%** |
 | `Yiyan-OmniV5-Clean` *(零泄漏从零对照)* | 23.54 | 0.8165 | 0.1578 | 0.2834 | 2.88% | 96.8% / 98.1% | 84.0% / 85.4% | 88.6% | 47.5% | 40.5% |
 
-> **统计审计说明（[`benchmarks/yiyan_omni_v4_results.json`](benchmarks/yiyan_omni_v4_results.json)）**：
-> - **`Yiyan-OmniV4` vs `VOSR2_Raw` 全 10 场景 OCR 评级 `PROMOTED`**：百度 `PP-OCRv5` **`+6.10pp`**（`82.1% → 88.2%`，`n=10`，95% CI `[+1.66pp, +13.14pp]`，`p=0.001`），独立 `RapidOCR-v4` **`+3.65pp`**（`n=10`，95% CI `[+0.60pp, +7.98pp]`，`p=0.002`）；7 域 `PSNR` / `SSIM` / `LPIPS` / `DISTS` / `ΔC` 均显著优于 `VOSR2_Raw`（`p ≤ 0.049`）。
-> - **诚实边界**：7 域 `Halo` 相对 `VOSR2_Raw` 的 95% CI 跨 0（`-1.17pp`，CI `[-4.65, +1.14]`，`p=0.512`，`INCONCLUSIVE`）；且 `Yiyan-OmniV4` 相对 `Yiyan-OmniV3` 的多数 7 域感知指标 95% CI 跨 0（`SSIM` `p=0.256`、`LPIPS` `p=0.720`、`DISTS` `p=0.423`、`ΔC` `p=0.354`，仅 `PSNR` `p=0.044` 与 `Halo` `p=0.037` 显著），`v4` 的主要提升集中在真双 OCR 稳定性与 `T6` 繁难汉字修复。
+> **统计审计说明（[`benchmarks/yiyan_omni_v4_results.json`](benchmarks/yiyan_omni_v4_results.json) · `verification_scope = "local_comparison"`）**：
+> - **`Yiyan-OmniV4` vs `VOSR2_Raw` 全 10 场景 OCR 评级 `PROMOTED`（本地对比）**：百度 `PP-OCRv5` **`+6.10pp`**（`82.1% → 88.2%`，`n=10`，95% CI `[+1.66pp, +13.14pp]`，`p=0.001`），独立 `RapidOCR-v4` **`+3.65pp`**（`n=10`，95% CI `[+0.60pp, +7.98pp]`，`p=0.002`）；7 域 `PSNR` / `SSIM` / `LPIPS` / `DISTS` / `ΔC` 均值优于 `VOSR2_Raw`（`p ≤ 0.049`）。注：上表 `Yiyan-OmniV4` 的 `All10=87.8% / T8=54.4%` 为 `v5_clean` 同机重跑快照（[`benchmarks/yiyan_omni_v5_clean_results.json`](benchmarks/yiyan_omni_v5_clean_results.json)），而主归档 `yiyan_omni_v4_results.json` 中对应值为 `All10=88.20% / T8=56.71% / T6=94.29%`。
+> - **诚实边界与回退（`research-harness claim-check` 复算）**：7 域 `Halo` 相对 `VOSR2_Raw` 的 95% CI 跨 0（`-1.17pp`，CI `[-4.65, +1.14]`，`p=0.512`，`INCONCLUSIVE`）；且 **`Yiyan-OmniV4` 相对 `Yiyan-OmniV3` 并非全面改善**——`ocr` 10 场景 `ppocr_v5_acc` 仅 **3 胜 / 4 平 / 3 负**（`T8_D4_RealStrip` `0.5797 → 0.5671` 且 `rapidocr_v4_acc` `0.4705 → 0.3971`、`R7_TinyUI_3.5px` `0.9605 → 0.9474`、`T9_OOD_MultiFont` `0.5000 → 0.4940`），`visual` 7 域 `lpips` 为 **3 胜 / 0 平 / 4 负**（详见下方「Source-Grouped Audit & Honest Scope Boundaries」章节）。
 
 ![Yiyan-OmniV4 OCR Macro 6-Row Loupe](assets/yiyan_omni_v4_ocr_macro_6row_loupe.png)
 
@@ -57,7 +57,7 @@
    - **主力 `Yiyan-OmniV4`（见上文第 2 节）在真双独立 OCR 10 场景上实现 `PROMOTED` 显著提升（`PP-OCRv5 +6.10pp`, `n=10`, 95% CI `[+1.66pp, +13.14pp]`, `p=0.001`）**；其前代 `Yiyan-OmniV3`（`56 MB`）在 37 张严格未见全 8 域盲测中的历史对照明细如下：
      - **7 域均值超越原版 `VOSR 2.0` 与上一代 `OmniV2`**：
        - **`PSNR = 23.79 dB` (`+0.61 dB, p = 0.002`) · `SSIM = 0.8234` (`p = 0.018`) · `LPIPS = 0.1372` (`-17.9%` vs Raw, `p = 0.0000`; `-25.8%` vs `SeedVR2-3B+v2.4`) · `DISTS = 0.2477` (`p = 0.0000` vs Raw, `p = 0.0148` 显著压制 v2) · 光晕 `2.56%` (`p = 0.70`, NS) · 色偏 `ΔC = 1.37` (`p = 0.0000`)**
-     - **全 7 视觉域零退化、多域创新高**：二次元 `D1 = 0.0459`（碾压 `Anime-6B` 2.44×）、实拍 `D3 Kodak = 0.1870` (`30.04 dB`, 光晕 `1.85%`)、黑白漫画 `D5 = 0.1655` (`ΔC = 0.0000`)、硬 UI `D4 = 0.0484`（反超原版）、硬实拍 `D10 = 0.0221`（光晕 `0.63%`, `-93%`）、JPEG `0.2159`、极端动糊 `0.2754`；
+     - **7 域 LPIPS 全部低于 `VOSR2_Raw`，但局部存在光晕/色偏权衡**（`D4_UI_Text_Hard` 光晕 `2.04% → 6.30%`、`D3_Kodak_Clean` 光晕 `1.21% → 1.89%`，均不满足 `no-regression`）：二次元 `D1 = 0.0459`（低于基准组 B 中 `Anime-6B`）、实拍 `D3 Kodak = 0.1870` (`30.04 dB`, 光晕 `1.85%`)、黑白漫画 `D5 = 0.1655` (`ΔC = 0.0000`)、硬 UI `D4 = 0.0484`、硬实拍 `D10 = 0.0221`（光晕 `0.63%`）、JPEG `0.2159`、极端动糊 `0.2754`；
      - **`OmniV3` 历史 9 场景 OCR 明细（总体评级 `INCONCLUSIVE`，`+2.4pp` vs Raw，`n=9`，95% CI `[-0.72pp, +7.16pp]`，`p=0.25`；已在 `OmniV4` 中突破为 `PROMOTED`）**：
        - **原 6 场景 RapidOCR v4：`96.9%`** / **全部 9 场景均值：`88.9%`（`+2.4pp` vs Raw，`INCONCLUSIVE`，`p=0.25`）**
        - **极难 2.5px 硬模糊公式数字条 `T8_D4_RealStrip` (`PSNR=27.8dB | x^2+y^2=R^2 | 012345678`)**：`27.0% (Raw) → 30.7% (v2) →` **`46.9%`（相对暴涨 +74%！）**
@@ -104,6 +104,49 @@
 | `VOSR 2.0 (上游默认 512px CLI)` *(对照组)* | 1.4B | 20.99 | 0.7234 | 0.2472 | 6.14% | 2.18 | **75.1%** |
 
 > 完整原始逐图 JSON 与 Paired Bootstrap 95% CI 存档见 [`benchmarks/yiyan_omni_v3_results.json`](benchmarks/yiyan_omni_v3_results.json)、[`benchmarks/yiyan_omni_v2_results.json`](benchmarks/yiyan_omni_v2_results.json) 与 [`benchmarks/omni_8domain_showdown_results.json`](benchmarks/omni_8domain_showdown_results.json)。
+
+---
+
+## Source-Grouped Audit & Honest Scope Boundaries (`AGENTS.md`)
+
+> **范围声明**：本节全部复算基于冻结本地归档（`verification_scope = "local_comparison"`，`eligible_for_certification = false`），由可复现脚本 [`scripts/audit_source_grouped_benchmarks.py`](scripts/audit_source_grouped_benchmarks.py) 调用 `research-harness` (`grade --group-ids` / `project` / `claim-check`) 生成，完整机器核验归档见 [`benchmarks/source_grouped_audit_v2.json`](benchmarks/source_grouped_audit_v2.json)。未在本地 CPU 重跑神经网络推理，也未在研发账号伪造 `research-judge --live` 密钥。
+
+### 1. `round7b_6bucket_results.json` 同源切片膨胀修正（`raw_n=44` vs 独立原图 `n=12`）
+
+`benchmarks/round7b_6bucket_results.json` 的 44 条退化切片仅来自 **12 张独立原图**（8 张 `DIV2K` 原图 × 5 个退化桶 `B0..B4` = 40 条切片，加 4 张 `UI/Manga` 原图 × 1 个桶 `B5` = 4 条切片）。精确的 `44 → 12` 映射已固化在 [`benchmarks/round7b_source_group_ids.json`](benchmarks/round7b_source_group_ids.json)。下表对比直接按 44 行误算（`raw_n=44`）与按 12 张独立原图等权聚类配对自助法（`n=12`，2,000 次重采样，seed=42）对主指标 `LPIPS`（越低越好）的真实差异（基线均为 `RealESRGAN_x4`，`median_ms_512 = 52.21 ms`）：
+
+| 候选模型 vs `RealESRGAN_x4` | 延迟 (ms / 倍率) | 误算 `raw_n=44` `ΔLPIPS` / 95% CI / `p` / 判定 | 诚实分组 `n=12` `ΔLPIPS` / 95% CI / `p` / 判定 | CI 宽度倍率 | 切片胜负 (44) / 原图胜负 (12) | DIV2K 仅 `B0..B4` (`n=8`) | `B5` UI/漫画 (`n=4`, 无 CI) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `4xNomosWebPhoto_RealPLKSR` | 18.91 (0.36×) | `-0.0599` `[-0.1116, -0.0127]` `p=0.015` `FALSIFIED` | `-0.0239` `[-0.0680, +0.0309]` `p=0.358` **`INCONCLUSIVE`** | 1.00× | 19胜/25负 · 3胜/9负 | `-0.0734` `p=0.001` `FALSIFIED` | `0.4132→0.3381` (3/4胜) |
+| `GeoSpec-v14-Compact` | 80.04 (1.53×) | `-0.0064` `[-0.0381, +0.0340]` `p=0.737` `INCONCLUSIVE` | `+0.0864` `[-0.0116, +0.1954]` `p=0.092` `INCONCLUSIVE` | **2.87×** | 12胜/32负 · 5胜/7负 | `-0.0412` `p=0.001` `FALSIFIED` | `0.4132→0.0716` (4/4胜) |
+| `GeoFusion-v15-OracleRouter` | 139.92 (2.68×) | `+0.0262` `[+0.0001, +0.0614]` `p=0.051` `INCONCLUSIVE` | `+0.1085` `[+0.0214, +0.2076]` `p=0.016` **`PROMOTED`** | **3.04×** | 20胜/24负 · 7胜/5负 | `-0.0047` `p=0.230` `INCONCLUSIVE` | `0.4132→0.0785` (4/4胜) |
+| `GeoFusion-v16.1-XiXing` | 165.69 (3.17×) | `+0.0273` `[+0.0004, +0.0633]` `p=0.049` `PROMOTED` | `+0.1108` `[+0.0225, +0.2115]` `p=0.015` `PROMOTED` | **3.00×** | 19胜/25负 · 7胜/5负 | `-0.0040` `p=0.422` `INCONCLUSIVE` | `0.4132→0.0728` (4/4胜) |
+| `GeoFusion-v16.1-FastExit` | 167.58 (3.21×) | `+0.0274` `[+0.0004, +0.0636]` `p=0.049` `PROMOTED` | `+0.1111` `[+0.0228, +0.2115]` `p=0.015` `PROMOTED` | **2.99×** | 19胜/25负 · 7胜/5负 | `-0.0040` `p=0.422` `INCONCLUSIVE` | `0.4132→0.0717` (4/4胜) |
+
+- **关键结构性发现**：
+  1. 按 12 张独立原图重采样后，`GeoFusion` 系列的 `LPIPS` 95% CI 宽度扩大约 **2.87×–3.04×**，`ocr_stroke_iou` 95% CI 扩大 **3.24×–3.27×**（且 `v16.1-FastExit` 的 `ocr_stroke_iou` 在 `n=12` 下仍为 `INCONCLUSIVE`, `p=0.059`）；`RealPLKSR` 在 `LPIPS` 与 `Halo` 上由 `raw_n=44` 的 `FALSIFIED` 翻转为 `n=12` 的 `INCONCLUSIVE`。
+  2. **`GeoFusion-v16.1-FastExit` 的 12 原图汇总 `LPIPS` 增益几乎全部来自 `B5_ui_text_manga`（4/4 改善：`0.4132 → 0.0717`）**；在 8 张 DIV2K 自然图（`B0..B4`，40 条切片）上与 `RealESRGAN_x4` 相比为 `0.2701 → 0.2741`（`-0.0040`，`p=0.422`，**`INCONCLUSIVE`**），并在 `B1_double_jpeg`（`0.3028 → 0.3257`）、`B2_high_iso`（`0.2923 → 0.3045`）和 `B4_row4_triple_hell`（`0.3015 → 0.3239`）三个桶上退步，同时延迟增至 `3.21×`（且未测逐桶延迟）。
+  3. `GeoFusion-v16.1-FastExit` 对比 `GeoFusion-v15-OracleRouter` 在 `raw_n=44`（`+0.0012`, `p=0.595`）与 `n=12`（`+0.0027`, `p=0.220`）下均为 **`INCONCLUSIVE`**。
+
+### 2. 全量 `research-harness claim-check` 复算（无任何候选通过 `all-improve` 或 `no-regression`）
+
+| 归档与 Study | 候选 vs 基线（主指标） | 胜 / 平 / 负 / 缺 | `all-improve` / `no-regression` | 最不利场景（原始值变化）与主要退步轴 |
+| :--- | :--- | :---: | :---: | :--- |
+| `round7b` / `degradation` | `GeoFusion-v16.1-FastExit` vs `RealESRGAN_x4` (`lpips`) | 3 / 0 / 3 / 0 | `rc=2` / `rc=2` | `B1_double_jpeg` (`0.3028 → 0.3257`, `-0.0229`)；6 桶延迟均退步 |
+| `round7b` / `degradation` | `GeoFusion-v15-OracleRouter` vs `RealESRGAN_x4` (`lpips`) | 4 / 0 / 2 / 0 | `rc=2` / `rc=2` | `B1_double_jpeg` (`0.3028 → 0.3284`, `-0.0256`)；6 桶延迟均退步 |
+| `yiyan_omni_v4` / `ocr` | `Yiyan_OmniV4` vs `Yiyan_OmniV3` (`ppocr_v5_acc`) | **3 / 4 / 3 / 0** | `rc=2` / `rc=2` | `R7_TinyUI_3.5px` (`0.9605 → 0.9474`)、`T8_D4_RealStrip` (`0.5797 → 0.5671`，且 `rapidocr_v4_acc` `0.4705 → 0.3971`、光晕退步)、`T9_OOD_MultiFont` (`0.5000 → 0.4940`) |
+| `yiyan_omni_v4` / `ocr` | `Yiyan_OmniV4_Anti2` vs `Yiyan_OmniV3` (`ppocr_v5_acc`) | 2 / 6 / 2 / 0 | `rc=2` / `rc=2` | `T8_D4_RealStrip` (`0.5797 → 0.5488`, `-0.0309`)、`R7_TinyUI_3.5px` (`0.9605 → 0.9539`) |
+| `yiyan_omni_v4` / `visual` | `Yiyan_OmniV4` vs `Yiyan_OmniV3` (`lpips`) | **3 / 0 / 4 / 0** | `rc=2` / `rc=2` | `D3_Kodak_Clean` (`0.1887 → 0.1921`)、`D4_UI_Text_Hard` (`0.0488 → 0.0509`)、`D1_Anime_Clean`、`D10_Hard_Real` |
+| `yiyan_omni_v4` / `visual` | `Yiyan_OmniV4_Anti2` vs `Yiyan_OmniV3` (`lpips`) | 5 / 0 / 2 / 0 | `rc=2` / `rc=2` | `D4_UI_Text_Hard` (`0.0488 → 0.0507`)、`D10_Hard_Real` (`0.0222 → 0.0223`) |
+| `yiyan_omni_v3` / `ocr` | `Yiyan_OmniV3_SoftRefV5` vs `Yiyan_OmniV3` (`ppocr_v5_acc`) | 0 / 8 / 1 / 0 | `rc=2` / `rc=2` | `R7_TinyUI_3.5px` (`0.9408 → 0.9342`) |
+
+### 3. 尚未验证项与冻结外部评测协议
+
+- **未验证边界**：上述全部数字均属**已见开发集上的本地对比（`local_comparison`）**，尚未在独立评测/测量主机上完成：
+  1. 与已见 12 张原图严格不相交的 **≥16 张全新整图留出评测**（分别检验自然图退化桶与 UI/漫画桶，避免单一桶收益掩盖其余桶退步）；
+  2. **逐桶端到端延迟与峰值显存实测**（取代整轮单一中位数延迟）；
+  3. **按字高分层的分支消融与人工盲转录**（核验 `PP-OCRv5` 与人眼可读性在 `2.5px RealStrip`、`3.5px TinyUI` 与 `5px Complex Hanzi` 上是否同向）。
+- **外部一次性留出交接协议**：已冻结导出 [`benchmarks/judge_handoff/plan_external_unseen.json`](benchmarks/judge_handoff/plan_external_unseen.json)（`mode = "external"`，`min_groups = 16`，含 `halo_pct` / `ocr_stroke_iou` / `chroma_drift` / `median_ms_512` 的 `max_regression` 硬约束，不含本地伪造 `--live` 密钥）与 [`benchmarks/judge_handoff/development_sources.json`](benchmarks/judge_handoff/development_sources.json)（锁定全部 12 个已见原图 ID，供未来独立 `research-judge` 托管方严格拒绝源图重叠）。
 
 ---
 

@@ -429,3 +429,73 @@ def test_roi_partial_decode_zero_drift_and_pixel_hygiene():
             {"split": "train", "group": "g1", "images": [im1]},
             {"split": "test", "group": "g2", "images": [im1]},
         ])
+
+
+def test_round7b_source_group_ids_and_audit_artifacts():
+    bench_dir = ROOT / "benchmarks"
+    round7b = json.loads((bench_dir / "round7b_6bucket_results.json").read_text(encoding="utf-8"))
+    group_ids = json.loads((bench_dir / "round7b_source_group_ids.json").read_text(encoding="utf-8"))
+
+    assert isinstance(group_ids, dict)
+    assert len(group_ids) == 44
+    unique_sources = set(group_ids.values())
+    assert len(unique_sources) == 12
+
+    # Every generation in round7b_6bucket_results.json must match the exact 44 slice -> 12 source mapping
+    for gen_name, gen_data in round7b["generations"].items():
+        observed = {}
+        for bucket, items in gen_data["per_image"].items():
+            for obs in items:
+                sid = f"{bucket}-{obs['image']}"
+                assert sid not in observed, f"duplicate slice {sid} in {gen_name}"
+                observed[sid] = obs["image"]
+        assert observed == group_ids, f"group_ids mismatch for {gen_name}"
+
+    # Verify source_grouped_audit_v2.json scope boundaries & core counts
+    audit = json.loads((bench_dir / "source_grouped_audit_v2.json").read_text(encoding="utf-8"))
+    assert audit["verification_scope"] == "local_comparison"
+    assert audit["eligible_for_certification"] is False
+    fast_lpips = audit["round7b_source_grouped_audit"]["vs_RealESRGAN_x4"][
+        "GeoFusion-v16.1-FastExit_vs_RealESRGAN_x4"
+    ]["metrics"]["lpips"]
+    assert fast_lpips["raw_n44_inflated"]["raw_n"] == 44
+    assert fast_lpips["raw_n44_inflated"]["n"] == 44
+    assert fast_lpips["source_grouped_n12"]["raw_n"] == 44
+    assert fast_lpips["source_grouped_n12"]["n"] == 12
+
+    v4_ocr_claims = audit["supported_project_and_claim_checks"]["claim_checks"][
+        "yiyan_omni_v4_results.json"
+    ]["ocr"]["Yiyan_OmniV4"]
+    assert v4_ocr_claims["summary"]["counts"] == {"better": 3, "equal": 4, "worse": 3, "missing": 0}
+    assert v4_ocr_claims["all-improve"]["exit_code"] == 2
+    assert v4_ocr_claims["no-regression"]["exit_code"] == 2
+
+    # Verify frozen external judge handoff schema & zero forged live keys
+    handoff = json.loads(
+        (bench_dir / "judge_handoff" / "plan_external_unseen.json").read_text(encoding="utf-8")
+    )
+    dev_sources = json.loads(
+        (bench_dir / "judge_handoff" / "development_sources.json").read_text(encoding="utf-8")
+    )
+    assert handoff["verification_scope"] == "local_comparison"
+    assert handoff["eligible_for_certification"] is False
+    plan = handoff["plan"]
+    assert set(plan.keys()) == {
+        "campaign",
+        "mode",
+        "baseline",
+        "primary",
+        "min_effect",
+        "min_groups",
+        "metrics",
+        "observer_key",
+    }
+    assert plan["mode"] == "external"
+    assert plan["min_groups"] >= 12
+    assert any("max_regression" in m for m in plan["metrics"].values())
+    assert set(handoff["development_sources"]) == unique_sources
+    assert set(dev_sources) == unique_sources
+    assert len(dev_sources) == 12
+    # Must NOT embed a forged 64-hex live Ed25519 key from the developer host
+    obs_ed = plan["observer_key"]["ed25519"]
+    assert not (len(obs_ed) == 64 and all(c in "0123456789abcdef" for c in obs_ed))

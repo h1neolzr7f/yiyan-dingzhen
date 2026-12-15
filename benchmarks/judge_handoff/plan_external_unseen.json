@@ -1,0 +1,73 @@
+{
+  "schema": "research-judge/external-handoff/v1",
+  "verification_scope": "local_comparison",
+  "eligible_for_certification": false,
+  "source_archive": "benchmarks/round7b_6bucket_results.json",
+  "source_archive_sha256": "bf5810548a04b4658b223ec32f24026ea4913b37ab079c03dc89285096ec9cac",
+  "observer_key_policy": "NEVER generate or embed a --live key on the developer account. On a separate observer host/account, run `research-judge init --role observer --vault <dir> --live > observer-key.json`, deliver observer-key.json to the separate judge host, and substitute `plan.observer_key` before running `research-judge seal`.",
+  "plan": {
+    "campaign": "yiyan-sr-external-unseen-v1",
+    "mode": "external",
+    "baseline": "RealESRGAN_x4",
+    "primary": "lpips",
+    "min_effect": 0.01,
+    "min_groups": 16,
+    "metrics": {
+      "lpips": {
+        "unit": "distance",
+        "goal": "min"
+      },
+      "halo_pct": {
+        "unit": "%",
+        "goal": "min",
+        "max_regression": 1.0
+      },
+      "ocr_stroke_iou": {
+        "unit": "IoU",
+        "goal": "max",
+        "max_regression": 0.02
+      },
+      "chroma_drift": {
+        "unit": "index",
+        "goal": "min",
+        "max_regression": 0.25
+      },
+      "median_ms_512": {
+        "unit": "ms",
+        "goal": "min",
+        "max_regression": 120.0
+      }
+    },
+    "observer_key": {
+      "role": "observer",
+      "scope": "live",
+      "ed25519": "REPLACE_WITH_INDEPENDENT_OBSERVER_HOST_ED25519_PUBLIC_KEY_64HEX"
+    }
+  },
+  "development_sources": [
+    "bw_manga_0",
+    "bw_manga_1",
+    "div2k_0801",
+    "div2k_0802",
+    "div2k_0803",
+    "div2k_0804",
+    "div2k_0805",
+    "div2k_0806",
+    "div2k_0807",
+    "div2k_0808",
+    "ui_text_0",
+    "ui_text_1"
+  ],
+  "companion_seen_file": "benchmarks/judge_handoff/development_sources.json",
+  "required_unseen_protocol": {
+    "min_independent_source_images": 16,
+    "disjoint_from_development_sources": true,
+    "per_bucket_latency_required": true,
+    "human_blind_transcription_required_for_ocr_claims": true,
+    "character_height_stratification_required": [
+      "<=3.5px_tiny_ui_and_realstrip",
+      "4_to_8px_complex_hanzi_and_digits",
+      ">=12px_standard_ui_and_manga"
+    ]
+  }
+}
